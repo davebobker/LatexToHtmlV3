@@ -1,0 +1,99 @@
+{
+  \textbf: {
+    type: HTML,
+    args: [text],
+    template: `<strong>#1</strong>`
+  },
+  \textit: {
+    type: HTML,
+    args: [text],
+    template: `<i>#1</i>`
+  },
+  \emph: {
+    type: HTML,
+    args: [text],
+    template: `<em>#1</em>`
+  },
+  \options: {
+    type: HTML,
+    args: [token, token, token, token, token],
+    template: `<div class="options"><div>(A) #1</div><div>(B) #2</div><div>(C) #3</div><div>(D) #4</div><div>(E) #5</div></div>`
+  },
+  \sidefigure: {
+    type: HTML,
+    args: [optional-text, filename],
+    body: environment,
+    template: `#body<div class="sidefigure">$include(#2)</div>`
+  },
+  \sidefigure*: {
+    type: HTML,
+    args: [optional-text, filename],
+    body: environment,
+    template: `#body<div class="sidefigure">$include(#2)</div>`
+  },
+  \textcolor: {
+    type: HTML,
+    args: [text, text],
+    template: `<span style="color:#1">#2</span>`
+  },
+  \textsc: {
+    type: HTML,
+    args: [text],
+    template: `<span style="font-variant:small-caps">#1</span>`
+  },
+  \newline: {
+    type: HTML,
+    args: [],
+    template: `<br>`
+  },
+  \\: {
+    type: HTML,
+    args: [],
+    template: `<br>`
+  },
+  \par: {
+    type: HTML,
+    args: [],
+    template: `<br><br>`
+  },
+  \item: {
+    type: HTML,
+    args: [optional-text],
+    template: `<li>#1</li>`
+  },
+  \caption: {
+    type: HTML,
+    args: [text],
+    template: `<figcaption>#1</figcaption>`
+  },
+  \LaTeX: {
+    type: HTML,
+    args: [],
+    template: LaTeX
+  },
+  \ifff: {
+    type: HTML,
+    args: [],
+    template: `if, and only if`
+  },
+  \mbox: {
+    type: HTML,
+    args: [text],
+    template: `<span>#1</span>`
+  },
+  \hbox: {
+    type: HTML,
+    args: [text],
+    template: `<span>#1</span>`
+  },
+  \rule: {
+    type: HTML,
+    args: [optional-text, text, text],
+    template: `<hr>`
+  },
+  \hline: {
+    type: HTML,
+    args: [],
+    template: `<hr>`
+  }
+}

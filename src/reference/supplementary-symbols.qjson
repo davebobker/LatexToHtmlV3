@@ -1,0 +1,626 @@
+{
+  \deg: {
+    text: deg,
+    type: SYMBOL
+  },
+  \coth: {
+    text: coth,
+    type: SYMBOL
+  },
+  \Kappa: {
+    unicode: 922,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1499
+  },
+  \tanh: {
+    text: tanh,
+    type: SYMBOL
+  },
+  \alpha: {
+    unicode: 120572,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1628
+  },
+  \mu: {
+    unicode: 120583,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1639
+  },
+  \gcd: {
+    text: gcd,
+    type: SYMBOL
+  },
+  \varepsilon: {
+    unicode: 120576,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1632
+  },
+  \degree: {
+    unicode: 176,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 158
+  },
+  \mod: {
+    text: mod,
+    type: SYMBOL
+  },
+  \square: {
+    unicode: 9633,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 4066
+  },
+  \varsigma: {
+    unicode: 120589,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1653
+  },
+  \limsup: {
+    text: lim sup,
+    type: SYMBOL
+  },
+  \arcsin: {
+    text: arcsin,
+    type: SYMBOL
+  },
+  \det: {
+    text: det,
+    type: SYMBOL
+  },
+  \gamma: {
+    unicode: 120574,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1630
+  },
+  \cosh: {
+    text: cosh,
+    type: SYMBOL
+  },
+  \nu: {
+    unicode: 120584,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1640
+  },
+  \Mu: {
+    unicode: 924,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1501
+  },
+  \iff: {
+    unicode: 10234,
+    atom: REL,
+    type: SYMBOL,
+    glyphid: 3224
+  },
+  \colon: {
+    unicode: 58,
+    atom: PUNCT,
+    type: SYMBOL,
+    glyphid: 27
+  },
+  \inf: {
+    text: inf,
+    type: SYMBOL
+  },
+  \iota: {
+    unicode: 120580,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1636
+  },
+  \varpi: {
+    unicode: 120603,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1657
+  },
+  \rho: {
+    unicode: 120588,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1645
+  },
+  \ge: {
+    unicode: 8805,
+    atom: REL,
+    type: SYMBOL,
+    glyphid: 3924
+  },
+  \csc: {
+    text: csc,
+    type: SYMBOL
+  },
+  \hom: {
+    text: hom,
+    type: SYMBOL
+  },
+  \Nu: {
+    unicode: 925,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1502
+  },
+  \log: {
+    text: log,
+    type: SYMBOL
+  },
+  \Beta: {
+    unicode: 914,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1491
+  },
+  \hbar: {
+    unicode: 8463,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 624
+  },
+  \%: {
+    unicode: 37,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 6
+  },
+  \&: {
+    unicode: 38,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 7
+  },
+  \xi: {
+    unicode: 120585,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1641
+  },
+  \circ: {
+    unicode: 8728,
+    atom: BIN,
+    type: SYMBOL,
+    glyphid: 3703
+  },
+  \owns: {
+    unicode: 8715,
+    atom: REL,
+    type: SYMBOL,
+    glyphid: 3988
+  },
+  \arg: {
+    text: arg,
+    type: SYMBOL
+  },
+  \theta: {
+    unicode: 120579,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1635
+  },
+  \pi: {
+    unicode: 120587,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1643
+  },
+  \ker: {
+    text: ker,
+    type: SYMBOL
+  },
+  \upsilon: {
+    unicode: 120592,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1648
+  },
+  \Delta: {
+    unicode: 916,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1493
+  },
+  \sup: {
+    text: sup,
+    type: SYMBOL
+  },
+  \min: {
+    text: min,
+    type: SYMBOL
+  },
+  \sec: {
+    text: sec,
+    type: SYMBOL
+  },
+  \Phi: {
+    unicode: 934,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1510
+  },
+  \degrees: {
+    unicode: 176,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 158
+  },
+  \kappa: {
+    unicode: 120581,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1637
+  },
+  \exp: {
+    text: exp,
+    type: SYMBOL
+  },
+  \varrho: {
+    unicode: 120602,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1658
+  },
+  \Theta: {
+    unicode: 920,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1497
+  },
+  \Xi: {
+    unicode: 926,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1503
+  },
+  \implies: {
+    unicode: 10233,
+    atom: REL,
+    type: SYMBOL,
+    glyphid: 3206
+  },
+  \Zeta: {
+    unicode: 918,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1495
+  },
+  \beta: {
+    unicode: 120573,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1629
+  },
+  \delta: {
+    unicode: 120575,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1631
+  },
+  \Pi: {
+    unicode: 928,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1505
+  },
+  \S: {
+    unicode: 167,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 102
+  },
+  \Upsilon: {
+    unicode: 933,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1509
+  },
+  \zeta: {
+    unicode: 120577,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1633
+  },
+  \emptyset: {
+    unicode: 8709,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 3847
+  },
+  \Pr: {
+    text: Pr,
+    type: SYMBOL
+  },
+  \cos: {
+    text: cos,
+    type: SYMBOL
+  },
+  \Chi: {
+    unicode: 935,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1511
+  },
+  \cot: {
+    text: cot,
+    type: SYMBOL
+  },
+  \dim: {
+    text: dim,
+    type: SYMBOL
+  },
+  \Tau: {
+    unicode: 932,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1508
+  },
+  \vartheta: {
+    unicode: 120599,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1656
+  },
+  \rVert: {
+    unicode: 8214,
+    atom: CLOSE,
+    type: SYMBOL,
+    glyphid: 3788
+  },
+  \m: {
+    unicode: 109,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 78
+  },
+  \neq: {
+    unicode: 8800,
+    atom: REL,
+    type: SYMBOL,
+    glyphid: 3885
+  },
+  \dots: {
+    unicode: 8230,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 120
+  },
+  \eta: {
+    unicode: 120578,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1634
+  },
+  \lim: {
+    text: lim,
+    type: SYMBOL
+  },
+  \max: {
+    text: max,
+    type: SYMBOL
+  },
+  \Alpha: {
+    unicode: 913,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1490
+  },
+  \sinh: {
+    text: sinh,
+    type: SYMBOL
+  },
+  \liminf: {
+    text: lim inf,
+    type: SYMBOL
+  },
+  \lambda: {
+    unicode: 120582,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1638
+  },
+  \Omicron: {
+    unicode: 927,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1504
+  },
+  \Lambda: {
+    unicode: 923,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1500
+  },
+  \triangle: {
+    unicode: 9651,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 4072
+  },
+  \Eta: {
+    unicode: 919,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1496
+  },
+  \Iota: {
+    unicode: 921,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1498
+  },
+  \rvert: {
+    unicode: 124,
+    atom: CLOSE,
+    type: SYMBOL,
+    glyphid: 93
+  },
+  \phi: {
+    unicode: 120601,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1655
+  },
+  \Gamma: {
+    unicode: 915,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1492
+  },
+  \psi: {
+    unicode: 120595,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1651
+  },
+  \copyright: {
+    unicode: 169,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 187
+  },
+  \ldots: {
+    unicode: 8230,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 120
+  },
+  \omega: {
+    unicode: 120596,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1652
+  },
+  \sigma: {
+    unicode: 120590,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1646
+  },
+  \omicron: {
+    unicode: 120586,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1642
+  },
+  \arctan: {
+    text: arctan,
+    type: SYMBOL
+  },
+  \le: {
+    unicode: 8804,
+    atom: REL,
+    type: SYMBOL,
+    glyphid: 3923
+  },
+  \lg: {
+    text: lg,
+    type: SYMBOL
+  },
+  \Rho: {
+    unicode: 929,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1506
+  },
+  \sin: {
+    text: sin,
+    type: SYMBOL
+  },
+  \not: {
+    unicode: 824,
+    atom: UNCLASSIFIED,
+    type: SYMBOL,
+    glyphid: 3725
+  },
+  \ln: {
+    text: ln,
+    type: SYMBOL
+  },
+  \Psi: {
+    unicode: 936,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1512
+  },
+  \chi: {
+    unicode: 120594,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1650
+  },
+  \varphi: {
+    unicode: 120593,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1649
+  },
+  \Box: {
+    unicode: 9633,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 4066
+  },
+  \tau: {
+    unicode: 120591,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1647
+  },
+  \lvert: {
+    unicode: 124,
+    atom: OPEN,
+    type: SYMBOL,
+    glyphid: 93
+  },
+  \epsilon: {
+    unicode: 120598,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1654
+  },
+  \arccos: {
+    text: arccos,
+    type: SYMBOL
+  },
+  \Sigma: {
+    unicode: 931,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1507
+  },
+  \tan: {
+    text: tan,
+    type: SYMBOL
+  },
+  \Omega: {
+    unicode: 937,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1513
+  },
+  \Epsilon: {
+    unicode: 917,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 1494
+  },
+  \cdots: {
+    unicode: 8943,
+    atom: ORD,
+    type: SYMBOL,
+    glyphid: 3700
+  },
+  \lVert: {
+    unicode: 8214,
+    atom: OPEN,
+    type: SYMBOL,
+    glyphid: 3788
+  }
+}

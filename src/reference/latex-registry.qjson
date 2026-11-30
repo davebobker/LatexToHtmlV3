@@ -1,0 +1,335 @@
+{
+  \usepackage: {
+    args: [
+      optional-text,
+      text
+    ],
+    type: IGNORE
+  },
+  \label: {
+    args: [
+      identifier
+    ],
+    type: IGNORE
+  },
+  \chapter: {
+    args: [
+      star,
+      text
+    ],
+    number: chapter,
+    type: IGNORE
+  },
+  \frac: {
+    args: [
+      star,
+      math,
+      math
+    ],
+    handler: MathFraction,
+    type: JAVA
+  },
+  \itemize: {
+    args: [],
+    template: <ul>#body</ul>,
+    type: HTML,
+    body: environment
+  },
+  \enlargethispage: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \pagestyle: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \documentclass: {
+    args: [
+      optional-text,
+      text
+    ],
+    type: IGNORE
+  },
+  \vspace: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \RequirePackage: {
+    args: [
+      optional-text,
+      text
+    ],
+    type: IGNORE
+  },
+  \index: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \tfrac: {
+    args: [
+      math,
+      math
+    ],
+    handler: MathFraction,
+    type: JAVA
+  },
+  \input: {
+    args: [
+      filename
+    ],
+    handler: include,
+    type: JAVA
+  },
+  \thispagestyle: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \ref: {
+    args: [
+      identifier
+    ],
+    handler: CrossRef,
+    type: JAVA
+  },
+  \noindent: {
+    type: IGNORE
+  },
+  \nopagebreak: {
+    args: [
+      optional-text
+    ],
+    type: IGNORE
+  },
+  \left: {
+    args: [
+      delimiter
+    ],
+    handler: MathDelim,
+    closing: token,
+    until: right,
+    type: JAVA,
+    body: until
+  },
+  \tabular: {
+    args: [
+      column-spec
+    ],
+    type: IGNORE,
+    body: table
+  },
+  \makeindex: {
+    type: IGNORE
+  },
+  \addbibresource: {
+    args: [
+      optional-text,
+      text
+    ],
+    type: IGNORE
+  },
+  \doublespacing: {
+    args: [],
+    type: IGNORE
+  },
+  \flushleft: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \newpage: {
+    args: [],
+    type: IGNORE
+  },
+  \enumerate: {
+    args: [],
+    template: <ol>#body</ol>,
+    type: HTML,
+    body: environment
+  },
+  \description: {
+    args: [],
+    template: <dl>#body</dl>,
+    type: HTML,
+    body: environment
+  },
+  \LoadClass: {
+    args: [
+      optional-text,
+      text
+    ],
+    type: IGNORE
+  },
+  \RequirePackageWithOptions: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \item: {
+    args: [
+      optional-text
+    ],
+    leaveUntil: true,
+    template: <li>#body</li>,
+    until: [
+      item,
+      environment-end
+    ],
+    type: HTML,
+    body: until
+  },
+  \mainmatter: {
+    type: IGNORE
+  },
+  \clearpage: {
+    type: IGNORE
+  },
+  \vfill: {
+    type: IGNORE
+  },
+  \right: {
+    args: [
+      delimiter
+    ],
+    type: IGNORE
+  },
+  \frontmatter: {
+    type: IGNORE
+  },
+  \cleardoublepage: {
+    type: IGNORE
+  },
+  \url: {
+    args: [
+      url
+    ],
+    type: IGNORE
+  },
+  \sqrt: {
+    args: [
+      optional-math,
+      math
+    ],
+    handler: MathRadical,
+    type: JAVA
+  },
+  \center: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \pagebreak: {
+    args: [
+      optional-text
+    ],
+    type: IGNORE
+  },
+  \quote: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \text: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \geometry: {
+    args: [
+      options
+    ],
+    type: IGNORE
+  },
+  \section: {
+    args: [
+      star,
+      text
+    ],
+    number: section,
+    type: IGNORE
+  },
+  \question: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \dfrac: {
+    args: [
+      star,
+      math,
+      math
+    ],
+    handler: MathFraction,
+    type: JAVA
+  },
+  \newgeometry: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \includegraphics: {
+    args: [
+      optional-options,
+      filename
+    ],
+    type: IGNORE
+  },
+  \vspace*: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \quotation: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \pagebreak*: {
+    type: IGNORE
+  },
+  \equation: {
+    args: [],
+    number: equation,
+    type: IGNORE,
+    body: math
+  },
+  \LoadClassWithOptions: {
+    args: [
+      text
+    ],
+    type: IGNORE
+  },
+  \flushright: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \nopagebreak*: {
+    type: IGNORE
+  },
+  \verse: {
+    args: [],
+    type: IGNORE,
+    body: environment
+  },
+  \include: {
+    args: [
+      filename
+    ],
+    handler: include,
+    type: JAVA
+  }
+}

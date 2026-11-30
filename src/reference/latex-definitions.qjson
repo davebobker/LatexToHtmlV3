@@ -1,0 +1,7903 @@
+{
+  \KOMAoptions: {
+    form: newcommand,
+    line: 280,
+    definition: `{\FamilyOptions{KOMA}}`,
+    source: scrkbase.sty,
+    type: MACRO
+  },
+  \listoflotentryname: {
+    form: renewcommand,
+    line: 7586,
+    definition: `{\tablename}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \cleardoubleoddpage: {
+    form: newcommand,
+    line: 1357,
+    definition: `{\cleardoubleoddemptypage}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \ifnumbered: {
+    form: providecommand,
+    line: 3247,
+    definition: `{  \ClassWarning{\KOMAClassName}{Usage of deprecated command
+    \string\ifnumbered'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifnumbered' by \string\Ifnumbered'  }  \Ifnumbered
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \indexchap: {
+    form: TODO,
+    line: 94,
+    source: amsmidx.sty,
+    type: TODO
+  },
+  \KOMAoption: {
+    form: newcommand,
+    line: 313,
+    definition: `{\FamilyOption{KOMA}}`,
+    source: scrkbase.sty,
+    type: MACRO
+  },
+  \endcases: {
+    form: def,
+    line: 928,
+    definition: `{\endarray\hskip-\arraycolsep\right.}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \lbrack: {
+    form: def,
+    line: 562,
+    definition: `{[}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \candela: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7369,
+    definition: `  { cd }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \KOMAProcessOptions: {
+    form: newcommand,
+    line: 267,
+    definition: `{\FamilyProcessOptions{KOMA}}`,
+    source: scrkbase.sty,
+    type: MACRO
+  },
+  \tiny: {
+    form: def,
+    line: 1854,
+    definition: `{\Tiny}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \shoveleft: {
+    form: def,
+    line: 2718,
+    definition: `#1{#1}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \usrguide: {
+    form: newcommand,
+    line: 66,
+    definition: `{\LaTeXe{} for Authors}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \LPPLfile: {
+    form: providecommand,
+    line: 65,
+    definition: `[1]{\texttt{#1}}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \pascal: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7409,
+    definition: `    { Pa }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \actualchar: {
+    form: def,
+    line: 520,
+    definition: `{=}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \MacroFont: {
+    form: def,
+    line: 149,
+    definition: `{\fontencoding\encodingdefault
+                   \fontfamily\ttdefault
+                   \fontseries\mddefault
+                   \fontshape\shapedefault
+                   \small}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \flushleft: {
+    form: def,
+    line: 16030,
+    definition: `{\trivlist \raggedright\item\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \endflushleft: {
+    form: def,
+    line: 16031,
+    definition: `{\endtrivlist}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \putxy: {
+    form: newcommand,
+    line: 142,
+    definition: `{\put(\value{x},\value{y})}`,
+    source: testpage.tex,
+    type: MACRO
+  },
+  \dalton: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7421,
+    definition: `           { Da }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \captionsswissgerman: {
+    form: providecommand,
+    line: 2654,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \AtBeginDocument: {
+    form: DeclareRobustCommand,
+    line: 19613,
+    definition: `{\AddToHook{begindocument}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \InsertMark: {
+    form: DeclareRobustCommand,
+    line: 22140,
+    definition: `[2]{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \ProvideUnknownPaperSizeError: {
+    form: providecommand,
+    line: 239,
+    definition: `[1]{  \expandafter\providecommand\expandafter*  \csname scr@UnknownPaperSize@#1\endcsname[1]}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \partformat: {
+    form: newcommand,
+    line: 4915,
+    definition: `{\partname~\thepart\autodot}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \class: {
+    form: newcommand,
+    line: 637,
+    definition: `[1]{\texttt{#1}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \astronomicalunit: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7418,
+    definition: ` { au }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Address: {
+    form: newcommand,
+    line: 104,
+    definition: `[1]{\csname #1.A\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \hbar: {
+    form: DeclareRobustCommand,
+    line: 241,
+    definition: `{{\mathchar'26\mkern-9muh}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \sigspace: {
+    form: newcommand,
+    line: 3084,
+    definition: `{\quad}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \keV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8660,
+    definition: ` { \kilo  \electronvolt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \baselinestretch: {
+    form: renewcommand,
+    line: 207,
+    definition: `{}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \useplength: {
+    form: newcommand,
+    line: 1761,
+    definition: `[1]{  \glueexpr \csname ltr@len@#1\endcsname\relax}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \ker: {
+    form: def,
+    line: 433,
+    definition: `{\qopname\relax{no}{ker}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \kmol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8625,
+    definition: ` { \kilo  \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \sup: {
+    form: def,
+    line: 447,
+    definition: `{\qopname\relax n{sup}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \min: {
+    form: def,
+    line: 441,
+    definition: `{\qopname\relax n{min}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ltcmdversion: {
+    form: def,
+    line: 1864,
+    definition: `{v1.3n}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \scdefault: {
+    form: newcommand,
+    line: 103,
+    definition: `{sc}`,
+    source: fonttext.ltx,
+    type: MACRO
+  },
+  \itwentypt: {
+    form: def,
+    line: 113,
+    definition: `{19.907}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \csname: {
+    form: def,
+    line: 56,
+    definition: ` KOMAScript \endcsname{KOMA-Script}`,
+    source: scrlogo.sty,
+    type: MACRO
+  },
+  \figurename: {
+    form: def,
+    line: 1295,
+    definition: `{Figure}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \medskip: {
+    form: def,
+    line: 9913,
+    definition: `{\vspace\medskipamount}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \watt: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7416,
+    definition: `      { W }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \raggedchapterentry: {
+    form: newcommand,
+    line: 5829,
+    definition: `{}`,
+    source: scrbook.cls,
+    type: MACRO
+  },
+  \thepart: {
+    form: TODO,
+    line: 5399,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \errexa: {
+    form: newcommand,
+    line: 206,
+    definition: `{\par\noindent\textit{Example}:\ }`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \ProvideLayer: {
+    form: newcommand,
+    line: 1117,
+    definition: `[2][]{  \IfLayerExists{#2}{  }{\DeclareNewLayer[{#1}]{#2}}}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \declarepostambleX: {
+    form: gdef,
+    line: 797,
+    definition: `#1#2
+\endpostamble{\endgroup  \def^^M{^^J\MetaPrefix\space}  \edef#1{\MetaPrefix\space\checkeoln#2\empty^^J          \MetaPrefix ^^J          \MetaPrefix\space End of file \outFileName'.  }}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \bmod: {
+    form: TODO,
+    line: 889,
+    source: amsmath-2018-12-01.sty,
+    type: TODO
+  },
+  \labelitemii: {
+    form: def,
+    line: 819,
+    definition: `{\bfseries --}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \captionformat: {
+    form: newcommand,
+    line: 5519,
+    definition: `{:\ }`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \checkorder: {
+    form: def,
+    line: 607,
+    definition: `{  \expandafter\expandafter\expandafter
+  \checkorderX\expandafter\curinfiles
+  \expandafter\qStop\inputfiles\qStop
+  }`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \ReplaceFile: {
+    form: newcommand,
+    line: 275,
+    definition: `{  \PackageError{scrlfile}{    usage of not documented command \string\ReplaceFile'  }{    Command \string\ReplaceFile' has been implemented accidentally in
+    KOMA-Script 2.96\MessageBreak
+    and replaced by \string\ReplaceInput' in KOMA-Script 3.12.\MessageBreak
+    You should replace \string\ReplaceFile' by \string\ReplaceInput' to
+    avoid this error\MessageBreak
+    message  }  \ReplaceInput
+}`,
+    source: scrlfile-patcholdlatex.sty,
+    type: MACRO
+  },
+  \cleardoubleevenemptypage: {
+    form: newcommand,
+    line: 1328,
+    definition: `{\cleardoubleevenpageusingstyle{empty}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \DocInput: {
+    form: def,
+    line: 896,
+    definition: `#1{\MakePercentIgnore\input{#1}\MakePercentComment}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \headfont: {
+    form: newcommand,
+    line: 5411,
+    definition: `{\normalfont\normalcolor\slshape}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \LaTeXcomp: {
+    form: newcommand,
+    line: 73,
+    definition: `{The \LaTeX{} Companion}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \labelitemiv: {
+    form: newcommand,
+    line: 358,
+    definition: ` {\labelitemfont \textperiodcentered}`,
+    source: article.cls,
+    type: MACRO
+  },
+  \kerneltmpDoNotUse: {
+    form: def,
+    line: 8773,
+    definition: ` ####2
+              {
+                \str_if_eq:nnT {#3} { before }
+                  { \token_to_str:N \UseHook { cmd / #2 / #3 } }
+                ####3
+                \str_if_eq:nnT {#3} { after }
+                  { \token_to_str:N \UseHook { cmd / #2 / #3 } }
+              }`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \cnmm: {
+    form: providecommand,
+    line: 125,
+    definition: `[3]{\cn{#1}\cnbreak\embrace{#2}\cnbreak\embrace{#3}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \ActivateGenericHook: {
+    form: def,
+    line: 7975,
+    definition: ` #1 { }`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \mmol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8624,
+    definition: ` { \milli \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \LaTeXNews: {
+    form: newcommand,
+    line: 616,
+    definition: `{\LaTeX~News}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \makeindex: {
+    form: TODO,
+    line: 50,
+    source: showidx.sty,
+    type: TODO
+  },
+  \katal: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7404,
+    definition: `     { kat }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \nonumberline: {
+    form: newcommand,
+    line: 559,
+    definition: `{}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \latex: {
+    form: def,
+    line: 155,
+    definition: `/{{\protect\LaTeX}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \SLiTeX: {
+    form: DeclareRobustCommand,
+    line: 229,
+    definition: `{{   \normalfont S\kern -.06em
+   {\scshape l\kern -.035emi}\kern -.06em
+   \TeX}}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \IfClassLoadedWithOptionsF: {
+    form: def,
+    line: 22534,
+    definition: `   #1#2{\IfClassLoadedWithOptionsTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \MakePercentComment: {
+    form: def,
+    line: 895,
+    definition: `{\catcode\%14\relax}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \textindent: {
+    form: def,
+    line: 186,
+    definition: `#1{\indent\llap{#1\enspace}\ignorespaces}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \nonbreakingspace: {
+    form: def,
+    line: 1351,
+    definition: `{\unskip\nobreak\ \ignorespaces}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \scriptsize: {
+    form: def,
+    line: 185,
+    definition: `{\SMALL}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \requestedLaTeXdate: {
+    form: def,
+    line: 451,
+    definition: `{0}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \package: {
+    form: newcommand,
+    line: 638,
+    definition: `[1]{\textsf{#1}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \thinspace: {
+    form: def,
+    line: 11540,
+    definition: `{\kern .16667em }`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \currentpagestyle: {
+    form: newcommand,
+    line: 2160,
+    definition: `{}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \bfdefault: {
+    form: def,
+    line: 109,
+    definition: `{bx}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \layertextmode: {
+    form: newcommand,
+    line: 1679,
+    definition: `[1]{#1}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \MakeShortverb: {
+    form: def,
+    line: 721,
+    definition: `{\typeout{*** Switch to \noexpand\MakeShortVerb
+                         syntax, this is obsolete ***}\MakeShortVerb}`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \bibliofont: {
+    form: newcommand,
+    line: 1262,
+    definition: `{\footnotesize}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \returnaddress: {
+    form: newcommand,
+    line: 258,
+    definition: `{}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \BookmarkDriverDefault: {
+    form: providecommand,
+    line: 1086,
+    definition: `{dvips}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \labelitemiii: {
+    form: newcommand,
+    line: 357,
+    definition: `{\labelitemfont \textasteriskcentered}`,
+    source: article.cls,
+    type: MACRO
+  },
+  \cleardoubleoddstandardpage: {
+    form: newcommand,
+    line: 1314,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \endcenter: {
+    form: def,
+    line: 16013,
+    definition: `{\endtrivlist}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \IfUseNumber: {
+    form: newcommand,
+    line: 3455,
+    definition: `[2]{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \seeonly: {
+    form: newcommand,
+    line: 1432,
+    definition: `[2]{\emph{\seeonlyname} #1}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \chaptermarkformat: {
+    form: newcommand,
+    line: 5837,
+    definition: `{\chapappifchapterprefix{\ }  \thechapter\autodot\enskip}`,
+    source: scrbook.cls,
+    type: MACRO
+  },
+  \cnom: {
+    form: providecommand,
+    line: 126,
+    definition: `[1]{\cn{#1}\cnbreak\ommitude}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \henry: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7402,
+    definition: `     { H }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \IfClassLoadedWithOptionsT: {
+    form: def,
+    line: 22533,
+    definition: ` #1#2#3{\IfClassLoadedWithOptionsTF{#1}{#2}{#3}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \NewMirroredHookPair: {
+    form: def,
+    line: 8122,
+    definition: `#1#2{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \oddline: {
+    form: def,
+    line: 274,
+    definition: `{\cr
+  \noalign{\nointerlineskip}
+  \multispan{19}\hrulefill&
+  \setbox0=\hbox{\lower 2.3pt\hbox{\hex{\h x}}}\smash{\box0}\cr
+  \noalign{\nointerlineskip}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \markdouble: {
+    form: providecommand,
+    line: 412,
+    definition: `[1]{\markboth{#1}{#1}}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \endgraf: {
+    form: let,
+    line: 566,
+    definition: =\par,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \choose: {
+    form: def,
+    line: 16183,
+    definition: `{\atopwithdelims()}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \equation: {
+    form: def,
+    line: 19806,
+    definition: `{$$\refstepcounter{equation}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \seeonlyname: {
+    form: newcommand,
+    line: 1429,
+    definition: `{see}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \docdate: {
+    form: def,
+    line: 49,
+    definition: ` {2026-06-01}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \title: {
+    form: TODO,
+    line: 435,
+    source: amsproc.cls,
+    type: TODO
+  },
+  \bigr: {
+    form: DeclareRobustCommand,
+    line: 16169,
+    definition: `{\mathclose\big}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \quotechar: {
+    form: def,
+    line: 521,
+    definition: `{!}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \qcamp: {
+    form: DeclareRobustCommand,
+    line: 196,
+    definition: `{\qc\&}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \qedsymbol: {
+    form: providecommand,
+    line: 1813,
+    definition: `{\openbox}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \bigl: {
+    form: DeclareRobustCommand,
+    line: 16167,
+    definition: `{\mathopen\big}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \addsubsectiontocentry: {
+    form: newcommand,
+    line: 4974,
+    definition: `[2]{  \addtocentrydefault{subsection}{#1}{#2}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \bigm: {
+    form: DeclareRobustCommand,
+    line: 16168,
+    definition: `{\mathrel\big}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \longleftrightarrow: {
+    form: def,
+    line: 684,
+    definition: `{\DOTSB\leftarrow\joinrel\rightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \DeleteShortverb: {
+    form: def,
+    line: 723,
+    definition: `{\typeout{*** Switch to \noexpand\DeleteShortVerb
+                         syntax, this is obsolete ***}\DeleteShortVerb}`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \NEWfeature: {
+    form: newcommand,
+    line: 197,
+    definition: `[1]{   \hskip 1sp \marginpar{\small\sffamily\raggedright
+     New feature\\#1}}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \opt: {
+    form: newcommand,
+    line: 182,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \bigg: {
+    form: TODO,
+    line: 720,
+    source: amsmath-2018-12-01.sty,
+    type: TODO
+  },
+  \prime: {
+    form: TODO,
+    line: 310,
+    source: amstex.sty,
+    type: TODO
+  },
+  \punct: {
+    form: def,
+    line: 226,
+    definition: `{\par\dopunct{min}\dopunct{pig}\dopunct{hid}
+  \dopunct{HIE}\dopunct{TIP}\dopunct{fluff}
+  \$1,234.56 + 7/8 = 9\% @ \#0\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \cnat: {
+    form: DeclareRobustCommand,
+    line: 203,
+    definition: `{  \ncn{\!}\index{"@@{\ntt\bslchar\qcat}}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \mol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8619,
+    definition: `  {        \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \gcd: {
+    form: def,
+    line: 429,
+    definition: `{\qopname\relax n{gcd}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \IfPackageLoadedT: {
+    form: def,
+    line: 22519,
+    definition: ` #1#2{\IfPackageLoadedTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \ifiscounter: {
+    form: providecommand,
+    line: 946,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifiscounter'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifiscounter' by \string\Ifiscounter'  }  \Ifiscounter
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \dopunct: {
+    form: def,
+    line: 229,
+    definition: `#1{#1,\ #1:\ #1;\ #1'\ ?#1?\ !#1!\ (#1)\ [#1]\
+               #1*\ #1.\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \GeV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8662,
+    definition: ` { \giga  \electronvolt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \rmdefault: {
+    form: def,
+    line: 104,
+    definition: `{lcmss}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \volt: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7415,
+    definition: `      { V }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ndash: {
+    form: providecommand,
+    line: 72,
+    definition: `{\textendash\penalty\exhyphenpenalty}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \pnumfont: {
+    form: newcommand,
+    line: 5410,
+    definition: `{\normalfont\normalcolor}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \theindex: {
+    form: TODO,
+    line: 570,
+    source: doc.sty,
+    type: TODO
+  },
+  \ifisdimen: {
+    form: providecommand,
+    line: 726,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisdimen'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisdimen' by \string\Ifisdimen'  }  \Ifisdimen
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \goodbreak: {
+    form: def,
+    line: 609,
+    definition: `{\par\penalty-500 }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \abovewithdelims: {
+    form: renewcommand,
+    line: 231,
+    definition: `{\primfrac{abovewithdelims}}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \slash: {
+    form: def,
+    line: 604,
+    definition: `{/\penalty\exhyphenpenalty}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \iff: {
+    form: def,
+    line: 691,
+    definition: `{\DOTSB\;\Longleftrightarrow\;}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \clearmainofpairofpagestyles: {
+    form: newcommand,
+    line: 1597,
+    definition: `{  \ihead{}\chead{}\ohead{}\ifoot{}\cfoot{}\ofoot{}}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \citations: {
+    form: newenvironment,
+    line: 605,
+    definition: `{   \list{}{      \renewcommand{\makelabel}[1]{\itshape{##1},}   }}{   \endlist
+}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \sptilde: {
+    form: def,
+    line: 31,
+    definition: `{^\sim}`,
+    source: amsxtra.sty,
+    type: MACRO
+  },
+  \endarray: {
+    form: def,
+    line: 17206,
+    definition: `{\crcr\egroup\egroup}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \qquad: {
+    form: def,
+    line: 9957,
+    definition: `{\hskip2em\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \bye: {
+    form: def,
+    line: 335,
+    definition: `{\end{document}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \narrower: {
+    form: def,
+    line: 623,
+    definition: `{  \advance\leftskip\parindent
+  \advance\rightskip\parindent}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \RedeclareLayer: {
+    form: newcommand,
+    line: 1121,
+    definition: `[2][]{  \IfLayerExists{#2}{}{    \PackageError{scrlayer}{layer #2' not yet defined}{      You may declare only already declared layers using
+      \string\RedeclareLayer.\MessageBreak
+      See also the alternatives
+      \string\DeclareLayer and \string\ProvideLayer.\MessageBreak
+      Nevertheless, if you'll continue, declaration will be done.}  }  \DeclareLayer[{#1}]{#2}}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \value: {
+    form: def,
+    line: 10663,
+    definition: `#1{\csname c@#1\endcsname}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \vmatrix: {
+    form: def,
+    line: 911,
+    definition: `{\left|\matrix}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \FamilyKeyStateNeedValue: {
+    form: newcommand,
+    line: 224,
+    definition: `{  \let\FamilyKeyState\FamilyKeyStateNeedValue
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \itdefault: {
+    form: def,
+    line: 107,
+    definition: `{sl}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \omitaccents: {
+    form: def,
+    line: 332,
+    definition: `{\let\moretext=\relax}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \processFile: {
+    form: def,
+    line: 911,
+    definition: `#1#2#3#4{  \generateFile{#1.#3}{#4}{\from{#1.#2}{\Options}}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \extracolsep: {
+    form: def,
+    line: 17202,
+    definition: `#1{\tabskip #1\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \nopreamble: {
+    form: def,
+    line: 807,
+    definition: `{\usepreamble\empty}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \LastTOCLevelWasLower: {
+    form: newcommand,
+    line: 3036,
+    definition: `{}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \matrix: {
+    form: TODO,
+    line: 1042,
+    source: amsmath.sty,
+    type: TODO
+  },
+  \var: {
+    form: newcommand,
+    line: 188,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \XdivY: {
+    form: newcommand,
+    line: 607,
+    definition: `[2]{  \numexpr ( #1 + #2 / 2 ) / #2 - 1\relax
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \FreeIII: {
+    form: newcommand,
+    line: 109,
+    definition: `[1]{\csname #1.FIII\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \ttdefault: {
+    form: def,
+    line: 106,
+    definition: `{lcmtt}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \obeyspaces: {
+    form: def,
+    line: 662,
+    definition: `{\catcode\ \active}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \electronvolt: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7423,
+    definition: `     { eV }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ifstrstart: {
+    form: providecommand,
+    line: 669,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifstrstart'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifstrstart' by \string\Ifstrstart'  }  \Ifstrstart
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \FreeI: {
+    form: newcommand,
+    line: 106,
+    definition: `[1]{\csname #1.FI\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \blockHead: {
+    form: def,
+    line: 159,
+    definition: `{}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \appendixname: {
+    form: def,
+    line: 1065,
+    definition: `{Appendix}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \verbvisiblespace: {
+    form: DeclareRobustCommand,
+    line: 16071,
+    definition: `
+           {\leavevmode{\usefont{OT1}{cmtt}{m}{n}\asciispace}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \indexintro: {
+    form: newcommand,
+    line: 1185,
+    definition: `{}`,
+    source: amsbook.cls,
+    type: MACRO
+  },
+  \chartstrut: {
+    form: def,
+    line: 291,
+    definition: `{\lower4.5pt\vbox to14pt{}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \guardStack: {
+    form: def,
+    line: 158,
+    definition: `{}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \AA: {
+    form: def,
+    line: 565,
+    definition: ` {\r A}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \IfHookExistsTF: {
+    form: def,
+    line: 8143,
+    definition: ` #1#2#3{#3}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \qbeziermax: {
+    form: def,
+    line: 17758,
+    definition: `{500}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \declarepostamble: {
+    form: def,
+    line: 793,
+    definition: `{\begingroup
+\catcode\ =12 \catcode\^^M=13
+\declarepostambleX}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \IfPackageLoadedF: {
+    form: def,
+    line: 22520,
+    definition: `   #1{\IfPackageLoadedTF{#1}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \BreakBibliography: {
+    form: newcommand,
+    line: 6715,
+    definition: `[1]{  \ClassWarning{\KOMAClassName}{    You've used \string\BreakBibliography\space either outside of\MessageBreak
+    the bibliography or thebibliography' was redefined\MessageBreak
+    incompatible, e.g., using a bibliography package.\MessageBreak
+    \string\BreakBibliography\space ignored  }}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \fmtname: {
+    form: def,
+    line: 697,
+    definition: `{LaTeX2e}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \mathstrut: {
+    form: DeclareRobustCommand,
+    line: 16207,
+    definition: `{\vphantom(}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \DeclareHookRule: {
+    form: def,
+    line: 8140,
+    definition: ` #1#2#3#4{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \addtoy: {
+    form: newcommand,
+    line: 140,
+    definition: `{\addtocounter{y}}`,
+    source: testpage.tex,
+    type: MACRO
+  },
+  \addtox: {
+    form: newcommand,
+    line: 139,
+    definition: `{\addtocounter{x}}`,
+    source: testpage.tex,
+    type: MACRO
+  },
+  \FamilyKeyState: {
+    form: def,
+    line: 270,
+    definition: `{Option extendedfeature' too late}`,
+    source: scrextend.sty,
+    type: MACRO
+  },
+  \NEWdescription: {
+    form: newcommand,
+    line: 200,
+    definition: `[1]{   \hskip 1sp \marginpar{\small\sffamily\raggedright
+     New description\\#1}}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \raggeddictumauthor: {
+    form: newcommand,
+    line: 5107,
+    definition: `{\raggedleft}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \negthickspace: {
+    form: DeclareRobustCommand,
+    line: 16286,
+    definition: `{\tmspace-\thickmuskip{.2777em}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \encapchar: {
+    form: def,
+    line: 523,
+    definition: `{|}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \mdash: {
+    form: providecommand,
+    line: 71,
+    definition: `{\textemdash\penalty\exhyphenpenalty}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \NewReversedHook: {
+    form: def,
+    line: 8121,
+    definition: `#1{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \AW: {
+    form: newcommand,
+    line: 617,
+    definition: `{Addison Wesley}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \cnbang: {
+    form: DeclareRobustCommand,
+    line: 201,
+    definition: `{  \ncn{\!}\index{"!@{\ntt\bslchar\qcbang}}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \nfssfontfileversion: {
+    form: def,
+    line: 44,
+    definition: `{v2.2f}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \biggr: {
+    form: DeclareRobustCommand,
+    line: 16175,
+    definition: `{\mathclose\bigg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \showdirectory: {
+    form: def,
+    line: 864,
+    definition: `#1{\WriteToDir}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \biggl: {
+    form: DeclareRobustCommand,
+    line: 16173,
+    definition: `{\mathopen\bigg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \biggm: {
+    form: DeclareRobustCommand,
+    line: 16174,
+    definition: `{\mathrel\bigg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \newblock: {
+    form: TODO,
+    line: 2097,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \FirstName: {
+    form: newcommand,
+    line: 102,
+    definition: `[1]{\csname #1.FN\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \normalsize: {
+    form: renewcommand,
+    line: 36,
+    definition: `{\fontsize{10pt}{12pt}\selectfont}`,
+    source: minimal.cls,
+    type: MACRO
+  },
+  \name: {
+    form: newcommand,
+    line: 153,
+    definition: `[1]{\def\fromname{#1}}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \space: {
+    form: def,
+    line: 72,
+    definition: `{ }`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \AmSLaTeX: {
+    form: newcommand,
+    line: 622,
+    definition: `{\mbox{\AmS-\LaTeX}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \bowtie: {
+    form: DeclareRobustCommand,
+    line: 378,
+    definition: `{\mathrel\triangleright\joinrel\mathrel\triangleleft}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \AfterEndEnvironment: {
+    form: newcommand,
+    line: 16005,
+    definition: `[2][.]   {\AddToHook{env/#2/after}[#1]}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \lowers: {
+    form: def,
+    line: 213,
+    definition: `{\docomprehensive\complower{a}{z}{'31}{'34}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \Vec: {
+    form: def,
+    line: 873,
+    definition: `{\vec}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \mole: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7365,
+    definition: `     { mol }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ulcdefault: {
+    form: newcommand,
+    line: 12903,
+    definition: `{ulc}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \copyrightinfo: {
+    form: def,
+    line: 259,
+    definition: `#1#2{}`,
+    source: amsbooka.sty,
+    type: MACRO
+  },
+  \thempfn: {
+    form: def,
+    line: 18411,
+    definition: `{\thefootnote}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \IfUsePrefixLine: {
+    form: newcommand,
+    line: 3755,
+    definition: `[2]{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \othersectionlevelsformat: {
+    form: newcommand,
+    line: 4999,
+    definition: `[3]{#3\autodot\enskip}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \labelformat: {
+    form: def,
+    line: 18670,
+    definition: `#1{\expandafter\def\csname p@#1\endcsname##1}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \mohm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8703,
+    definition: ` { \milli \ohm }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \xtxHanSpace: {
+    form: gdef,
+    line: 26230,
+    definition: `{\hskip0.2em plus 0.2em minus 0.1em\relax}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \endtabular: {
+    form: def,
+    line: 20438,
+    definition: `{\crcr\egroup\egroup $\egroup}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \brack: {
+    form: def,
+    line: 16184,
+    definition: `{\atopwithdelims[]}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \moretext: {
+    form: def,
+    line: 329,
+    definition: `{?But aren't Kafka's Schlo\ss{} and \AE sop's
+\OE uvres often na\"\i ve vis-\a-vis the d\ae monic ph\oe nix's
+official r\^ole in fluffy souffl\'es? }`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \documentstyle: {
+    form: def,
+    line: 19334,
+    definition: `{  \makeatletter\input{latex209.def}\makeatother
+  \documentclass}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \PlainTeX: {
+    form: def,
+    line: 892,
+    definition: `{\textsc{Plain}\kern2pt\TeX}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \brace: {
+    form: def,
+    line: 16185,
+    definition: `{\atopwithdelims\{\}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \arctan: {
+    form: def,
+    line: 418,
+    definition: `{\qopname\relax{no}{arctan}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mbox: {
+    form: DeclareRobustCommand,
+    line: 16687,
+    definition: `[1]{\leavevmode\hbox{#1}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \AtVeryVeryEnd: {
+    form: newcommand,
+    line: 51,
+    definition: `     {\AddToHook{enddocument/end}}`,
+    source: atveryend-ltx.sty,
+    type: MACRO
+  },
+  \bold: {
+    form: def,
+    line: 1983,
+    definition: `{\mathbf}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \alphabet: {
+    form: def,
+    line: 210,
+    definition: `{\setchar\background\complower}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \defaultfont: {
+    form: def,
+    line: 1855,
+    definition: `{\normalfont}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \eqnarray: {
+    form: TODO,
+    line: 946,
+    source: amsproc.cls,
+    type: TODO
+  },
+  \MakePercentIgnore: {
+    form: def,
+    line: 894,
+    definition: `{\catcode\%9\relax}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \LPPL: {
+    form: providecommand,
+    line: 67,
+    definition: `{\textsc{lppl}}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \labelenumiv: {
+    form: def,
+    line: 815,
+    definition: `{(\theenumiv)}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \usedir: {
+    form: def,
+    line: 863,
+    definition: `#1{\edef\destdir{\WriteToDir}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \endvmatrix: {
+    form: def,
+    line: 912,
+    definition: `{\endmatrix\right|}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \cleardoubleemptypage: {
+    form: newcommand,
+    line: 1361,
+    definition: `{\cleardoublepageusingstyle{empty}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \tan: {
+    form: def,
+    line: 448,
+    definition: `{\qopname\relax{no}{tan}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \error: {
+    form: newenvironment,
+    line: 223,
+    definition: `{  \begingroup\catcode\\=12 \expandafter\endgroup\errora
+}{  \endtrivlist
+}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \unlhd: {
+    form: let,
+    line: 1967,
+    definition: \trianglelefteq,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \gram: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7370,
+    definition: ` { g }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \abstractname: {
+    form: newcommand,
+    line: 779,
+    definition: `{Abstract}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \hectare: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7424,
+    definition: `          { ha }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \markright: {
+    form: DeclareRobustCommand,
+    line: 19029,
+    definition: `[1]{    \mark_insert:nn{2e-right}{#1}
+    \tl_if_empty:nF{#1}{ \mark_insert:nn{2e-right-nonempty}{#1} }
+}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \gray: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7400,
+    definition: `      { Gy }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \sloppy: {
+    form: def,
+    line: 1265,
+    definition: `{\tolerance9999 \emergencystretch 3em\relax}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \fmol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8620,
+    definition: ` { \femto \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \addsectiontocentry: {
+    form: newcommand,
+    line: 4971,
+    definition: `[2]{  \addtocentrydefault{section}{#1}{#2}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \tanh: {
+    form: def,
+    line: 449,
+    definition: `{\qopname\relax{no}{tanh}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ampere: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7367,
+    definition: `   { A }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \storedpar: {
+    form: def,
+    line: 203,
+    definition: `{\par}`,
+    source: ltluatex.tex,
+    type: MACRO
+  },
+  \IfPackageAtLeastT: {
+    form: def,
+    line: 22523,
+    definition: `#1#2#3{\IfPackageAtLeastTF{#1}{#2}{#3}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \replaceAllInAuxI: {
+    form: def,
+    line: 524,
+    definition: `{  \expandafter\replaceAllInAuxII\tempa\replaceAllInAuxI\empty
+}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \DeclareTextAccentDefault: {
+    form: def,
+    line: 10506,
+    definition: `#1#2{   \DeclareTextCommandDefault#1{\UseTextAccent{#2}#1}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \captionsnswissgerman: {
+    form: providecommand,
+    line: 2655,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \author: {
+    form: TODO,
+    line: 438,
+    source: amsproc.cls,
+    type: TODO
+  },
+  \coverpageleftmargin: {
+    form: newcommand,
+    line: 3114,
+    definition: `{  \dimexpr \evensidemargin+1in\relax
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \Grave: {
+    form: def,
+    line: 868,
+    definition: `{\grave}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \sourcecode: {
+    form: newcommand,
+    line: 71,
+    definition: `{\LaTeX: the program}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \subsection: {
+    form: TODO,
+    line: 545,
+    source: ltnews.cls,
+    type: TODO
+  },
+  \ClassName: {
+    form: newcommand,
+    line: 126,
+    definition: `{  article}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \theCodelineNo: {
+    form: def,
+    line: 872,
+    definition: `{\rmfamily\scriptsize\arabic{CodelineNo}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \arcsin: {
+    form: def,
+    line: 417,
+    definition: `{\qopname\relax{no}{arcsin}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mediumseries: {
+    form: def,
+    line: 331,
+    definition: `{\fontseries\seriesdefault\selectfont}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \endmatrix: {
+    form: def,
+    line: 878,
+    definition: `{\endarray \hskip -\arraycolsep}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \TeV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8663,
+    definition: ` { \tera  \electronvolt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \colon: {
+    form: def,
+    line: 344,
+    definition: `{\nobreak\mskip2mu\mathpunct{}\nonscript
+  \mkern-\thinmuskip{:}\mskip6muplus1mu\relax}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \pagename: {
+    form: newcommand,
+    line: 394,
+    definition: `{Page}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \endsloppypar: {
+    form: def,
+    line: 19048,
+    definition: `{\par}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \inf: {
+    form: def,
+    line: 431,
+    definition: `{\qopname\relax n{inf}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mainmatter: {
+    form: TODO,
+    line: 241,
+    source: amsldoc.cls,
+    type: TODO
+  },
+  \Biggl: {
+    form: DeclareRobustCommand,
+    line: 16176,
+    definition: `{\mathopen\Bigg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \oint: {
+    form: TODO,
+    line: 624,
+    source: amsmath.sty,
+    type: TODO
+  },
+  \int: {
+    form: TODO,
+    line: 623,
+    source: amsmath.sty,
+    type: TODO
+  },
+  \thesection: {
+    form: TODO,
+    line: 5910,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \Biggm: {
+    form: DeclareRobustCommand,
+    line: 16177,
+    definition: `{\mathrel\Bigg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \telephone: {
+    form: newcommand,
+    line: 157,
+    definition: `[1]{\def\telephonenum{#1}}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \subsubsection: {
+    form: TODO,
+    line: 552,
+    source: ltnews.cls,
+    type: TODO
+  },
+  \dictumauthorformat: {
+    form: newcommand,
+    line: 5105,
+    definition: `[1]{(#1)}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \Biggr: {
+    form: DeclareRobustCommand,
+    line: 16178,
+    definition: `{\mathclose\Bigg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \hook: {
+    form: providecommand,
+    line: 45,
+    definition: `[1]{\texttt{#1\DescribeHook[noprint]{#1}}}`,
+    source: ltxdoc-extra.ltx,
+    type: MACRO
+  },
+  \IfPackageAtLeastF: {
+    form: def,
+    line: 22524,
+    definition: `  #1#2{\IfPackageAtLeastTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \labelenumi: {
+    form: def,
+    line: 807,
+    definition: `{(\theenumi)}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \PrintDescribeMacro: {
+    form: def,
+    line: 331,
+    definition: `#1{\strut \MacroFont \string #1\ }`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \modguide: {
+    form: newcommand,
+    line: 70,
+    definition: `{Modifying \LaTeX}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \raggedsection: {
+    form: newcommand,
+    line: 3757,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \replaceAllIn: {
+    form: def,
+    line: 518,
+    definition: `#1#2#3{  \long\def\tempa##1##2#2{    ##2\qMark\replaceAllInAuxIII#3##1  }  \edef#1{\expandafter\replaceAllInAuxI#1\qMark#2\qStop}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \tracingall: {
+    form: gdef,
+    line: 727,
+    definition: `{\loggingall\showoverfull}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \GW: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8653,
+    definition: `  { \giga  \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ShowIndexingState: {
+    form: def,
+    line: 389,
+    definition: ` {
+  \__doc_trace:e{Show~ doc~ indexing~ state:}
+  \seq_show:N  \l__doc_donotindex_seq
+  \prop_show:N \g__doc_idxtype_prop
+}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \filbreak: {
+    form: def,
+    line: 608,
+    definition: `{\par\vfil\penalty-200\vfilneg}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \DeclareTextSymbolDefault: {
+    form: def,
+    line: 10504,
+    definition: `#1#2{   \DeclareTextCommandDefault#1{\UseTextSymbol{#2}#1}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \iseventeenpt: {
+    form: def,
+    line: 112,
+    definition: `{16.59}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \bmatrix: {
+    form: def,
+    line: 909,
+    definition: `{\left[\matrix}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \SpecialIndex: {
+    form: def,
+    line: 1229,
+    definition: `     {\CodeMacroIndex{code}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \tex: {
+    form: def,
+    line: 157,
+    definition: `/{{\protect\TeX}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \steradian: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7413,
+    definition: ` { sr }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \optvalue: {
+    form: newcommand,
+    line: 183,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \impliedby: {
+    form: def,
+    line: 324,
+    definition: `{\DOTSB\;\Longleftarrow\;}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \over: {
+    form: renewcommand,
+    line: 226,
+    definition: `{\primfrac{over}}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \unsetattribute: {
+    form: def,
+    line: 130,
+    definition: `#1{#1=-"7FFFFFFF\relax}`,
+    source: ltluatex.tex,
+    type: MACRO
+  },
+  \decibel: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7420,
+    definition: `          { \deci \bel }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \activevert: {
+    form: def,
+    line: 428,
+    definition: `{\verb|}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \ifpdfoutput: {
+    form: providecommand,
+    line: 1440,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifpdfoutput'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifpdfoutput' by \string\Ifpdfoutput'  }  \Ifpdfoutput
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \ltcmddate: {
+    form: def,
+    line: 1865,
+    definition: `{2026-07-28}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \ifkomavarempty: {
+    form: newcommand,
+    line: 3096,
+    definition: `{  \ClassWarning{\KOMAClassName}{    Usage of deprecated command \string\ifkomavarempty'.\MessageBreak
+    The command has been renamed because of \MessageBreak
+    a recommendation of LaTeX3 team members.\MessageBreak
+    Please replace \string\ifkomavarempty' by \string\Ifkomavarempty'  }  \Ifkomavarempty
+}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \DestroyLayer: {
+    form: newcommand,
+    line: 1176,
+    definition: `[1]{  \IfLayerExists{#1}{    \expandafter\let\csname scr@l@#1@mode\endcsname\relax
+    \expandafter\let\csname scr@l@#1@x\endcsname\relax
+    \expandafter\let\csname scr@l@#1@y\endcsname\relax
+    \expandafter\let\csname scr@l@#1@w\endcsname\relax
+    \expandafter\let\csname scr@l@#1@h\endcsname\relax
+    \expandafter\let\csname scr@l@#1@align\endcsname\relax
+    \expandafter\let\csname scr@l@#1@contents\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@background\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@backgroundfalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@backgroundtrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@foreground\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@foregroundfalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@foregroundtrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@odd\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@oddfalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@oddtrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@even\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@evenfalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@eventrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@oneside\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@onesidefalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@onesidetrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@twoside\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@twosidefalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@twosidetrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@floatpage\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@floatpagefalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@floatpagetrue\endcsname\relax
+    \expandafter\let\csname if@scr@l@#1@nonfloatpage\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@nonfloatpagefalse\endcsname\relax
+    \expandafter\let\csname @scr@l@#1@nonfloatpagetrue\endcsname\relax
+    \expandafter\let\csname scr@l@#1@precontents@hook\relax
+    \expandafter\let\csname scr@l@#1@postcontents@hook\relax
+    \expandafter\let\csname scr@l@#1@artifact\relax
+  }{  }}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \xtxHanGlue: {
+    form: gdef,
+    line: 26229,
+    definition: `{\hskip0pt plus 0.1em\relax}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \cleardoublepageusingstyle: {
+    form: newcommand,
+    line: 1359,
+    definition: `[1]{\clearpage
+  {\pagestyle{#1}\cleardoublestandardpage}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \itemize: {
+    form: TODO,
+    line: 859,
+    source: amsproc.cls,
+    type: TODO
+  },
+  \rVert: {
+    form: gdef,
+    line: 330,
+    definition: `{\delimiter"526B30D }`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ExpandArgsCS: {
+    form: providecommand,
+    line: 105,
+    definition: `[1]{\ExpandArgs{nc}\ExpandArgs{#1}}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \Hz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8613,
+    definition: `  {        \hertz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \minalignsep: {
+    form: newcommand,
+    line: 1252,
+    definition: `{10pt}`,
+    source: amsmath-2018-12-01.sty,
+    type: MACRO
+  },
+  \ltfilehookdate: {
+    form: def,
+    line: 45,
+    definition: `{2026-11-01}`,
+    source: structuredlog.sty,
+    type: MACRO
+  },
+  \endslide: {
+    form: def,
+    line: 181,
+    definition: `{\par\break}`,
+    source: slides.def,
+    type: MACRO
+  },
+  \footnoterule: {
+    form: renewcommand,
+    line: 472,
+    definition: `{}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \theenumiv: {
+    form: TODO,
+    line: 441,
+    source: slides.cls,
+    type: TODO
+  },
+  \file: {
+    form: def,
+    line: 547,
+    definition: `#1#2{\errmessage{Command \string\file' only allowed in
+                          argument to \string\generate'}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \Longleftrightarrow: {
+    form: def,
+    line: 685,
+    definition: `{\DOTSB\Leftarrow\joinrel\Rightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \centerlargechars: {
+    form: def,
+    line: 307,
+    definition: `{
+  \def\reposition{\setbox0=\hbox{$\vcenter{\kern2pt\box0\kern2pt}$}}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \AltMacroFont: {
+    form: def,
+    line: 165,
+    definition: `{\fontencoding\encodingdefault
+                      \fontfamily\ttdefault
+                      \fontseries\mddefault
+                      \fontshape\sldefault
+                      \small
+                      }`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \LaTeXGcomp: {
+    form: newcommand,
+    line: 74,
+    definition: `{The \LaTeX{} Graphics Companion}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \task: {
+    form: def,
+    line: 150,
+    definition: `#1#2{}`,
+    source: source2edoc.cls,
+    type: MACRO
+  },
+  \null: {
+    form: def,
+    line: 570,
+    definition: `{\hbox{}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \partlineswithprefixformat: {
+    form: newcommand,
+    line: 4868,
+    definition: `[3]{  #2#3}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \usebox: {
+    form: DeclareRobustCommand,
+    line: 16770,
+    definition: `[1]{\leavevmode\copy #1\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \listofname: {
+    form: newcommand,
+    line: 744,
+    definition: `{List of}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \plug: {
+    form: providecommand,
+    line: 47,
+    definition: `[1]{\texttt{#1\DescribePlug[noprint]{#1}}}`,
+    source: ltxdoc-extra.ltx,
+    type: MACRO
+  },
+  \filename: {
+    form: def,
+    line: 46,
+    definition: `{docstrip.dtx}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \SliTeX: {
+    form: def,
+    line: 890,
+    definition: `{{\rmfamily S\kern-.06emL\kern-.18em\raise.32ex\hbox
+                {\scshape i}\kern -.03em\TeX}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \ithirtyfourpt: {
+    form: def,
+    line: 116,
+    definition: `{34.4}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \clearscrplain: {
+    form: newcommand,
+    line: 1621,
+    definition: `{  \PackageWarning{scrlayer-scrpage}{    replacing deprecated \string\clearscrplain\space by\MessageBreak
+    \string\clearplainofpairofpagestyles
+  }  \clearplainofpairofpagestyles
+}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \chapterformat: {
+    form: newcommand,
+    line: 5833,
+    definition: `{  \mbox{\chapappifchapterprefix{\nobreakspace}\thechapter\autodot
+    \IfUsePrefixLine{}{\enskip}}}`,
+    source: scrbook.cls,
+    type: MACRO
+  },
+  \complower: {
+    form: def,
+    line: 207,
+    definition: `{\!\doseries{a}{z}\doseries{'31}{'34}\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \IfHookEmptyTF: {
+    form: def,
+    line: 8144,
+    definition: ` #1#2#3{#2}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \cnmsm: {
+    form: providecommand,
+    line: 128,
+    definition: `[4]{  \cn{#1}\cnbreak\embrace{#2}\cnbreak *\embrace{#4}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \DeclareOldFontCommand: {
+    form: def,
+    line: 332,
+    definition: ` #1#2#3{  \wlog{Compatibility mode: definition
+        of \string#1\space ignored.}}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \openbox: {
+    form: newcommand,
+    line: 1804,
+    definition: `{\leavevmode
+  \hbox to.77778em{  \hfil\vrule
+  \vbox to.675em{\hrule width.6em\vfil\hrule}  \vrule\hfil}}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \dotfil: {
+    form: def,
+    line: 548,
+    definition: `{\leaders\hbox to.6em{\hss .\hss}\hfil}`,
+    source: doc-2016-02-15.sty,
+    type: MACRO
+  },
+  \ProvideTextCommandDefault: {
+    form: def,
+    line: 10420,
+    definition: `#1{   \ProvideTextCommand#1?}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \IfClassLoadedF: {
+    form: def,
+    line: 22522,
+    definition: `     #1{\IfClassLoadedTF{#1}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \preamble: {
+    form: def,
+    line: 809,
+    definition: `{\usepreamble\defaultpreamble
+  \declarepreamble\defaultpreamble}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \layerrawmode: {
+    form: newcommand,
+    line: 1678,
+    definition: `[1]{#1}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \LPPLsection: {
+    form: providecommand,
+    line: 61,
+    definition: `{\section*}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \titlefont: {
+    form: newcommand,
+    line: 3134,
+    definition: `{\sectfont}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \FamilyElseValue: {
+    form: def,
+    line: 745,
+    definition: `{, semi'}`,
+    source: typearea.sty,
+    type: MACRO
+  },
+  \hours: {
+    form: def,
+    line: 77,
+    definition: `{\n=\time \divide\n 60
+  \m=-\n \multiply\m 60 \advance\m \time
+  \twodigits\n\twodigits\m}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \IfClassLoadedT: {
+    form: def,
+    line: 22521,
+    definition: `   #1#2{\IfClassLoadedTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \idotsint: {
+    form: newcommand,
+    line: 658,
+    definition: `{\DOTSI\protect\MultiIntegral{0}}`,
+    source: amsmath-2018-12-01.sty,
+    type: MACRO
+  },
+  \theenumii: {
+    form: TODO,
+    line: 439,
+    source: slides.cls,
+    type: TODO
+  },
+  \IfFormatAtLeastF: {
+    form: def,
+    line: 22530,
+    definition: `     #1{\IfFormatAtLeastTF{#1}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \ifourteenpt: {
+    form: def,
+    line: 111,
+    definition: `{13.82}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \IfFormatAtLeastT: {
+    form: def,
+    line: 22529,
+    definition: `   #1#2{\IfFormatAtLeastTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \endbmatrix: {
+    form: def,
+    line: 910,
+    definition: `{\endmatrix\right]}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \coverpagerightmargin: {
+    form: newcommand,
+    line: 3117,
+    definition: `{\coverpageleftmargin}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \ooalign: {
+    form: def,
+    line: 635,
+    definition: `{\lineskiplimit-\maxdimen \oalign}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \MN: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8698,
+    definition: ` { \mega  \newton }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \keywordsname: {
+    form: newcommand,
+    line: 780,
+    definition: `{Key words and phrases}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \thesubparagraph: {
+    form: TODO,
+    line: 5924,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \normalbaselines: {
+    form: def,
+    line: 556,
+    definition: `{\lineskip\normallineskip
+  \baselineskip\normalbaselineskip \lineskiplimit\normallineskiplimit}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \parg: {
+    form: providecommand,
+    line: 94,
+    definition: `[1]{  {\ttfamily(}\meta{#1}{\ttfamily)}}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \MW: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8652,
+    definition: `  { \mega  \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \chaptermark: {
+    form: newcommand,
+    line: 267,
+    definition: `[1]{}`,
+    source: book.cls,
+    type: MACRO
+  },
+  \obeylines: {
+    form: gdef,
+    line: 658,
+    definition: `{\catcode\^^M\active \let^^M\par                  }`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \part: {
+    form: TODO,
+    line: 244,
+    source: amsldoc.cls,
+    type: TODO
+  },
+  \litre: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7426,
+    definition: `            { L }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \index: {
+    form: TODO,
+    line: 48,
+    source: showidx.sty,
+    type: TODO
+  },
+  \cleardoublestandardpage: {
+    form: renewcommand,
+    line: 1074,
+    definition: `{\cleardoubleevenstandardpage}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \Mc: {
+    form: providecommand,
+    line: 415,
+    definition: `{Mc}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \dictumrule: {
+    form: newcommand,
+    line: 5102,
+    definition: `{\vskip-1ex\hrulefill\par}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \ccname: {
+    form: newcommand,
+    line: 392,
+    definition: `{cc}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \IfExplAtLeastF: {
+    form: def,
+    line: 1200,
+    definition: `#1{\IfExplAtLeastTF{#1}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \SpecialMainIndex: {
+    form: def,
+    line: 1225,
+    definition: `{\SpecialMainMacroIndex}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \digits: {
+    form: def,
+    line: 215,
+    definition: `{\docomprehensive\compdigs{0}{4}{5}{9}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \descriptionlabel: {
+    form: newcommand,
+    line: 933,
+    definition: `[1]{\hspace\labelsep \upshape\bfseries #1:}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \defaultscriptratio: {
+    form: def,
+    line: 11306,
+    definition: `{.7}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \histnote: {
+    form: newenvironment,
+    line: 176,
+    definition: `{  \trivlist\item[\hspace{\labelsep}\bfseries Historical Note:]}{  \endtrivlist
+}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \ommitude: {
+    form: providecommand,
+    line: 127,
+    definition: `[2][]{{\ntt[#1]}\cnbreak\embrace{#2}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \titlepage: {
+    form: def,
+    line: 803,
+    definition: `{  \clearpage
+  \thispagestyle{empty}\setcounter{page}{0}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \addtolength: {
+    form: def,
+    line: 10807,
+    definition: `#1#2{\advance#1 #2\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \newton: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7407,
+    definition: `    { N }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \surd: {
+    form: DeclareRobustCommand,
+    line: 242,
+    definition: `{{\mathchar"1270}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \translname: {
+    form: def,
+    line: 543,
+    definition: `{Translated by}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \rhd: {
+    form: let,
+    line: 1968,
+    definition: \vartriangleright,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \env: {
+    form: DeclareRobustCommand,
+    line: 133,
+    definition: `[1]{{\ntt#1}\SpecialEnvIndex{#1}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \ifnotundefined: {
+    form: providecommand,
+    line: 636,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifnotundefined'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifnotundefined' by \string\Ifnotundefined'  }  \Ifnotundefined
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \SortIndex: {
+    form: def,
+    line: 487,
+    definition: `#1#2{\index{#1\actualchar#2}}`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \generatefile: {
+    form: def,
+    line: 917,
+    definition: `{\Msg{    ^^Jplease use \string\generateFile\space instead of
+      \string\generatefile!^^J}    \generateFile}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \chapterlineswithprefixformat: {
+    form: newcommand,
+    line: 5737,
+    definition: `[3]{  #2#3}`,
+    source: scrbook.cls,
+    type: MACRO
+  },
+  \!: {
+    form: def,
+    line: 204,
+    definition: `{\discretionary{\background}{\background}{\background}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \plen: {
+    form: newcommand,
+    line: 189,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \pdfstringdefPreHook: {
+    form: providecommand,
+    line: 86,
+    definition: `{}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \FamilyMemberOfKey: {
+    form: newcommand,
+    line: 232,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \sigalign: {
+    form: newcommand,
+    line: 3083,
+    definition: `{}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \*: {
+    form: def,
+    line: 619,
+    definition: `{\leavevmode\lower.8ex\hbox{$\,\widetilde{\ }\,$}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \stackrel: {
+    form: DeclareRobustCommand,
+    line: 16346,
+    definition: `[2]{\mathrel{\mathop{#2}\limits^{#1}}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \-: {
+    form: def,
+    line: 1820,
+    definition: `{\discretionary{-}{}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \mspace: {
+    form: newcommand,
+    line: 179,
+    definition: `[1]{\mskip#1\relax}`,
+    source: amsmath-2018-12-01.sty,
+    type: MACRO
+  },
+  \names: {
+    form: def,
+    line: 221,
+    definition: `{ {\AA}ngel\aa\ Beatrice Claire
+  Diana \'Erica Fran\c{c}oise Ginette H\'el\ene Iris
+  Jackie K\=aren {\L}au\.ra Mar{\'\i}a N\H{a}ta{\l}{\u\i}e {\O}ctave
+  Pauline Qu\^eneau Roxanne Sabine T\~a{\'\j}a Ur\v{s}ula
+  Vivian Wendy Xanthippe Yv{\o}nne Z\"azilie\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \curraddrname: {
+    form: def,
+    line: 499,
+    definition: `{{\itshape Current address}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \URL: {
+    form: newcommand,
+    line: 204,
+    definition: `[1]{\texttt{#1}}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \5: {
+    form: def,
+    line: 222,
+    definition: `{\penalty500 }`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \PrintDescribeEnv: {
+    form: def,
+    line: 333,
+    definition: `#1{\strut \MacroFont #1\ }`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \sethelpcounter: {
+    form: newcommand,
+    line: 88,
+    definition: `[2]{   \setlength{\help}{#2}\setcounter{#1}{\help}}`,
+    source: testpage.tex,
+    type: MACRO
+  },
+  \;: {
+    form: def,
+    line: 19687,
+    definition: `{\mskip\thickmuskip}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \<: {
+    form: def,
+    line: 163,
+    definition: `#1>{\textit{$\langle$#1\/$\rangle$}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \LuaTeX: {
+    form: providecommand,
+    line: 273,
+    definition: `{Lua\TeX}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \captionsngerman: {
+    form: providecommand,
+    line: 2651,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \>: {
+    form: def,
+    line: 19685,
+    definition: `{\mskip\medmuskip}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \PrintMacroName: {
+    form: def,
+    line: 329,
+    definition: `#1{\strut \MacroFont \string #1\ }`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \A: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8607,
+    definition: `  {        \ampere }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \cls: {
+    form: newcommand,
+    line: 170,
+    definition: `{\pkg}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \C: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8688,
+    definition: `   { \coulomb }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \addparttocentry: {
+    form: newcommand,
+    line: 4893,
+    definition: `[2]{  \addtocentrydefault{part}{#1}{#2}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \second: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7366,
+    definition: `   { s }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \IfClassAtLeastF: {
+    form: def,
+    line: 22526,
+    definition: `    #1#2{\IfClassAtLeastTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \aufm: {
+    form: def,
+    line: 1075,
+    definition: `#1{\par\vspace*{12pt}{\flushright #1\par}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \F: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8676,
+    definition: `  {        \farad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \H: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8682,
+    definition: `   { \henry }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Pa: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8699,
+    definition: `  {        \pascal }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \caplabelfont: {
+    form: newcommand,
+    line: 5643,
+    definition: `{\normalfont\normalcolor}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \IfPDFManagementActiveT: {
+    form: def,
+    line: 23276,
+    definition: `#1{\IfPDFManagementActiveTF{#1}{}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \J: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8654,
+    definition: `   { \joule }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \endSb: {
+    form: def,
+    line: 866,
+    definition: `{\crcr\egroup\egroup\egroup}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \K: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8674,
+    definition: ` { \kelvin }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \L: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8637,
+    definition: `  {        \liter }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \N: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8695,
+    definition: `  {        \newton }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \FamilyKeyStateUnknown: {
+    form: newcommand,
+    line: 218,
+    definition: `{  \let\FamilyKeyState\FamilyKeyStateUnknown
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \T: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8692,
+    definition: `   { \tesla }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \cfgguide: {
+    form: newcommand,
+    line: 68,
+    definition: `{Configuration options for \LaTeXe}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \ALPHABET: {
+    form: def,
+    line: 211,
+    definition: `{\setchar\background\compupper}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \V: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8626,
+    definition: `  {        \volt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \IfClassAtLeastT: {
+    form: def,
+    line: 22525,
+    definition: `  #1#2#3{\IfClassAtLeastTF{#1}{#2}{#3}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \IfPDFManagementActiveF: {
+    form: def,
+    line: 23277,
+    definition: `{\IfPDFManagementActiveTF{}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \W: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8647,
+    definition: `   {        \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \unrhd: {
+    form: let,
+    line: 1969,
+    definition: \trianglerighteq,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \issuename: {
+    form: newcommand,
+    line: 472,
+    definition: `{Issue}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \Pr: {
+    form: def,
+    line: 442,
+    definition: `{\qopname\relax n{Pr}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \cos: {
+    form: def,
+    line: 420,
+    definition: `{\qopname\relax{no}{cos}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \moduleOption: {
+    form: def,
+    line: 497,
+    definition: ` @@=#1>#2\endLine{  \maybeMsg{<@@=#1>}  \prepareActiveModule{#1}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \AmS: {
+    form: def,
+    line: 302,
+    definition: `{{\protect\AmSfont
+  A\kern-.1667em\lower.5ex\hbox{M}\kern-.125emS}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \^: {
+    form: def,
+    line: 558,
+    definition: `^M{\ }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \setfootwidth: {
+    form: newcommand,
+    line: 709,
+    definition: `[2][]{  \PackageWarning{scrlayer-scrpage}{    Command \string\setfootwidth' is deprecated.\MessageBreak
+    I'm using \detokenize{\KOMAoptions{footwidth=#2:#1}} instead,\MessageBreak
+    and so should you do}  \KOMAoptions{footwidth=#2:#1}}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \cot: {
+    form: def,
+    line: 422,
+    definition: `{\qopname\relax{no}{cot}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \multiputxy: {
+    form: newcommand,
+    line: 143,
+    definition: `{\multiput(\value{x},\value{y})}`,
+    source: testpage.tex,
+    type: MACRO
+  },
+  \setheadwidth: {
+    form: newcommand,
+    line: 702,
+    definition: `[2][]{  \PackageWarning{scrlayer-scrpage}{    Command \string\setheadwidth' is deprecated.\MessageBreak
+    I'm using \detokenize{\KOMAoptions{headwidth=#2:#1}} instead,\MessageBreak
+    and so should you do}  \KOMAoptions{headwidth=#2:#1}}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \g: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8645,
+    definition: `   { \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Telephone: {
+    form: newcommand,
+    line: 105,
+    definition: `[1]{\csname #1.P\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \DisableGenericHook: {
+    form: def,
+    line: 8124,
+    definition: ` #1{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \l: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8633,
+    definition: `  {        \litre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \m: {
+    form: newcommand,
+    line: 172,
+    definition: `[1]{\mbox{$\langle$\it #1\/$\rangle$}}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \n: {
+    form: def,
+    line: 162,
+    definition: `{n}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \footnotesize: {
+    form: def,
+    line: 184,
+    definition: `{\Small}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \neq: {
+    form: DeclareRobustCommand,
+    line: 314,
+    definition: `{\not=}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \addtime: {
+    form: newcommand,
+    line: 86,
+    definition: `[1]{\addtocounter{seconds}{#1}  \setcounter{minutes}{\value{seconds}}  \global \divide \value{minutes} by 60\relax}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \s: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8706,
+    definition: `  { \second }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \LaTeXWcomp: {
+    form: newcommand,
+    line: 75,
+    definition: `{The \LaTeX{} Web Companion}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \siemens: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7411,
+    definition: `   { S }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \hertz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7401,
+    definition: `     { Hz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \stopletter: {
+    form: newcommand,
+    line: 257,
+    definition: `{}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \thesubsection: {
+    form: TODO,
+    line: 5916,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \endchart: {
+    form: def,
+    line: 298,
+    definition: `{\cr\noalign{\hrule}
+  \raise11.5pt\null&&&\hex 8&&\hex 9&&\hex A&&\hex B&
+  &\hex C&&\hex D&&\hex E&&\hex F&\cr\egroup$$\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \y: {
+    form: def,
+    line: 161,
+    definition: `{y}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \abstract: {
+    form: renewenvironment,
+    line: 119,
+    definition: `  {\section*{\abstractname}}
+  {\par}`,
+    source: proc.sty,
+    type: MACRO
+  },
+  \urlbreak: {
+    form: def,
+    line: 60,
+    definition: `#1{        \mathcode#1="8000
+        \begingroup \lccode\~=#1 \lowercase{\endgroup \edef~}        {\mathchar\number#1\penalty\hyphenpenalty}    }`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \IfPackageLoadedWithOptionsF: {
+    form: def,
+    line: 22532,
+    definition: `   #1#2{\IfPackageLoadedWithOptionsTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \cnt: {
+    form: newcommand,
+    line: 186,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \shapedefault: {
+    form: newcommand,
+    line: 113,
+    definition: `{n}`,
+    source: fonttext.ltx,
+    type: MACRO
+  },
+  \IfPackageLoadedWithOptionsT: {
+    form: def,
+    line: 22531,
+    definition: ` #1#2#3{\IfPackageLoadedWithOptionsTF{#1}{#2}{#3}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \letterpagemark: {
+    form: newcommand,
+    line: 1838,
+    definition: `{  {\usekomafont{pagenumber}{    \pagename\nobreakspace
+    \thepage}}}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \cnm: {
+    form: providecommand,
+    line: 124,
+    definition: `[2]{\cn{#1}\cnbreak\embrace{#2}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \ifisinteger: {
+    form: providecommand,
+    line: 964,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisinteger'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisinteger' by \string\Ifisinteger'  }  \Ifisinteger
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \captionnopagebreak: {
+    form: newcommand,
+    line: 5686,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \setlength: {
+    form: def,
+    line: 12603,
+    definition: `#1#2{#1#2\relax}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \frontmatter: {
+    form: TODO,
+    line: 239,
+    source: amsldoc.cls,
+    type: TODO
+  },
+  \nfssfontfiledate: {
+    form: def,
+    line: 45,
+    definition: `{2023/11/07}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \usepostamble: {
+    form: def,
+    line: 806,
+    definition: `#1{\def\currentpostamble{#1}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \minute: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7428,
+    definition: `           { min }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \arraystretch: {
+    form: def,
+    line: 17365,
+    definition: `{1}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \ifthispageodd: {
+    form: providecommand,
+    line: 5158,
+    definition: `{  \ClassWarning{\KOMAClassName}{    Usage of deprecated command
+    \string\ifthispageodd'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifthispageodd' by \string\Ifthispageodd'  }  \Ifthispageodd
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \injlim: {
+    form: def,
+    line: 432,
+    definition: `{\qopname\relax n{inj\,lim}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \indexname: {
+    form: def,
+    line: 1240,
+    definition: `{Index}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \LastName: {
+    form: newcommand,
+    line: 103,
+    definition: `[1]{\csname #1.LN\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \ifisdimexpr: {
+    form: providecommand,
+    line: 842,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisdimexpr'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisdimexpr' by \string\Ifisdimexpr'  }  \Ifisdimexpr
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \defaultreffields: {
+    form: newcommand,
+    line: 2724,
+    definition: `{  \removereffields
+  \addtoreffields{yourref}  \addtoreffields{yourmail}  \addtoreffields{myref}  \addtoreffields{customer}  \addtoreffields{invoice}}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \sectioncatchphraseformat: {
+    form: newcommand,
+    line: 3654,
+    definition: `[4]{  \hskip #2#3#4}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \pkg: {
+    form: providecommand,
+    line: 275,
+    definition: `{\textsf}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \xypic: {
+    form: def,
+    line: 161,
+    definition: `/{XY\mbox{-}pic}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \backmatter: {
+    form: TODO,
+    line: 243,
+    source: amsldoc.cls,
+    type: TODO
+  },
+  \enspace: {
+    form: def,
+    line: 11542,
+    definition: `{\kern.5em }`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \theparagraph: {
+    form: TODO,
+    line: 5922,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \rom: {
+    form: def,
+    line: 1856,
+    definition: `{\textup}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \lvert: {
+    form: gdef,
+    line: 327,
+    definition: `{\delimiter"426A30C }`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \sievert: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7412,
+    definition: `   { Sv }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \lcfrac: {
+    form: def,
+    line: 483,
+    definition: `{\cfrac[l]}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \IfFileLoadedF: {
+    form: def,
+    line: 22543,
+    definition: `  #1{\IfFileLoadedTF{#1}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \ifstr: {
+    form: providecommand,
+    line: 652,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifstr'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifstr' by \string\Ifstr'  }  \Ifstr
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \raggedsubject: {
+    form: newcommand,
+    line: 587,
+    definition: `{}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \negmedspace: {
+    form: DeclareRobustCommand,
+    line: 16283,
+    definition: `{\tmspace-\medmuskip{.2222em}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \coverpagetopmargin: {
+    form: newcommand,
+    line: 3108,
+    definition: `{  \dimexpr \topmargin+1in\relax
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \And: {
+    form: gdef,
+    line: 326,
+    definition: `{\DOTSB\;\mathchar"3026 \;}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \declarepreamble: {
+    form: def,
+    line: 781,
+    definition: `{\begingroup
+\catcode\^^M=13 \catcode\ =12 \declarepreambleX}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \newhelp: {
+    form: def,
+    line: 481,
+    definition: `#1#2{\newtoks#1#1\expandafter{\csname#2\endcsname}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \lumen: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7405,
+    definition: `     { lm }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \recalctypearea: {
+    form: newcommand,
+    line: 1602,
+    definition: `{\typearea[current]{last}}`,
+    source: typearea.sty,
+    type: MACRO
+  },
+  \smaller: {
+    form: newcommand,
+    line: 180,
+    definition: `[1][1]{\larger[-#1]}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \IfFileLoadedT: {
+    form: def,
+    line: 22542,
+    definition: `#1#2{\IfFileLoadedTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \descfont: {
+    form: newcommand,
+    line: 6913,
+    definition: `{\maybesffamily\bfseries}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \UseHook: {
+    form: def,
+    line: 8134,
+    definition: `        #1{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \AtVeryEndDocument: {
+    form: newcommand,
+    line: 49,
+    definition: ` {\AddToHook{enddocument/afteraux}}`,
+    source: atveryend-ltx.sty,
+    type: MACRO
+  },
+  \ifisskip: {
+    form: providecommand,
+    line: 778,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisskip'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisskip' by \string\Ifisskip'  }  \Ifisskip
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \mixture: {
+    form: def,
+    line: 196,
+    definition: `{\promptthree \domix\mixpattern}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \obeyedline: {
+    form: gdef,
+    line: 642,
+    definition: `{\par}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \mathtrial: {
+    form: def,
+    line: 251,
+    definition: `{$\\A \\B \\C \\D \\E \\F \\G \\H \\I \\J \\K \\L \\M \\N
+ \\O \\P \\Q \\R \\S \\T \\U \\V \\W \\X \\Y \\Z \\a \\b \\c \\d \\e \\f
+ \\g \\h \\\ii \\\jj \\k \\l \\m \\n \\o \\p \\q \\r \\s \\t \\u \\v \\w
+ \\x \\y \\z \\\alpha \\\beta \\\gamma \\\delta \\\epsilon \\\zeta
+ \\\eta \\\theta \\\iota \\\kappa \\\lambda \\\mu \\\nu \\\xi \\\pi
+ \\\rho \\\sigma \\\tau \\\upsilon \\\phi \\\chi \\\psi \\\omega
+ \\\vartheta \\\varpi \\\varphi \\\Gamma \\\Delta \\\Theta \\\Lambda
+ \\\Xi \\\Pi \\\Sigma \\\Upsilon \\\Phi \\\Psi \\\Omega \\\partial
+ \\\ell \\\wp$\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \testrow: {
+    form: def,
+    line: 271,
+    definition: `{\setbox0=\hbox{\penalty 1\def\\{\char"\h} \\0\\1\\2\\3\\4\\5\\6\\7\\8\\9\\A\\B\\C\\D\\E\\F \global\p=\lastpenalty}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \len: {
+    form: newcommand,
+    line: 185,
+    definition: `{\cs}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \rcfrac: {
+    form: def,
+    line: 484,
+    definition: `{\cfrac[r]}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \firstfoot: {
+    form: newcommand,
+    line: 4127,
+    definition: `{  \ClassWarning{scrlttr2}{    Deprecated usage of \string\firstfoot.\MessageBreak
+    You should use \string\setkomavar{firstfoot}\MessageBreak
+    instead of \string\firstfoot
+  }
+  \setkomavar{firstfoot}}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \limsup: {
+    form: def,
+    line: 437,
+    definition: `{\qopname\relax n{lim\,sup}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \KOMAClassName: {
+    form: newcommand,
+    line: 120,
+    definition: `{scrartcl}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \notag: {
+    form: def,
+    line: 839,
+    definition: `{\nonumber}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \rmsubstdefault: {
+    form: def,
+    line: 64,
+    definition: `{lmr}`,
+    source: fonttext.ltx,
+    type: MACRO
+  },
+  \math: {
+    form: def,
+    line: 236,
+    definition: `{\textfont1=\testfont \skewchar\testfont=\skewtrial
+ \mathchardef\Gamma="100 \mathchardef\Delta="101
+ \mathchardef\Theta="102 \mathchardef\Lambda="103 \mathchardef\Xi="104
+ \mathchardef\Pi="105 \mathchardef\Sigma="106 \mathchardef\Upsilon="107
+ \mathchardef\Phi="108 \mathchardef\Psi="109 \mathchardef\Omega="10A
+ \def\ii{i} \def\jj{j}
+ \def\\##1{|##1|+}\mathtrial
+ \def\\##1{##1_2+}\mathtrial
+ \def\\##1{##1^2+}\mathtrial
+ \def\\##1{##1/2+}\mathtrial
+ \def\\##1{2/##1+}\mathtrial
+ \def\\##1{##1,{}+}\mathtrial
+ \def\\##1{d##1+}\mathtrial
+ \let\ii=\imath \let\jj=\jmath \def\\##1{\hat##1+}\mathtrial}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \IfFontSeriesContextT: {
+    form: def,
+    line: 17438,
+    definition: `#1{\IfFontSeriesContextTF{#1}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \printref: {
+    form: providecommand,
+    line: 46,
+    definition: `{\textup}`,
+    source: upref.sty,
+    type: MACRO
+  },
+  \Name: {
+    form: newcommand,
+    line: 101,
+    definition: `[1]{\FirstName{#1}\ \LastName{#1}}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \nocorrlist: {
+    form: def,
+    line: 14885,
+    definition: ` {,.}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \cleardoubleplainpage: {
+    form: newcommand,
+    line: 1362,
+    definition: `{\cleardoublepageusingstyle{plain}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \dotsm: {
+    form: let,
+    line: 618,
+    definition: \cdots,
+    source: amsmath-2018-12-01.sty,
+    type: MACRO
+  },
+  \replaceAllInAuxIII: {
+    form: def,
+    line: 528,
+    definition: `#1\qStop{}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \errexpl: {
+    form: newcommand,
+    line: 207,
+    definition: `{\par\noindent\textit{Explanation}:\ }`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \dotso: {
+    form: let,
+    line: 671,
+    definition: \ldots,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \Relbar: {
+    form: DeclareRobustCommand,
+    line: 372,
+    definition: `{\mathrel{=}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \citeform: {
+    form: def,
+    line: 1355,
+    definition: `#1{{\bfseries#1}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \csc: {
+    form: def,
+    line: 424,
+    definition: `{\qopname\relax{no}{csc}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \loop: {
+    form: def,
+    line: 98,
+    definition: `#1\repeat{\def\body{#1}\iterate}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \marginline: {
+    form: newcommand,
+    line: 5177,
+    definition: `[1]{  \marginpar[{\raggedleft #1}]{\raggedright #1}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \listoflofname: {
+    form: renewcommand,
+    line: 7580,
+    definition: `{\listfigurename}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \MHz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8616,
+    definition: ` { \mega  \hertz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \projlim: {
+    form: def,
+    line: 443,
+    definition: `{\qopname\relax n{proj\,lim}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \sevenrm: {
+    form: def,
+    line: 55,
+    definition: `{\fontencoding{OT1}\fontsize{7}{9pt}\rmfamily}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \endequation: {
+    form: def,
+    line: 1781,
+    definition: `{\endgather}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \rloop: {
+    form: newcommand,
+    line: 95,
+    definition: `[1]{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \levelchar: {
+    form: def,
+    line: 522,
+    definition: `{>}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \bysame: {
+    form: def,
+    line: 1215,
+    definition: `{\leavevmode\hbox to3em{\hrulefill}\thinspace}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \pfill: {
+    form: def,
+    line: 614,
+    definition: `{\unskip~           \leaders\hbox to.6em{\hss .\hss}\hfill
+           \penalty500\strut\nobreak
+           \leaders\hbox to.6em{\hss .\hss}\hfil
+           ~\ignorespaces}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \pause: {
+    form: def,
+    line: 100,
+    definition: `{  \typeout{}  \message{** Hit return to continue: }  \read -1  to \xxx
+  \typeout{}}`,
+    source: ltxcheck.tex,
+    type: MACRO
+  },
+  \arg: {
+    form: renewcommand,
+    line: 173,
+    definition: `[1]{{\tt\string{}\m{#1}{\tt\string}}}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \sfsubstdefault: {
+    form: def,
+    line: 65,
+    definition: `{lmss}`,
+    source: fonttext.ltx,
+    type: MACRO
+  },
+  \theenumi: {
+    form: TODO,
+    line: 438,
+    source: slides.cls,
+    type: TODO
+  },
+  \farad: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7399,
+    definition: `     { F }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \addcontentsline: {
+    form: def,
+    line: 21190,
+    definition: `#1#2#3{  \addtocontents{#1}{\protect\contentsline{#2}{#3}{\thepage}}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \atopwithdelims: {
+    form: renewcommand,
+    line: 230,
+    definition: `{\primfrac{atopwithdelims}}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \IfFontSeriesContextF: {
+    form: def,
+    line: 17439,
+    definition: `{\IfFontSeriesContextTF{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \Breve: {
+    form: def,
+    line: 871,
+    definition: `{\breve}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \refname: {
+    form: def,
+    line: 1178,
+    definition: `{References}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \enskip: {
+    form: def,
+    line: 9955,
+    definition: `{\hskip.5em\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \swdefault: {
+    form: newcommand,
+    line: 12908,
+    definition: `{sw}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \normalshape: {
+    form: def,
+    line: 330,
+    definition: `{\fontshape\shapedefault\selectfont}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \dbinom: {
+    form: def,
+    line: 342,
+    definition: `{\protect\frbinom\displaystyle}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \marg: {
+    form: providecommand,
+    line: 90,
+    definition: `[1]{  {\ttfamily\char\{}\meta{#1}{\ttfamily\char\}}}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \refParagraphN: {
+    form: providecommand,
+    line: 104,
+    definition: `{\DeprecatedParagraph\refParagraphN}`,
+    source: scrjura.sty,
+    type: MACRO
+  },
+  \exp: {
+    form: def,
+    line: 428,
+    definition: `{\qopname\relax{no}{exp}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \labelenumiii: {
+    form: def,
+    line: 812,
+    definition: `{(\theenumiii)}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \typeoutdetails: {
+    form: def,
+    line: 406,
+    definition: `#1{}`,
+    source: checkencodingsubset.tex,
+    type: MACRO
+  },
+  \listoflofentryname: {
+    form: renewcommand,
+    line: 7581,
+    definition: `{\figurename}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \normalfont: {
+    form: DeclareRobustCommand,
+    line: 17615,
+    definition: `
+         {\usefont\encodingdefault
+                  \familydefault
+                  \seriesdefault
+                  \shapedefault
+                  \relax}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \LPPLsubsection: {
+    form: providecommand,
+    line: 62,
+    definition: `{\subsection*}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \FamilyKeyStateProcessed: {
+    form: def,
+    line: 559,
+    definition: `{unexpected value}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \sectfont: {
+    form: renewcommand,
+    line: 1424,
+    definition: `{\bfseries}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \SubParagraph: {
+    form: providecommand,
+    line: 102,
+    definition: `{\DeprecatedParagraph\SubParagraph}`,
+    source: scrjura.sty,
+    type: MACRO
+  },
+  \include: {
+    form: def,
+    line: 910,
+    definition: `#1{\def\Options{#1}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \expandafter: {
+    form: def,
+    line: 675,
+    definition: `\GlossaryParms\expandafter{\GlossaryParms
+     \rightskip 15pt plus 1fil
+     \parfillskip -15pt plus -1fil\relax}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \cleardoubleevenpage: {
+    form: newcommand,
+    line: 1358,
+    definition: `{\cleardoubleevenemptypage}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \mddefault: {
+    form: TODO,
+    line: 17669,
+    source: latexrelease.sty,
+    type: TODO
+  },
+  \mathsy: {
+    form: def,
+    line: 260,
+    definition: `{\begingroup\skewtrial='060  \def\mathtrial{$\\A \\B \\C \\D \\E \\F \\G \\H \\I \\J \\K \\L
+  \\M \\N \\O \\P \\Q \\R \\S \\T \\U \\V \\W \\X \\Y \\Z$\par}
+ \math\endgroup}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \newtheorem: {
+    form: TODO,
+    line: 77,
+    source: amsthm.sty,
+    type: TODO
+  },
+  \negthinspace: {
+    form: def,
+    line: 11541,
+    definition: `{\kern-.16667em }`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \smash: {
+    form: TODO,
+    line: 494,
+    source: amstex.sty,
+    type: TODO
+  },
+  \AskQuestions: {
+    form: def,
+    line: 1053,
+    definition: `{    \Msg{^^J         ****************************************************}    \Ask\infileext{         * First type the extension of your input file(s): \space  *}    \Msg{****************************************************^^J^^J         ****************************************************}    \Ask\outfileext{         * Now type the extension of your output file(s) \space: *}    \Msg{****************************************************^^J^^J         ****************************************************}    \Ask\Options{       * Now type the name(s) of option(s) to include \space\space: *}    \Msg{****************************************************^^J^^J         ****************************************************^^J       * Finally give the list of input file(s) without \space\space*}    \Ask\filelist{         * extension separated by commas if necessary                                   \space\space\space\space: *}    \Msg{****************************************************^^J}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \chapter: {
+    form: TODO,
+    line: 287,
+    source: amsldoc.cls,
+    type: TODO
+  },
+  \listoflotname: {
+    form: renewcommand,
+    line: 7585,
+    definition: `{\listtablename}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \FamilyKeyStateUnknownValue: {
+    form: newcommand,
+    line: 221,
+    definition: `{  \let\FamilyKeyState\FamilyKeyStateUnknownValue
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \address: {
+    form: newcommand,
+    line: 155,
+    definition: `[1]{\def\fromaddress{#1}}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \endpmatrix: {
+    form: def,
+    line: 908,
+    definition: `{\endmatrix\right)}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \equation*: {
+    form: newenvironment,
+    line: 1782,
+    definition: `{  \equation
+}{  \nonumber\endequation
+}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \lim: {
+    form: def,
+    line: 435,
+    definition: `{\qopname\relax n{lim}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \printindex: {
+    form: TODO,
+    line: 68,
+    source: amsmidx.sty,
+    type: TODO
+  },
+  \lhd: {
+    form: let,
+    line: 1966,
+    definition: \vartriangleleft,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \oarg: {
+    form: providecommand,
+    line: 92,
+    definition: `[1]{  {\ttfamily[}\meta{#1}{\ttfamily]}}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \mHz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8614,
+    definition: ` { \milli \hertz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \dospecials: {
+    form: def,
+    line: 318,
+    definition: `{\do\ \do\\\do\{\do\}\do\$\do\&  \do\#\do\^\do\_\do\%\do\~\do\^^I}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \enumerate: {
+    form: TODO,
+    line: 849,
+    source: amsproc.cls,
+    type: TODO
+  },
+  \FreeII: {
+    form: newcommand,
+    line: 107,
+    definition: `[1]{\csname #1.FII\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \empty: {
+    form: def,
+    line: 102,
+    definition: `{}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \thanks: {
+    form: TODO,
+    line: 493,
+    source: amsproc.cls,
+    type: TODO
+  },
+  \FreeIV: {
+    form: newcommand,
+    line: 111,
+    definition: `[1]{\csname #1.FIV\endcsname}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \magstephalf: {
+    form: def,
+    line: 549,
+    definition: `{1095 }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \Hat: {
+    form: def,
+    line: 864,
+    definition: `{\hat}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \longrightarrow: {
+    form: def,
+    line: 680,
+    definition: `{\DOTSB\relbar\joinrel\rightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \bigskip: {
+    form: def,
+    line: 9914,
+    definition: `{\vspace\bigskipamount}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \cleardoubleevenplainpage: {
+    form: newcommand,
+    line: 1329,
+    definition: `{\cleardoubleevenpageusingstyle{plain}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \fileversion: {
+    form: def,
+    line: 47,
+    definition: `{v2.6c}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \ldots: {
+    form: let,
+    line: 10617,
+    definition: \dots,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \compdigs: {
+    form: def,
+    line: 209,
+    definition: `{\!\doseries{0}{9}\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \AddToHookNext: {
+    form: def,
+    line: 8126,
+    definition: `#1#2{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \makeindx: {
+    form: def,
+    line: 160,
+    definition: `/{MakeIndex}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \amslatex: {
+    form: def,
+    line: 156,
+    definition: `/{{\protect\AmS-\protect\LaTeX}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \partmarkformat: {
+    form: providecommand,
+    line: 368,
+    definition: `{\partname\ \thepart. \ }`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \quote: {
+    form: newenvironment,
+    line: 901,
+    definition: `{  \list{}{\rightmargin\leftmargin}\item[]}{  \endlist
+}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \LaTeXbook: {
+    form: newcommand,
+    line: 72,
+    definition: `{\LaTeX: A Document Preparation System}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \dotsb: {
+    form: let,
+    line: 617,
+    definition: \cdots,
+    source: amsmath-2018-12-01.sty,
+    type: MACRO
+  },
+  \captionsaustrian: {
+    form: providecommand,
+    line: 2652,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \addrchar: {
+    form: newcommand,
+    line: 3216,
+    definition: `[1]{}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \seealso: {
+    form: newcommand,
+    line: 1434,
+    definition: `[2]{\emph{\alsoname} #1}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \Bigg: {
+    form: TODO,
+    line: 721,
+    source: amsmath-2018-12-01.sty,
+    type: TODO
+  },
+  \ReplaceInput: {
+    form: newcommand,
+    line: 272,
+    definition: `[2]{  \expandafter\edef\csname #1-@alias\endcsname{#2}}`,
+    source: scrlfile-patcholdlatex.sty,
+    type: MACRO
+  },
+  \Bigl: {
+    form: DeclareRobustCommand,
+    line: 16170,
+    definition: `{\mathopen\Big}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \sldefault: {
+    form: def,
+    line: 108,
+    definition: `{sl}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \overwithdelims: {
+    form: renewcommand,
+    line: 229,
+    definition: `{\primfrac{overwithdelims}}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \Bigm: {
+    form: DeclareRobustCommand,
+    line: 16171,
+    definition: `{\mathrel\Big}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \cnbreak: {
+    form: providecommand,
+    line: 123,
+    definition: `{\penalty999\hskip0pt\relax}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \binom: {
+    form: DeclareRobustCommand,
+    line: 340,
+    definition: `{\frbinom{}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \FamilyOfKey: {
+    form: newcommand,
+    line: 231,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \Bigr: {
+    form: DeclareRobustCommand,
+    line: 16172,
+    definition: `{\mathclose\Big}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \subitem: {
+    form: def,
+    line: 1242,
+    definition: `{\par\hangindent 2em\hspace*{1em}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \DeclareFontFamilySubstitution: {
+    form: gdef,
+    line: 12815,
+    definition: `#1#2#3{   \LoadFontDefinitionFile{#1}{#2}   \LoadFontDefinitionFile{#1}{#3}   \DeclareFontShape{#1}{#2}{m}{it}{<->ssub * #3/m/it}{}   \DeclareFontShape{#1}{#2}{m}{n}{<->ssub * #3/m/n}{}   \DeclareFontShape{#1}{#2}{m}{sc}{<->ssub * #3/m/sc}{}   \DeclareFontShape{#1}{#2}{m}{sl}{<->ssub * #3/m/sl}{}   \DeclareFontShape{#1}{#2}{m}{sw}{<->ssub * #3/m/sw}{}   \DeclareFontShape{#1}{#2}{m}{scit}{<->ssub * #3/m/scit}{}   \DeclareFontShape{#1}{#2}{m}{scsl}{<->ssub * #3/m/scsl}{}   \DeclareFontShape{#1}{#2}{b}{it}{<->ssub * #3/b/it}{}   \DeclareFontShape{#1}{#2}{b}{n}{<->ssub * #3/b/n}{}   \DeclareFontShape{#1}{#2}{b}{scit}{<->ssub * #3/b/scit}{}   \DeclareFontShape{#1}{#2}{b}{scsl}{<->ssub * #3/b/scsl}{}   \DeclareFontShape{#1}{#2}{b}{sc}{<->ssub * #3/b/sc}{}   \DeclareFontShape{#1}{#2}{b}{sl}{<->ssub * #3/b/sl}{}   \DeclareFontShape{#1}{#2}{b}{sw}{<->ssub * #3/b/sw}{}   \DeclareFontShape{#1}{#2}{bx}{it}{<->ssub * #3/bx/it}{}   \DeclareFontShape{#1}{#2}{bx}{n}{<->ssub * #3/bx/n}{}   \DeclareFontShape{#1}{#2}{bx}{scit}{<->ssub * #3/bx/scit}{}   \DeclareFontShape{#1}{#2}{bx}{scsl}{<->ssub * #3/bx/scsl}{}   \DeclareFontShape{#1}{#2}{bx}{sc}{<->ssub * #3/bx/sc}{}   \DeclareFontShape{#1}{#2}{bx}{sl}{<->ssub * #3/bx/sl}{}   \DeclareFontShape{#1}{#2}{bx}{sw}{<->ssub * #3/bx/sw}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \multiplefootnotemarker: {
+    form: newcommand,
+    line: 6447,
+    definition: `{3sp}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \chapterheadstartvskip: {
+    form: TODO,
+    line: 1412,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \AtEndOfFamilyOptions: {
+    form: newcommand,
+    line: 464,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \mapsto: {
+    form: def,
+    line: 686,
+    definition: `{\DOTSB\mapstochar\rightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \datename: {
+    form: newcommand,
+    line: 792,
+    definition: `{\textit{Date}:}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \cleardoubleoddpageusingstyle: {
+    form: newcommand,
+    line: 1316,
+    definition: `[1]{\clearpage
+  {\pagestyle{#1}\cleardoubleoddstandardpage}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \kelvin: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7368,
+    definition: `   { K }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \setdigs: {
+    form: def,
+    line: 268,
+    definition: `#1"#2{\gdef\h{#2} \m=\n \divide\m by 64 \xdef\0{\the\m} \multiply\m by-64 \advance\m by\n \divide\m by 8 \xdef\1{\the\m}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \joinrel: {
+    form: DeclareRobustCommand,
+    line: 367,
+    definition: `{\mathrel{\mkern-3mu}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \tonne: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7430,
+    definition: `            { t }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \mixpattern: {
+    form: def,
+    line: 198,
+    definition: `{\0\1\0\0\1\1\0\0\0\1\1\1\0\1}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \NewHook: {
+    form: def,
+    line: 8120,
+    definition: `#1{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \hour: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7425,
+    definition: `             { h }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ifisglueexpr: {
+    form: providecommand,
+    line: 868,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisglueexpr'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisglueexpr' by \string\Ifisglueexpr'  }  \Ifisglueexpr
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \multfootsep: {
+    form: newcommand,
+    line: 6446,
+    definition: `{,}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \AfterKOMAoptions: {
+    form: newcommand,
+    line: 312,
+    definition: `{\AtEndOfFamilyOptions}`,
+    source: scrkbase.sty,
+    type: MACRO
+  },
+  \BeforeBeginEnvironment: {
+    form: newcommand,
+    line: 16004,
+    definition: `[2][.]{\AddToHook{env/#2/before}[#1]}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \frac: {
+    form: DeclareRobustCommand,
+    line: 16347,
+    definition: `[2]{{\begingroup#1\endgroup\over#2}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \frak: {
+    form: def,
+    line: 1981,
+    definition: `{\mathfrak}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \DeclareNewLayer: {
+    form: newcommand,
+    line: 1106,
+    definition: `[2][]{  \IfLayerExists{#2}{    \PackageError{scrlayer}{layer #2' already defined}{      You may declare only layer, that haven't been declared previously
+      using\MessageBreak
+      \string\DeclareNewLayer. See also the alternatives
+      \string\RedeclareLayer,\MessageBreak
+      \string\ModifyLayer\space and \string\ProvideLayer.\MessageBreak
+      If you'll continue, declaration will be ignored.}  }{\DeclareLayer[{#1}]{#2}}}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \hex: {
+    form: def,
+    line: 266,
+    definition: `#1{\hbox{\fontencoding{OT1}\rmfamily
+           \H{}\ttfamily#1}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \settime: {
+    form: newcommand,
+    line: 85,
+    definition: `[1]{\setcounter{seconds}{0}\addtime{#1}}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \letterlastpage: {
+    form: newcommand,
+    line: 2938,
+    definition: `{\pageref{\thisletter.lastpage}}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \substack: {
+    form: newcommand,
+    line: 996,
+    definition: `[1]{\subarray{c}#1\endsubarray}`,
+    source: amsmath-2018-12-01.sty,
+    type: MACRO
+  },
+  \XmodY: {
+    form: newcommand,
+    line: 610,
+    definition: `[2]{  \numexpr #1 - #2 * \XdivY{#1}{#2}\relax
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \nobreakspace: {
+    form: DeclareRobustCommand,
+    line: 9932,
+    definition: `{   \leavevmode\nobreak\ }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \alternation: {
+    form: def,
+    line: 197,
+    definition: `{\promptthree \domix\altpattern}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \labelitemfont: {
+    form: newcommand,
+    line: 359,
+    definition: `{\normalfont}`,
+    source: article.cls,
+    type: MACRO
+  },
+  \metre: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7363,
+    definition: `    { m }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \UseOneTimeHook: {
+    form: def,
+    line: 8135,
+    definition: ` #1{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \yes: {
+    form: def,
+    line: 160,
+    definition: `{yes}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \DebugTablesOn: {
+    form: def,
+    line: 22660,
+    definition: `{
+  \cs_set_eq:NN \__tbl_trace:n \typeout
+}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \symbol: {
+    form: DeclareRobustCommand,
+    line: 14678,
+    definition: `[1]{\Ucharcat#1 12\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \nonumber: {
+    form: TODO,
+    line: 1243,
+    source: amsmath.sty,
+    type: TODO
+  },
+  \Longrightarrow: {
+    form: def,
+    line: 681,
+    definition: `{\DOTSB\Relbar\joinrel\Rightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \kilogram: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7362,
+    definition: ` { \kilo \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \coverpagebottommargin: {
+    form: newcommand,
+    line: 3111,
+    definition: `{  2\dimexpr\coverpagetopmargin\relax
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \kHz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8615,
+    definition: ` { \kilo  \hertz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \MessageBreak: {
+    form: def,
+    line: 1121,
+    definition: `{^^J~~~~~~~~~~~~~~~}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \captionsnaustrian: {
+    form: providecommand,
+    line: 2653,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \thefootnote: {
+    form: def,
+    line: 473,
+    definition: `{\fnsymbol{footnote}}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \clearscrheadfoot: {
+    form: newcommand,
+    line: 1631,
+    definition: `{  \PackageWarning{scrlayer-scrpage}{    replacing deprecated \string\clearscrheadfoot\space by\MessageBreak
+    \string\clearpairofpagestyles
+  }  \clearpairofpagestyles
+}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \itwentyfourpt: {
+    form: def,
+    line: 114,
+    definition: `{23.89}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \becquerel: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7396,
+    definition: ` { Bq }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \encodingdefault: {
+    form: renewcommand,
+    line: 46,
+    definition: `{T1}`,
+    source: t1enc.sty,
+    type: MACRO
+  },
+  \thesubsubsection: {
+    form: TODO,
+    line: 5918,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \qbezier: {
+    form: newcommand,
+    line: 17759,
+    definition: `[2][0]{\bezier{#1}#2}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \fntguide: {
+    form: newcommand,
+    line: 67,
+    definition: `{\LaTeXe{} Font Selection}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \NFSS: {
+    form: newcommand,
+    line: 615,
+    definition: `{NFSS}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \log: {
+    form: def,
+    line: 439,
+    definition: `{\qopname\relax{no}{log}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \secref: {
+    form: newcommand,
+    line: 189,
+    definition: `[1]{\S\ref{#1}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \scrWMSG: {
+    form: def,
+    line: 2,
+    definition: `{\immediate\write17}`,
+    source: scrlayer-notecolumn.sty,
+    type: MACRO
+  },
+  \thetable: {
+    form: TODO,
+    line: 7237,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \asciispace: {
+    form: DeclareRobustCommand,
+    line: 16067,
+    definition: `{\char 32 }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \mail: {
+    form: def,
+    line: 212,
+    definition: `{\texttt}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \letterpagestyle: {
+    form: newcommand,
+    line: 2959,
+    definition: `{  plain.letter}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \section: {
+    form: TODO,
+    line: 539,
+    source: ltnews.cls,
+    type: TODO
+  },
+  \main: {
+    form: def,
+    line: 620,
+    definition: `#1{\underline{#1}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \issueinfo: {
+    form: def,
+    line: 648,
+    definition: `#1#2#3#4{\def\currentvolume{#1}\def\currentissue{#2}  \def\currentmonth{#3}\def\currentyear{#4}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \proofname: {
+    form: providecommand,
+    line: 1826,
+    definition: `{Proof}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \iftocfeature: {
+    form: providecommand,
+    line: 887,
+    definition: `{  \PackageWarning{tocbasic}{Usage of deprecated command
+    \string\iftocfeature'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\iftocfeature' by \string\Iftocfeature'  }  \Iftocfeature
+}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \ttsubstdefault: {
+    form: def,
+    line: 66,
+    definition: `{lmtt}`,
+    source: fonttext.ltx,
+    type: MACRO
+  },
+  \compupper: {
+    form: def,
+    line: 208,
+    definition: `{\!\doseries{A}{Z}\doseries{'35}{'37}\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \raggedpart: {
+    form: newcommand,
+    line: 4928,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \usage: {
+    form: def,
+    line: 621,
+    definition: `#1{\textit{#1}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \pmatrix: {
+    form: def,
+    line: 907,
+    definition: `{\left(\matrix}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \quotation: {
+    form: newenvironment,
+    line: 356,
+    definition: `
+               {\list{}{\setlength\listparindent{1.5em}                        \setlength\itemindent{\listparindent}                        \setlength\rightmargin{\leftmargin}}                \item[]}
+               {\endlist}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \MPa: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8701,
+    definition: ` { \mega  \pascal }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \joule: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7403,
+    definition: `     { J }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \series: {
+    form: def,
+    line: 205,
+    definition: `{\promptthree \!\doseries\starting\ending\par}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \raggedchapter: {
+    form: newcommand,
+    line: 5862,
+    definition: `{\raggedsection}`,
+    source: scrbook.cls,
+    type: MACRO
+  },
+  \Web: {
+    form: def,
+    line: 893,
+    definition: `{\textsc{Web}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \AtEndAfterFileList: {
+    form: newcommand,
+    line: 50,
+    definition: `{\AddToHook{enddocument/info}}`,
+    source: atveryend-ltx.sty,
+    type: MACRO
+  },
+  \chapappifchapterprefix: {
+    form: newcommand,
+    line: 5845,
+    definition: `[1]{  \IfChapterUsesPrefixLine{\chapapp#1}{}}`,
+    source: scrbook.cls,
+    type: MACRO
+  },
+  \code: {
+    form: def,
+    line: 622,
+    definition: `#1{#1}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \aa: {
+    form: def,
+    line: 564,
+    definition: ` {\r a}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \processfile: {
+    form: def,
+    line: 913,
+    definition: `{\Msg{    ^^Jplease use \string\processFile\space instead of
+       \string\processfile!^^J}    \processFile}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \DeclareTextCommandDefault: {
+    form: def,
+    line: 10418,
+    definition: `#1{   \DeclareTextCommand#1?}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \FamilyElseValues: {
+    form: newcommand,
+    line: 2094,
+    definition: `{}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \sample: {
+    form: def,
+    line: 334,
+    definition: `{\table\text}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \ltfilehookversion: {
+    form: def,
+    line: 46,
+    definition: `{v1.0q}`,
+    source: structuredlog.sty,
+    type: MACRO
+  },
+  \coulomb: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7398,
+    definition: `   { C }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \liter: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7427,
+    definition: `            { \litre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \as: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8707,
+    definition: ` { \atto  \second }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Tilde: {
+    form: def,
+    line: 866,
+    definition: `{\tilde}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \tablename: {
+    form: def,
+    line: 1310,
+    definition: `{Table}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \umol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8623,
+    definition: ` { \micro \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Mohm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8705,
+    definition: ` { \mega  \ohm }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \setchar: {
+    form: def,
+    line: 187,
+    definition: `#1{{\escapechar-1\message{\string#1 character = }  \def\do##1{\catcode##1=\other}\dospecials
+  \read-1 to\next
+  \expandafter\finsetchar\next\next#1}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \bf: {
+    form: DeclareRobustCommand,
+    line: 294,
+    definition: `{\normalfont\bfseries\mathgroup\symbold}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \defaultpapersize: {
+    form: newcommand,
+    line: 394,
+    definition: `{letter}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \clearscrheadings: {
+    form: newcommand,
+    line: 1600,
+    definition: `{  \PackageWarning{scrlayer-scrpage}{    replacing deprecated \string\clearscrheading\space by\MessageBreak
+    \string\clearmainofpairofpagestyles
+  }  \clearmainofpairofpagestyles
+}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \MakeCaptionTextCase: {
+    form: newcommand,
+    line: 6050,
+    definition: `[1]{#1}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \sinh: {
+    form: def,
+    line: 446,
+    definition: `{\qopname\relax{no}{sinh}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \tesla: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7414,
+    definition: `     { T }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \contentsline: {
+    form: def,
+    line: 21227,
+    definition: `#1{\csname l@#1\endcsname}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \endflushright: {
+    form: def,
+    line: 16033,
+    definition: `{\endtrivlist}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \defaultscriptscriptratio: {
+    form: def,
+    line: 11307,
+    definition: `{.5}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \ntt: {
+    form: newcommand,
+    line: 77,
+    definition: `{\normalfont\ttfamily}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \MathMLintent: {
+    form: providecommand,
+    line: 38,
+    definition: `[2]{#2}`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ifattoclist: {
+    form: providecommand,
+    line: 395,
+    definition: `{  \PackageWarning{tocbasic}{Usage of deprecated command
+    \string\ifattoclist'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifattoclist' by \string\Ifattoclist'  }  \Ifattoclist
+}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \dB: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8675,
+    definition: ` { \deci \bel }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \thisletter: {
+    form: newcommand,
+    line: 2937,
+    definition: `{outside.letter.undefined}`,
+    source: scrletter.sty,
+    type: MACRO
+  },
+  \signature: {
+    form: newcommand,
+    line: 154,
+    definition: `[1]{\def\fromsig{#1}}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \LPPLdocfile: {
+    form: providecommand,
+    line: 66,
+    definition: `[1]{\LPPLfile{#1.tex}'}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \indexpagestyle: {
+    form: newcommand,
+    line: 5499,
+    definition: `{plain}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \cn: {
+    form: def,
+    line: 1268,
+    definition: `{\cs}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \cm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8671,
+    definition: ` { \centi \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \PrintDescribeOption: {
+    form: def,
+    line: 456,
+    definition: `#1{\strut \MacroFont #1\ }`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \kPa: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8700,
+    definition: ` { \kilo  \pascal }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \cs: {
+    form: DeclareRobustCommand,
+    line: 1259,
+    definition: `[1]{\texttt{\bslash #1}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \AddLayersAtEndOfPageStyle: {
+    form: newcommand,
+    line: 1763,
+    definition: `{  \AddLayersToPageStyle
+}`,
+    source: scrlayer.sty,
+    type: MACRO
+  },
+  \Ddot: {
+    form: def,
+    line: 870,
+    definition: `{\ddot}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \generalname: {
+    form: def,
+    line: 649,
+    definition: `{General}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \postamble: {
+    form: def,
+    line: 811,
+    definition: `{\usepostamble\defaultpostamble
+  \declarepostamble\defaultpostamble}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \BibTeX: {
+    form: def,
+    line: 886,
+    definition: `{{\rmfamily B\kern-.05em    \textsc{i\kern-.025em b}\kern-.08em    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \DeclareDefaultHookRule: {
+    form: def,
+    line: 8141,
+    definition: ` #1#2#3{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \tableofcontents: {
+    form: TODO,
+    line: 319,
+    source: amsdtx.cls,
+    type: TODO
+  },
+  \dm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8672,
+    definition: ` { \deci  \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \pagemark: {
+    form: newcommand,
+    line: 5423,
+    definition: `{  {\usekomafont{pagenumber}{    \thepage}}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \do: {
+    form: def,
+    line: 1833,
+    definition: `{\noexpand\do\noexpand}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \adrchar: {
+    form: newcommand,
+    line: 5310,
+    definition: `{  \ClassWarning{\KOMAClassName}{    command \string\adrchar' is deprecated.\MessageBreak
+    You should use \string\addrchar'}
+  \addrchar}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \day: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7422,
+    definition: `              { d }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \raggedfootnote: {
+    form: newcommand,
+    line: 6395,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \eV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8658,
+    definition: `  { \electronvolt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \firsthead: {
+    form: newcommand,
+    line: 4040,
+    definition: `{  \ClassWarning{scrlttr2}{    Deprecated usage of \string\firsthead.\MessageBreak
+    You should use \string\setkomavar{firsthead}\MessageBreak
+    instead of \string\firsthead
+  }
+  \setkomavar{firsthead}}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \embrace: {
+    form: providecommand,
+    line: 121,
+    definition: `[1]{  \begingroup \ntt\lbracechar#1\rbracechar\endgroup}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \spcheck: {
+    form: def,
+    line: 30,
+    definition: `{^\vee}`,
+    source: amsxtra.sty,
+    type: MACRO
+  },
+  \location: {
+    form: newcommand,
+    line: 156,
+    definition: `[1]{\def\fromlocation{#1}}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \GHz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8617,
+    definition: ` { \giga  \hertz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ifintnumber: {
+    form: providecommand,
+    line: 1299,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifintnumber'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifintnumber' by \string\Ifintnumber'  }  \Ifintnumber
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \deftripstyle: {
+    form: newcommand,
+    line: 1276,
+    definition: `{  \PackageWarning{scrlayer-scrpage}{    Command \string\deftripstyle\space is deprecate.\MessageBreak
+    You should replace it by \string\deftriplepagestyle,\MessageBreak
+    e.g.,  }  \let\deftripstyle\deftriplepagestyle
+  \deftripstyle
+}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \emreset: {
+    form: DeclareRobustCommand,
+    line: 14600,
+    definition: `{\upshape\ulcshape}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \fF: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8677,
+    definition: ` { \femto \farad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \eg: {
+    form: newcommand,
+    line: 80,
+    definition: `{e.g.,~}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \fH: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8683,
+    definition: `  { \femto \henry }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \listtablename: {
+    form: renewcommand,
+    line: 7582,
+    definition: `{List of Tables}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \PSNFSS: {
+    form: newcommand,
+    line: 624,
+    definition: `{\textsc{PSNFSS}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \email: {
+    form: newcommand,
+    line: 339,
+    definition: `{\begingroup \Url}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \deg: {
+    form: def,
+    line: 425,
+    definition: `{\qopname\relax{no}{deg}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \dhook: {
+    form: newcommand,
+    line: 191,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \thefigure: {
+    form: TODO,
+    line: 7224,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \mathtwosuperior: {
+    form: providecommand,
+    line: 66,
+    definition: `{{^2}}`,
+    source: ansinew.def,
+    type: MACRO
+  },
+  \ShowHook: {
+    form: def,
+    line: 8136,
+    definition: ` #1{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \Longleftarrow: {
+    form: def,
+    line: 683,
+    definition: `{\DOTSB\Leftarrow\joinrel\Relbar}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \Bbb: {
+    form: def,
+    line: 1982,
+    definition: `{\mathbb}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \neper: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7429,
+    definition: `            { Np }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \sloppypar: {
+    form: def,
+    line: 19047,
+    definition: `{\par\sloppy}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \tfrac: {
+    form: def,
+    line: 339,
+    definition: `{\protect\frfrac\textstyle[]}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \labelenumii: {
+    form: def,
+    line: 809,
+    definition: `{(\theenumii)}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \theequation: {
+    form: TODO,
+    line: 6024,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \lux: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7406,
+    definition: `       { lx }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \NewMarkClass: {
+    form: DeclareRobustCommand,
+    line: 22139,
+    definition: `[1]{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \det: {
+    form: def,
+    line: 426,
+    definition: `{\qopname\relax n{det}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \fg: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8640,
+    definition: `  { \femto \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \chapterheadendvskip: {
+    form: TODO,
+    line: 1413,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \chapterheadmidvskip: {
+    form: TODO,
+    line: 1414,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \ifortyonept: {
+    form: def,
+    line: 117,
+    definition: `{41.28}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \amstex: {
+    form: def,
+    line: 158,
+    definition: `/{{\protect\AmS-\protect\TeX}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \updefault: {
+    form: def,
+    line: 110,
+    definition: `{n}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \nexthead: {
+    form: newcommand,
+    line: 4943,
+    definition: `{  \ClassWarning{scrlttr2}{    Deprecated usage of \string\nexthead.\MessageBreak
+    You should use \string\setkomavar{nexthead}\MessageBreak
+    instead of \string\nexthead
+  }
+  \setkomavar{nexthead}}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \fs: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8708,
+    definition: ` { \femto \second }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \partname: {
+    form: def,
+    line: 78,
+    definition: `{File}`,
+    source: source2edoc.cls,
+    type: MACRO
+  },
+  \sscdefault: {
+    form: newcommand,
+    line: 12913,
+    definition: `{ssc}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \cleardoubleevenpageusingstyle: {
+    form: newcommand,
+    line: 1326,
+    definition: `[1]{\clearpage
+  {\pagestyle{#1}\cleardoubleevenstandardpage}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \efill: {
+    form: def,
+    line: 613,
+    definition: `{\hfill\nopagebreak}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \categoryoftoc: {
+    form: newcommand,
+    line: 465,
+    definition: `{\owneroftoc}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \MakeCaptionLabelCase: {
+    form: newcommand,
+    line: 6049,
+    definition: `[1]{#1}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \footfont: {
+    form: newcommand,
+    line: 5412,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \theenumiii: {
+    form: TODO,
+    line: 440,
+    source: slides.cls,
+    type: TODO
+  },
+  \Bar: {
+    form: def,
+    line: 872,
+    definition: `{\bar}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \PrintEnvName: {
+    form: def,
+    line: 335,
+    definition: `#1{\strut \MacroFont #1\ }`,
+    source: doc-2021-06-01.sty,
+    type: MACRO
+  },
+  \hom: {
+    form: def,
+    line: 430,
+    definition: `{\qopname\relax{no}{hom}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \hL: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8636,
+    definition: ` { \hecto \liter }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \frenchspacing: {
+    form: def,
+    line: 54,
+    definition: `{\sfcode\.1006\sfcode\?1005\sfcode\!1004  \sfcode\:1003\sfcode\;1002\sfcode\,1001 }`,
+    source: amsthm.sty,
+    type: MACRO
+  },
+  \above: {
+    form: renewcommand,
+    line: 228,
+    definition: `{\primfrac{above}}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \longleftarrow: {
+    form: def,
+    line: 682,
+    definition: `{\DOTSB\leftarrow\joinrel\relbar}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \UseNumberUsageError: {
+    form: newcommand,
+    line: 3445,
+    definition: `[2]{  \ClassError{\KOMAClassName}{    \string\IfUseNumber\space not allowed  }{    You cannot use \string\IfUseNumber\space outside a heading.\MessageBreak
+    If you'd continue, I'll ignore both arguments, because I do not
+    know\MessageBreak
+    whether to use the first or the second argument.  }}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \StopEventually: {
+    form: def,
+    line: 691,
+    definition: `{\MaybeStop}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \addparagraphtocentry: {
+    form: newcommand,
+    line: 4977,
+    definition: `[2]{  \addtocentrydefault{paragraph}{#1}{#2}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \titlepagestyle: {
+    form: newcommand,
+    line: 5498,
+    definition: `{plain}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \ISSN: {
+    form: def,
+    line: 709,
+    definition: `{0000-0000}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \SetFileNames: {
+    form: def,
+    line: 994,
+    definition: `{    \edef\sourceFileName{\MainFileName.\infileext}    \edef\destFileName{\MainFileName.\outfileext}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \mathonesuperior: {
+    form: providecommand,
+    line: 64,
+    definition: `{{^1}}`,
+    source: ansinew.def,
+    type: MACRO
+  },
+  \itwentyninept: {
+    form: def,
+    line: 115,
+    definition: `{28.66}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \byte: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8722,
+    definition: ` { B }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \endnote: {
+    form: def,
+    line: 228,
+    definition: `{\par\break}`,
+    source: slides.def,
+    type: MACRO
+  },
+  \adrentry: {
+    form: newcommand,
+    line: 5293,
+    definition: `[8]{  \ClassWarning{\KOMAClassName}{    command \string\adrentry' is deprecated.\MessageBreak
+    You should use \string\addrentry' with additional\MessageBreak
+    empty argument between the 7th argument and the\MessageBreak
+    the previous 8th argument, e.g.\MessageBreak
+    \detokenize{\addrentry{#1}{#2}{#3}{#4}{#5}{#6}{#7}{}{#8}}  }  \addrentry{#1}{#2}{#3}{#4}{#5}{#6}{#7}{}{#8}}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \see: {
+    form: newcommand,
+    line: 1433,
+    definition: `[2]{\emph{\seename} #1}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \nonfrenchspacing: {
+    form: def,
+    line: 554,
+    definition: `{\sfcode\.3000\sfcode\?3000\sfcode\!3000  \sfcode\:2000\sfcode\;1500\sfcode\,1250 }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \ifisnumexpr: {
+    form: providecommand,
+    line: 894,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisnumexpr'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisnumexpr' by \string\Ifisnumexpr'  }  \Ifisnumexpr
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \sec: {
+    form: def,
+    line: 444,
+    definition: `{\qopname\relax{no}{sec}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \hl: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8632,
+    definition: ` { \hecto \litre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \morechart: {
+    form: def,
+    line: 287,
+    definition: `{\cr\noalign{\hrule\penalty5000}
+ \chartline \oddline \m=\1 \advance\m 1 \xdef\1{\the\m}
+ \chartline \evenline}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \IfFileAtLeastT: {
+    form: def,
+    line: 22527,
+    definition: `   #1#2#3{\IfFileAtLeastTF{#1}{#2}{#3}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \Vmatrix: {
+    form: def,
+    line: 913,
+    definition: `{\left\|\matrix}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \doteq: {
+    form: def,
+    line: 690,
+    definition: `{\DOTSB\buildrel\textstyle.\over=}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \wraptoccontribs: {
+    form: def,
+    line: 472,
+    definition: `#1#2{}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \IfFileAtLeastF: {
+    form: def,
+    line: 22528,
+    definition: `     #1#2{\IfFileAtLeastTF{#1}{#2}{}}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \enquote: {
+    form: providecommand,
+    line: 276,
+    definition: `[1]{#1''}`,
+    source: ltxdoc.cls,
+    type: MACRO
+  },
+  \Paragraph: {
+    form: providecommand,
+    line: 101,
+    definition: `{\DeprecatedParagraph\Paragraph}`,
+    source: scrjura.sty,
+    type: MACRO
+  },
+  \ie: {
+    form: newcommand,
+    line: 81,
+    definition: `{i.e.,~}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \AtBeginEnvironment: {
+    form: newcommand,
+    line: 16002,
+    definition: `[2][.]    {\AddToHook{env/#2/begin}[#1]}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \root: {
+    form: TODO,
+    line: 326,
+    source: amsmath.sty,
+    type: TODO
+  },
+  \hidewidth: {
+    form: def,
+    line: 622,
+    definition: `{\hskip\hideskip}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \mathellipsis: {
+    form: DeclareRobustCommand,
+    line: 512,
+    definition: `{\mathinner{\ldotp\ldotp\ldotp}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \eTeX: {
+    form: DeclareRobustCommand,
+    line: 225,
+    definition: `{\ensuremath{\varepsilon}-\kern-.125em\TeX}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \THz: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8618,
+    definition: ` { \tera  \hertz }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ip: {
+    form: newcommand,
+    line: 13,
+    definition: `[2]{(#1, #2)}`,
+    source: sample2e.tex,
+    type: MACRO
+  },
+  \rbrack: {
+    form: def,
+    line: 563,
+    definition: `{]}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \AtEndEnvironment: {
+    form: newcommand,
+    line: 16003,
+    definition: `[2][.]      {\AddToHook{env/#2/end}[#1]}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \ctanhttp: {
+    form: newcommand,
+    line: 629,
+    definition: `{http://mirror.ctan.org/}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \bel: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7419,
+    definition: `              { B }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \it: {
+    form: DeclareRobustCommand,
+    line: 296,
+    definition: `{\normalfont\itshape\mathgroup\symitalic}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \kohm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8704,
+    definition: ` { \kilo  \ohm }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \dim: {
+    form: def,
+    line: 427,
+    definition: `{\qopname\relax{no}{dim}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \raggeddictumtext: {
+    form: newcommand,
+    line: 5106,
+    definition: `{\raggedright}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \atop: {
+    form: renewcommand,
+    line: 227,
+    definition: `{\primfrac{atop}}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \capfont: {
+    form: newcommand,
+    line: 5642,
+    definition: `{\normalfont\normalcolor}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \ifdvioutput: {
+    form: providecommand,
+    line: 1506,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifdvioutput'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifdvioutput' by \string\Ifdvioutput'  }  \Ifdvioutput
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \kA: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8612,
+    definition: ` { \kilo  \ampere }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \celsius: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 10133,
+    definition: ` { \degreeCelsius }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \GPa: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8702,
+    definition: ` { \giga  \pascal }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \raggeddictum: {
+    form: newcommand,
+    line: 5104,
+    definition: `{\raggedleft}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \leadsto: {
+    form: let,
+    line: 1972,
+    definition: \rightsquigarrow,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \kJ: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8657,
+    definition: `  { \kilo \joule }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \SpecialUsageIndex: {
+    form: def,
+    line: 1227,
+    definition: `{\SpecialMacroIndex}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \kN: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8697,
+    definition: ` { \kilo  \newton }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \shoveright: {
+    form: def,
+    line: 2696,
+    definition: `#1{        #1        \hfilneg
+        \hskip\multlinegap
+    }`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \ifisdimension: {
+    form: providecommand,
+    line: 1052,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisdimension'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisdimension' by \string\Ifisdimension'  }  \Ifisdimension
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \kV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8631,
+    definition: ` { \kilo  \volt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \kW: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8651,
+    definition: `  { \kilo  \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Comment: {
+    form: newcommand,
+    line: 108,
+    definition: `{}`,
+    source: scraddr.sty,
+    type: MACRO
+  },
+  \contentsnamefont: {
+    form: newcommand,
+    line: 1146,
+    definition: `{\scshape}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \kg: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8646,
+    definition: `  { \kilo \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \promptthree: {
+    form: def,
+    line: 193,
+    definition: `{\setchar\background
+  \setchar\starting \setchar\ending}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \rvert: {
+    form: gdef,
+    line: 328,
+    definition: `{\delimiter"526A30C }`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \volinfo: {
+    form: def,
+    line: 143,
+    definition: `{Volume \currentvolume}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \km: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8673,
+    definition: ` { \kilo  \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \center: {
+    form: def,
+    line: 16012,
+    definition: `{\trivlist \centering\item\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \contentsname: {
+    form: def,
+    line: 1100,
+    definition: `{Contents}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \restorecr: {
+    form: gdef,
+    line: 9966,
+    definition: `{\catcode\^^M5 }`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \enclname: {
+    form: newcommand,
+    line: 393,
+    definition: `{encl}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \tbinom: {
+    form: def,
+    line: 343,
+    definition: `{\protect\frbinom\textstyle}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \parseunicodedataI: {
+    form: def,
+    line: 170,
+    definition: `#1;#2;#3;#4\relax{    \parseunicodedataII#1;#3;#2 First>\relax
+  }`,
+    source: ltluatex.tex,
+    type: MACRO
+  },
+  \mathnsuperior: {
+    form: providecommand,
+    line: 57,
+    definition: `{{^n}}`,
+    source: cp437.def,
+    type: MACRO
+  },
+  \models: {
+    form: DeclareRobustCommand,
+    line: 380,
+    definition: `{\mathrel{|}\joinrel\Relbar}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \raggedcaption: {
+    form: newcommand,
+    line: 6171,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \LPPLsubsubsection: {
+    form: providecommand,
+    line: 63,
+    definition: `{\subsubsection*}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \mA: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8611,
+    definition: ` { \milli \ampere }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \Check: {
+    form: def,
+    line: 865,
+    definition: `{\check}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \mC: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8691,
+    definition: `  { \milli \coulomb }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \endVmatrix: {
+    form: def,
+    line: 914,
+    definition: `{\endmatrix\right\|}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mF: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8681,
+    definition: ` { \milli \farad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \lg: {
+    form: def,
+    line: 434,
+    definition: `{\qopname\relax{no}{lg}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mH: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8687,
+    definition: `  { \milli \henry }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \sin: {
+    form: def,
+    line: 445,
+    definition: `{\qopname\relax{no}{sin}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mJ: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8656,
+    definition: `  { \milli \joule }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \setbibpreamble: {
+    form: newcommand,
+    line: 6644,
+    definition: `[1]{\def\bibpreamble{#1}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \mL: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8638,
+    definition: ` { \milli \liter }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \spaces: {
+    form: def,
+    line: 52,
+    definition: `{\space\space\space\space\space}`,
+    source: lablst.tex,
+    type: MACRO
+  },
+  \mN: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8696,
+    definition: ` { \milli \newton }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \pdfinfo: {
+    form: def,
+    line: 391,
+    definition: `{\pdfextension info }`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \usepreamble: {
+    form: def,
+    line: 805,
+    definition: `#1{\def\currentpreamble{#1}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \ln: {
+    form: def,
+    line: 438,
+    definition: `{\qopname\relax{no}{ln}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ifunnumbered: {
+    form: providecommand,
+    line: 3273,
+    definition: `{  \ClassWarning{\KOMAClassName}{Usage of deprecated command
+    \string\ifunnumbered'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifunnumbered' by \string\Ifunnumbered'  }  \Ifunnumbered
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \textcompsubstdefault: {
+    form: def,
+    line: 18285,
+    definition: `{cmr}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \lq: {
+    form: def,
+    line: 560,
+    definition: `{}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \listfigurename: {
+    form: renewcommand,
+    line: 7577,
+    definition: `{List of Figures}`,
+    source: scrreprt.cls,
+    type: MACRO
+  },
+  \mT: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8694,
+    definition: `  { \milli \tesla }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ProvidesFile: {
+    form: def,
+    line: 46,
+    definition: `
+  #1#2[#3]{\endgroup\immediate\write-1{File: #1 #3}}`,
+    source: ltluatex.tex,
+    type: MACRO
+  },
+  \mV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8630,
+    definition: ` { \milli \volt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \quad: {
+    form: def,
+    line: 9956,
+    definition: `{\hskip1em\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \mW: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8650,
+    definition: `  { \milli \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \altpattern: {
+    form: def,
+    line: 199,
+    definition: `{\0\1\0\1\0\1\0\1\0\1\0\1\0\1\0\1\0}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \hookrightarrow: {
+    form: def,
+    line: 688,
+    definition: `{\DOTSB\lhook\joinrel\rightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \FamilyUnknownKeyValue: {
+    form: newcommand,
+    line: 1887,
+    definition: `[4]{  \FamilyKeyStateUnknownValue
+}`,
+    source: scrbase.sty,
+    type: MACRO
+  },
+  \nA: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8609,
+    definition: ` { \nano  \ampere }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \nC: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8689,
+    definition: `  { \nano  \coulomb }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \cdots: {
+    form: DeclareRobustCommand,
+    line: 401,
+    definition: `{\mathinner{\cdotp\cdotp\cdotp}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \verbatimchar: {
+    form: def,
+    line: 524,
+    definition: `{+}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \nF: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8679,
+    definition: ` { \nano  \farad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \labelitemi: {
+    form: newcommand,
+    line: 355,
+    definition: `  {\labelitemfont \textbullet}`,
+    source: article.cls,
+    type: MACRO
+  },
+  \mg: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8644,
+    definition: `  { \milli \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \nH: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8685,
+    definition: `  { \nano  \henry }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \cases: {
+    form: def,
+    line: 926,
+    definition: `{\left\{\def\arraystretch{1.2}\hskip-\arraycolsep
+  \array{l@{\quad}l}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ml: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8634,
+    definition: ` { \milli \litre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \pstyle: {
+    form: newcommand,
+    line: 190,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \setattribute: {
+    form: def,
+    line: 129,
+    definition: `#1#2{#1=\numexpr#2\relax}`,
+    source: ltluatex.tex,
+    type: MACRO
+  },
+  \fnt: {
+    form: newcommand,
+    line: 187,
+    definition: `{\texttt}`,
+    source: koma-script-source-doc.cls,
+    type: MACRO
+  },
+  \mm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8670,
+    definition: ` { \milli \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \displaymath: {
+    form: def,
+    line: 16339,
+    definition: `{\[}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \indexspace: {
+    form: def,
+    line: 1245,
+    definition: `{\par\bigskip}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \hookleftarrow: {
+    form: def,
+    line: 689,
+    definition: `{\DOTSB\leftarrow\joinrel\rhook}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ms: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8712,
+    definition: ` { \milli \second }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \coth: {
+    form: def,
+    line: 423,
+    definition: `{\qopname\relax{no}{coth}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \nW: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8648,
+    definition: `  { \nano  \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \nV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8628,
+    definition: ` { \nano  \volt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \endoverlay: {
+    form: def,
+    line: 205,
+    definition: `{\par\break}`,
+    source: slides.def,
+    type: MACRO
+  },
+  \ifiscount: {
+    form: providecommand,
+    line: 810,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifiscount'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifiscount' by \string\Ifiscount'  }  \Ifiscount
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \KOMALongClassName: {
+    form: def,
+    line: 76,
+    definition: `{scrletter}`,
+    source: scrletter.cls,
+    type: MACRO
+  },
+  \big: {
+    form: TODO,
+    line: 718,
+    source: amsmath-2018-12-01.sty,
+    type: TODO
+  },
+  \ne: {
+    form: DeclareRobustCommand,
+    line: 315,
+    definition: `{\not=}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \ng: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8642,
+    definition: `  { \nano  \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \bit: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8721,
+    definition: `  { bit }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \nm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8668,
+    definition: ` { \nano  \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ns: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8710,
+    definition: ` { \nano  \second }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \needed: {
+    form: def,
+    line: 629,
+    definition: `#1{\errmessage{\string\needed\space can only be used in
+               argument to \string\file}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \cosh: {
+    form: def,
+    line: 421,
+    definition: `{\qopname\relax{no}{cosh}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ClearHookRule: {
+    form: def,
+    line: 8142,
+    definition: ` #1#2#3{}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \refParagraph: {
+    form: providecommand,
+    line: 103,
+    definition: `{\DeprecatedParagraph\refParagraph}`,
+    source: scrjura.sty,
+    type: MACRO
+  },
+  \description: {
+    form: TODO,
+    line: 597,
+    source: ltnews.cls,
+    type: TODO
+  },
+  \pA: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8608,
+    definition: ` { \pico  \ampere }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \ifisdefchar: {
+    form: providecommand,
+    line: 920,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisdefchar'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisdefchar' by \string\Ifisdefchar'  }  \Ifisdefchar
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \showoutput: {
+    form: gdef,
+    line: 652,
+    definition: `{\loggingoutput\showoverfull}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \Big: {
+    form: TODO,
+    line: 719,
+    source: amsmath-2018-12-01.sty,
+    type: TODO
+  },
+  \CloneTOCEntryStyle: {
+    form: newcommand,
+    line: 2043,
+    definition: `[2]{  \expandafter\let\csname scr@dte@def@l@#2\expandafter\endcsname
+  \csname scr@dte@def@l@#1\endcsname
+  \expandafter\let\csname scr@dte@#2@init\expandafter\endcsname
+  \csname scr@dte@#1@init\endcsname
+}`,
+    source: tocbasic.sty,
+    type: MACRO
+  },
+  \relbar: {
+    form: DeclareRobustCommand,
+    line: 369,
+    definition: `{\mathrel{\smash-}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \UseLegacyTextSymbols: {
+    form: def,
+    line: 18242,
+    definition: `{  \DeclareTextSymbolDefault{\textasteriskcentered}{OMS}  \DeclareTextSymbolDefault{\textbardbl}{OMS}  \DeclareTextSymbolDefault{\textbullet}{OMS}  \DeclareTextSymbolDefault{\textdaggerdbl}{OMS}  \DeclareTextSymbolDefault{\textdagger}{OMS}  \DeclareTextSymbolDefault{\textparagraph}{OMS}  \DeclareTextSymbolDefault{\textperiodcentered}{OMS}  \DeclareTextSymbolDefault{\textsection}{OMS}  \UndeclareTextCommand{\textsection}{T1}  \expandafter\let\csname oldstylenums \expandafter\endcsname
+                  \csname legacyoldstylenums \endcsname
+}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \pF: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8678,
+    definition: ` { \pico  \farad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \pH: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8684,
+    definition: `  { \pico  \henry }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \date: {
+    form: TODO,
+    line: 5277,
+    source: scrlttr2.cls,
+    type: TODO
+  },
+  \indexentry: {
+    form: def,
+    line: 53,
+    definition: `{\par\begingroup \isanitize \idxentry}`,
+    source: idx.tex,
+    type: MACRO
+  },
+  \cleardoubleoddemptypage: {
+    form: newcommand,
+    line: 1318,
+    definition: `{\cleardoubleoddpageusingstyle{empty}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \frbinom: {
+    form: def,
+    line: 341,
+    definition: `#1#2#3{{#1{#2\atopwithdelims()#3}}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \subsubitem: {
+    form: def,
+    line: 1243,
+    definition: `{\par\hangindent 3em\hspace*{2em}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \ArticleClassFoundInCurrentDirectory: {
+    form: def,
+    line: 292,
+    definition: `{      This file should not be run in a standard input directory'}`,
+    source: ltxcheck.tex,
+    type: MACRO
+  },
+  \thechapter: {
+    form: TODO,
+    line: 5825,
+    source: scrreprt.cls,
+    type: TODO
+  },
+  \filedate: {
+    form: def,
+    line: 48,
+    definition: `{2024-12-23}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \maththreesuperior: {
+    form: providecommand,
+    line: 65,
+    definition: `{{^3}}`,
+    source: ansinew.def,
+    type: MACRO
+  },
+  \ifdimen: {
+    form: providecommand,
+    line: 1332,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifdimen'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifdimen' by \string\Ifdimen'  }  \Ifdimen
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \pV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8627,
+    definition: ` { \pico  \volt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \bibtex: {
+    form: def,
+    line: 159,
+    definition: `/{{Bib\protect\TeX}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \chartline: {
+    form: def,
+    line: 290,
+    definition: `{&\oct{\0\1x}&&\:&&\:&&\:&&\:&&\:&&\:&&\:&&\:&&}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \from: {
+    form: def,
+    line: 646,
+    definition: `#1#2{\errmessage{Command \string\from' only allowed in
+                          argument to \string\file'}}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \headtoname: {
+    form: newcommand,
+    line: 395,
+    definition: `{To}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \eject: {
+    form: def,
+    line: 610,
+    definition: `{\par\break}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \table*: {
+    form: TODO,
+    line: 404,
+    source: amsldoc.cls,
+    type: TODO
+  },
+  \maketitle: {
+    form: TODO,
+    line: 507,
+    source: ltnews.cls,
+    type: TODO
+  },
+  \BCPdata: {
+    form: newcommand,
+    line: 23135,
+    definition: `[1]{
+  \str_case:nn {#1}
+    {
+      { language } { en }
+      { region }   { US }
+      { script }   { Latn }
+      { tag }      { en-US }
+    }
+}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \pg: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8641,
+    definition: `  { \pico  \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \TemplateDescription: {
+    form: TODO,
+    line: 34,
+    source: l3in2edoc.cls,
+    type: TODO
+  },
+  \pm: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8667,
+    definition: ` { \pico  \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \sfdefault: {
+    form: def,
+    line: 105,
+    definition: `{lcmss}`,
+    source: slides.cls,
+    type: MACRO
+  },
+  \ps: {
+    form: newcommand,
+    line: 256,
+    definition: `{\par\startbreaks}`,
+    source: letter.cls,
+    type: MACRO
+  },
+  \strongemreset: {
+    form: DeclareRobustCommand,
+    line: 23259,
+    definition: `{\bfseries\upshape\ulcshape}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \fontsubfuzz: {
+    form: def,
+    line: 308,
+    definition: `{0pt}`,
+    source: tracefnt.sty,
+    type: MACRO
+  },
+  \markboth: {
+    form: DeclareRobustCommand,
+    line: 19024,
+    definition: `[2]{    \mark_insert:nn{2e-left}{#1}
+    \mark_insert:nn{2e-right}{#2}
+    \tl_if_empty:nF{#2}{ \mark_insert:nn{2e-right-nonempty}{#2} }
+}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \cleardoubleoddplainpage: {
+    form: newcommand,
+    line: 1319,
+    definition: `{\cleardoubleoddpageusingstyle{plain}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \Dot: {
+    form: def,
+    line: 869,
+    definition: `{\dot}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \errorbullet: {
+    form: newcommand,
+    line: 234,
+    definition: `{\rule[-.5pt]{2.5pt}{7.5pt}  \rule[-.5pt]{5pt}{2.5pt}\kern-2.5pt  \rule[4.5pt]{2.5pt}{2.5pt}}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \implies: {
+    form: def,
+    line: 323,
+    definition: `{\DOTSB\;\Longrightarrow\;}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \flushright: {
+    form: def,
+    line: 16032,
+    definition: `{\trivlist \raggedleft\item\relax}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \oct: {
+    form: def,
+    line: 264,
+    definition: `#1{\hbox{\fontencoding{OT1}\rmfamily\'{}\kern-.2em\itshape
+           #1\/\kern.05em}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \qc: {
+    form: newcommand,
+    line: 190,
+    definition: `[1]{}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \subsectionmarkformat: {
+    form: newcommand,
+    line: 4988,
+    definition: `{\thesubsection\autodot\enskip}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \latexonly: {
+    form: newenvironment,
+    line: 352,
+    definition: `{}{}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \sectionmarkformat: {
+    form: newcommand,
+    line: 4985,
+    definition: `{\thesection\autodot\enskip}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \KOMAScript: {
+    form: def,
+    line: 55,
+    definition: `{KOMA-Script}`,
+    source: scrlogo.sty,
+    type: MACRO
+  },
+  \PreviousTotalPages: {
+    form: def,
+    line: 24451,
+    definition: `{0}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \ifisglue: {
+    form: providecommand,
+    line: 1165,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifisglue'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifisglue' by \string\Ifisglue'  }  \Ifisglue
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \raggedsectionentry: {
+    form: newcommand,
+    line: 4932,
+    definition: `{}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \AfterLastShipout: {
+    form: newcommand,
+    line: 48,
+    definition: `  {\AddToHook{enddocument/afterlastpage}}`,
+    source: atveryend-ltx.sty,
+    type: MACRO
+  },
+  \AtEndDocument: {
+    form: DeclareRobustCommand,
+    line: 19614,
+    definition: `  {\AddToHook{enddocument}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \table: {
+    form: def,
+    line: 292,
+    definition: `{$$\global\n=0
+  \halign to\hsize\bgroup
+    \chartstrut##\tabskip0pt plus10pt&
+    &\hfil##\hfil&\vrule##\cr
+    \lower6.5pt\null
+    &&&\oct0&&\oct1&&\oct2&&\oct3&&\oct4&&\oct5&&\oct6&&\oct7&\evenline}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \nmol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8622,
+    definition: ` { \nano  \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \qq: {
+    form: providecommand,
+    line: 70,
+    definition: `[1]{\textquotedblleft#1\/\textquotedblright}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \mathpalette: {
+    form: def,
+    line: 16186,
+    definition: `#1#2{  \mathchoice
+    {#1\displaystyle{#2}}    {#1\textstyle{#2}}    {#1\scriptstyle{#2}}    {#1\scriptscriptstyle{#2}}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \urlfix: {
+    form: def,
+    line: 65,
+    definition: `#1{        \mathcode#1=#1\relax
+    }`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \endsmallmatrix: {
+    form: def,
+    line: 873,
+    definition: `{\crcr\egroup\egroup\,}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \meter: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7364,
+    definition: `    { \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \LPPLparagraph: {
+    form: providecommand,
+    line: 64,
+    definition: `{\paragraph*}`,
+    source: lppl.tex,
+    type: MACRO
+  },
+  \clsguide: {
+    form: newcommand,
+    line: 65,
+    definition: `{\LaTeXe{} for Class and Package Writers}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \TemplateInterfaceDescription: {
+    form: TODO,
+    line: 21,
+    source: l3in2edoc.cls,
+    type: TODO
+  },
+  \ctan: {
+    form: newcommand,
+    line: 623,
+    definition: `{\textsc{CTAN}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \checkfile: {
+    form: def,
+    line: 755,
+    definition: `#1{  \IfFileExists{#1}{}{\edef\missingfile{\missingfile#1, }}}`,
+    source: ltxcheck.tex,
+    type: MACRO
+  },
+  \Acute: {
+    form: def,
+    line: 867,
+    definition: `{\acute}`,
+    source: amsmath.sty,
+    type: MACRO
+  },
+  \socket: {
+    form: providecommand,
+    line: 46,
+    definition: `[1]{\texttt{#1\DescribeSocket[noprint]{#1}}}`,
+    source: ltxdoc-extra.ltx,
+    type: MACRO
+  },
+  \hang: {
+    form: def,
+    line: 185,
+    definition: `{\hangindent\parindent}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \ctab: {
+    form: newenvironment,
+    line: 410,
+    definition: `{  \par\topsep\medskipamount
+  \trivlist\centering
+  \item[]  \arrayargpatch
+  \begin{tabular}}{  \end{tabular}  \endtrivlist
+}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \addsubparagraphtocentry: {
+    form: newcommand,
+    line: 4980,
+    definition: `[2]{  \addtocentrydefault{subparagraph}{#1}{#2}}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \AmSTeX: {
+    form: def,
+    line: 883,
+    definition: `{\leavevmode\hbox{$\mathcal A\kern-.2em\lower.376ex        \hbox{$\mathcal M$}\kern-.2em\mathcal S$-\TeX}}`,
+    source: doc.sty,
+    type: MACRO
+  },
+  \qcbang: {
+    form: DeclareRobustCommand,
+    line: 197,
+    definition: `{\qc\!}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \ifkomavar: {
+    form: newcommand,
+    line: 3078,
+    definition: `{  \ClassWarning{\KOMAClassName}{    Usage of deprecated command \string\ifkomavar'.\MessageBreak
+    The command has been renamed because of\MessageBreak
+    a recommendation of LaTeX3 team members.\MessageBreak
+    Please replace \string\ifkomavar' by \string\Ifkomavar'  }  \Ifkomavar
+}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \rm: {
+    form: DeclareRobustCommand,
+    line: 291,
+    definition: `{\normalfont\rmfamily\mathgroup\symoperators}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \smallskip: {
+    form: def,
+    line: 9912,
+    definition: `{\vspace\smallskipamount}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \familydefault: {
+    form: renewcommand,
+    line: 257,
+    definition: `{\sfdefault}`,
+    source: slides.def,
+    type: MACRO
+  },
+  \nopunct: {
+    form: def,
+    line: 53,
+    definition: `{\spacefactor 1007 }`,
+    source: amsthm.sty,
+    type: MACRO
+  },
+  \rq: {
+    form: def,
+    line: 561,
+    definition: `{'}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \Textures: {
+    form: newcommand,
+    line: 156,
+    definition: `{\textit{Textures}}`,
+    source: amsdtx.cls,
+    type: MACRO
+  },
+  \babel: {
+    form: newcommand,
+    line: 625,
+    definition: `{\textsf{babel}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \CDat: {
+    form: gdef,
+    line: 61,
+    definition: `{\let @=\Iat}`,
+    source: amscd.sty,
+    type: MACRO
+  },
+  \weber: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7417,
+    definition: `     { Wb }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \partauthor: {
+    form: def,
+    line: 214,
+    definition: `{  \def\author##1{\newline\phantom{Part 1.\enspace}{\mdseries\scshape##1}}}`,
+    source: amsbooka.sty,
+    type: MACRO
+  },
+  \max: {
+    form: def,
+    line: 440,
+    definition: `{\qopname\relax n{max}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \bibpreamble: {
+    form: newcommand,
+    line: 6642,
+    definition: `{\relax}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \ifpsoutput: {
+    form: providecommand,
+    line: 1469,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifpsoutput'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifpsoutput' by \string\Ifpsoutput'  }  \Ifpsoutput
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \operatornamewithlimits: {
+    form: def,
+    line: 451,
+    definition: `{\operatorname*}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \bigtest: {
+    form: def,
+    line: 232,
+    definition: `{\sample
+  hamburgefonstiv HAMBURGEFONSTIV\par
+  \names \punct \lowers \uppers \digits}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \pmod: {
+    form: TODO,
+    line: 894,
+    source: amsmath-2018-12-01.sty,
+    type: TODO
+  },
+  \sc: {
+    form: DeclareRobustCommand,
+    line: 295,
+    definition: `{\normalfont\scshape\mathgroup\symsmallcaps}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \uppers: {
+    form: def,
+    line: 214,
+    definition: `{\docomprehensive\compupper{A}{Z}{'35}{'37}}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \liminf: {
+    form: def,
+    line: 436,
+    definition: `{\qopname\relax n{lim\,inf}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \sf: {
+    form: DeclareRobustCommand,
+    line: 292,
+    definition: `{\normalfont\sffamily\mathgroup\symsans}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \DebugTablesOff: {
+    form: def,
+    line: 22663,
+    definition: `{
+  \cs_set_eq:NN \__tbl_trace:n \use_none:n
+}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \ifislengthprimitive: {
+    form: providecommand,
+    line: 694,
+    definition: `{  \PackageWarning{scrbase}{Usage of deprecated command
+    \string\ifislengthprimitive'.\MessageBreak
+    The command has been renamed because of a\MessageBreak
+    recommendation of The LaTeX Project Team.\MessageBreak
+    Please replace \string\ifislengthprimitive' by \string\Ifislengthprimitive'  }  \Ifislengthprimitive
+}`,
+    source: scrbase-20260202.sty,
+    type: MACRO
+  },
+  \pmol: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8621,
+    definition: ` { \pico  \mole }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \emailaddrname: {
+    form: def,
+    line: 500,
+    definition: `{{\itshape Email address}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \sl: {
+    form: DeclareRobustCommand,
+    line: 293,
+    definition: `{\normalfont\slshape\mathgroup\symslanted}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \radian: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 7410,
+    definition: `    { rad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \eminnershape: {
+    form: def,
+    line: 17484,
+    definition: `{\upshape}`,
+    source: latexrelease.sty,
+    type: MACRO
+  },
+  \url: {
+    form: newcommand,
+    line: 340,
+    definition: `[1]{\texttt{##1}}`,
+    source: ltnews.cls,
+    type: MACRO
+  },
+  \alsoname: {
+    form: newcommand,
+    line: 1431,
+    definition: `{see also}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \DeprecatedParagraph: {
+    form: providecommand,
+    line: 58,
+    definition: `{  \PackageError{contract}{modification of old document needed}{    It seem that this document was made for scrjura up to version
+    0.7a.\MessageBreak
+    Since scrjura version 0.9 \string\Paragraph, \string\SubParagraph, and all
+    depending\MessageBreak
+    commands, options, and counters have been renamed.\MessageBreak
+    You should replace the terms Paragraph' and paragraph by Clause
+    and\MessageBreak
+    clause if they are part of the name of a contract feature, otherwise
+    this\MessageBreak
+    document may produce severall additional error messages and maybe the
+    wrong\MessageBreak
+    result. Sorry for the inconvenience.  }  \ParagraphCompatibilityHacks
+}`,
+    source: scrjura.sty,
+    type: MACRO
+  },
+  \nextfoot: {
+    form: newcommand,
+    line: 4968,
+    definition: `{  \ClassWarning{scrlttr2}{    Deprecated usage of \string\nextfoot.\MessageBreak
+    You should use \string\setkomavar{nextfoot}\MessageBreak
+    instead of \string\nextfoot
+  }
+  \setkomavar{nextfoot}}`,
+    source: scrlttr2.cls,
+    type: MACRO
+  },
+  \replaceAllInAuxII: {
+    form: def,
+    line: 527,
+    definition: `#1\qMark#2{#1}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \listoftocname: {
+    form: newcommand,
+    line: 6521,
+    definition: `{\contentsname}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \lefteqn: {
+    form: def,
+    line: 16405,
+    definition: `#1{\rlap{$\displaystyle #1$}}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \DefaultbatchFile: {
+    form: def,
+    line: 163,
+    definition: `{docstrip.cmd}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \meV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8659,
+    definition: ` { \milli \electronvolt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \uA: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8610,
+    definition: ` { \micro \ampere }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \chaptername: {
+    form: newcommand,
+    line: 992,
+    definition: `{Chapter}`,
+    source: amsbook.cls,
+    type: MACRO
+  },
+  \uC: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8690,
+    definition: `  { \micro \coulomb }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \uF: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8680,
+    definition: ` { \micro \farad }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \makeatother: {
+    form: def,
+    line: 1826,
+    definition: `{\catcode64=\active}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \uH: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8686,
+    definition: `  { \micro \henry }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \reposition: {
+    form: def,
+    line: 305,
+    definition: `{\setbox0=\vbox{\kern2pt\box0}\dim=\dp0
+  \advance\dim 2pt \dp0=\dim}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \uJ: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8655,
+    definition: `  { \micro \joule }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \uL: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8639,
+    definition: ` { \micro \liter }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \seriesdefault: {
+    form: newcommand,
+    line: 112,
+    definition: `{\mddefault}`,
+    source: fonttext.ltx,
+    type: MACRO
+  },
+  \dfrac: {
+    form: def,
+    line: 338,
+    definition: `{\protect\frfrac\displaystyle[]}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \uT: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8693,
+    definition: `  { \micro \tesla }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \uV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8629,
+    definition: ` { \micro \volt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \tt: {
+    form: DeclareRobustCommand,
+    line: 297,
+    definition: `{\normalfont\ttfamily\mathgroup\symtypewriter}`,
+    source: latex209.def,
+    type: MACRO
+  },
+  \urladdrname: {
+    form: def,
+    line: 501,
+    definition: `{{\itshape URL}}`,
+    source: amsproc.cls,
+    type: MACRO
+  },
+  \uW: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8649,
+    definition: `  { \micro \watt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \mathqed: {
+    form: newcommand,
+    line: 1688,
+    definition: `{\quad\hbox{\qedsymbol}}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \nopostamble: {
+    form: def,
+    line: 808,
+    definition: `{\usepostamble\empty}`,
+    source: docstrip.tex,
+    type: MACRO
+  },
+  \partheadmidvskip: {
+    form: newcommand,
+    line: 254,
+    definition: `{  \par\nobreak
+}`,
+    source: scrartcl.cls,
+    type: MACRO
+  },
+  \Box: {
+    form: let,
+    line: 1970,
+    definition: \square,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \MeV: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8661,
+    definition: ` { \mega  \electronvolt }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \arccos: {
+    form: def,
+    line: 416,
+    definition: `{\qopname\relax{no}{arccos}}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \mathsterling: {
+    form: DeclareRobustCommand,
+    line: 510,
+    definition: `{\mathit{\mathchar"7024}}`,
+    source: fontmath.ltx,
+    type: MACRO
+  },
+  \typeout: {
+    form: def,
+    line: 337,
+    definition: `#1{}`,
+    source: nfssfont.tex,
+    type: MACRO
+  },
+  \testallkerneldefinedfamilies: {
+    form: def,
+    line: 252,
+    definition: `{\testallgroups{ccr}\testallgroups{cmbr}                              \testallgroups{cmss}\testallgroups{cmtl}\testallgroups{cmtt}\testallgroups{cmvtt}\testallgroups{pxr}\testallgroups{pxss}\testallgroups{pxtt}\testallgroups{qag}\testallgroups{qbk}\testallgroups{qcr}\testallgroups{qcs}\testallgroups{qhvc}\testallgroups{qhv}\testallgroups{qpl}\testallgroups{qtm}\testallgroups{qzc}\testallgroups{txr}\testallgroups{txss}\testallgroups{txtt}\testallgroups{zi4}
+\testallgroups{lato-LF}\testallgroups{opensans-TLF}\testallgroups{cantarell-TLF}\testallgroups{fbb-LF}\testallgroups{tli}\testallgroups{Alegreya-OsF}\testallgroups{AlegreyaSans-OsF}\testallgroups{DejaVuSans-TLF}\testallgroups{DejaVuSansCondensed-TLF}\testallgroups{DejaVuSansMono-TLF}\testallgroups{EBGaramond-LF}\testallgroups{Tempora-TLF}\testallgroups{Tempora-TOsF}\testallgroups{Arimo-TLF}\testallgroups{Crlt-TLF}\testallgroups{FiraSans-LF}\testallgroups{IBMPlexSans-TLF}\testallgroups{Merriwthr-OsF}\testallgroups{Montserrat-LF}\testallgroups{MontserratAlternates-LF}\testallgroups{SourceCodePro-TLF}\testallgroups{SourceCodePro-TOsF}\testallgroups{SourceSansPro-OsF}\testallgroups{SourceSerifPro-LF}\testallgroups{Tinos-TLF}\testallgroups{AccanthisADFStdNoThree-LF}\testallgroups{Cabin-TLF}\testallgroups{Caladea-TLF}\testallgroups{Chivo-LF}\testallgroups{ClearSans-TLF}\testallgroups{Coelacanth-LF}\testallgroups{CrimsonPro-LF}\testallgroups{FiraMono-TLF}\testallgroups{FiraMono-TOsF}\testallgroups{Go-TLF}\testallgroups{GoMono-TLF}\testallgroups{InriaSans-LF}\testallgroups{InriaSerif-LF}\testallgroups{LibertinusSans-LF}\testallgroups{LibertinusSerif-LF}\testallgroups{LibreBodoni-TLF}\testallgroups{LibreFranklin-TLF}\testallgroups{LinguisticsPro-LF}\testallgroups{LinguisticsPro-OsF}\testallgroups{LinuxBiolinumT-LF}\testallgroups{LinuxLibertineT-LF}\testallgroups{MerriwthrSans-OsF}\testallgroups{MintSpirit-LF}\testallgroups{MintSpiritNoTwo-LF}\testallgroups{PTMono-TLF}\testallgroups{PTSans-TLF}\testallgroups{PTSansCaption-TLF}\testallgroups{PTSansNarrow-TLF}\testallgroups{PTSerif-TLF}\testallgroups{PTSerifCaption-TLF}\testallgroups{Raleway-TLF}\testallgroups{Raleway-TOsF}\testallgroups{Roboto-LF}\testallgroups{RobotoMono-TLF}\testallgroups{RobotoSlab-TLF}\testallgroups{Rosario-LF}\testallgroups{SticksTooText-LF}\testallgroups{UniversalisADFStd-LF}\testallgroups{Almndr-OsF}\testallgroups{Baskervaldx-LF}\testallgroups{BaskervilleF-LF}\testallgroups{Bttr-TLF}\testallgroups{Cinzel-LF}\testallgroups{CinzelDecorative-LF}\testallgroups{DejaVuSerif-TLF}\testallgroups{DejaVuSerifCondensed-TLF}\testallgroups{GilliusADF-LF}\testallgroups{charssil-TLF} \testallgroups{GilliusADFCond-LF}\testallgroups{GilliusADFNoTwo-LF}\testallgroups{GilliusADFNoTwoCond-LF}\testallgroups{Lbstr-LF}\testallgroups{OldStandard-TLF}\testallgroups{PlyfrDisplay-LF}\testallgroups{PlyfrDisplay-OsF}\testallgroups{TheanoDidot-TLF}\testallgroups{TheanoDidot-TOsF}\testallgroups{TheanoModern-TLF}\testallgroups{TheanoModern-TOsF}\testallgroups{TheanoOldStyle-TLF}\testallgroups{TheanoOldStyle-TOsF}\testallgroups{Crimson-TLF}\testallgroups{IBMPlexMono-TLF}\testallgroups{IBMPlexSerif-TLF}\testallgroups{LibertinusMono-TLF}\testallgroups{LibertinusSerifDisplay-LF}\testallgroups{LinuxLibertineDisplayT-LF}\testallgroups{LinuxLibertineMonoT-LF}\testallgroups{LinuxLibertineMonoT-TLF}\testallgroups{Ovrlck-LF}\testallgroups{CormorantGaramond-LF}\testallgroups{Heuristica-TLF}\testallgroups{Heuristica-TOsF}\testallgroups{IMFELLEnglish-TLF}\testallgroups{LibreBskvl-LF}\testallgroups{LibreCsln-LF}\testallgroups{Mrcls-LF}\testallgroups{NotoSans-LF}\testallgroups{NotoSansMono-TLF}\testallgroups{NotoSansMono-TOsF}\testallgroups{NotoSerif-LF}\testallgroups{Quattro-LF}\testallgroups{QuattroSans-LF}\testallgroups{XCharter-TLF}\testallgroups{XCharter-TOsF}\testallgroups{erewhon-LF}\testallgroups{ComicNeue-TLF}\testallgroups{ComicNeueAngular-TLF}\testallgroups{Frm-LF}\testallgroups{Cochineal-TLF}\testallgroups{AlgolRevived-TLF}}`,
+    source: checkencodingsubset.tex,
+    type: MACRO
+  },
+  \longmapsto: {
+    form: def,
+    line: 687,
+    definition: `{\DOTSB\mapstochar\longrightarrow}`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \ug: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8643,
+    definition: `  { \micro \gram }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \gloss: {
+    form: newcommand,
+    line: 195,
+    definition: `[1]{}`,
+    source: amsldoc.cls,
+    type: MACRO
+  },
+  \clearpairofpagestyles: {
+    form: newcommand,
+    line: 1628,
+    definition: `{  \ihead[]{}\chead[]{}\ohead[]{}\ifoot[]{}\cfoot[]{}\ofoot[]{}}`,
+    source: scrlayer-scrpage.sty,
+    type: MACRO
+  },
+  \ul: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8635,
+    definition: ` { \micro \litre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \cyrguide: {
+    form: newcommand,
+    line: 69,
+    definition: `{Cyrillic languages support in \LaTeX}`,
+    source: ltxguide.cls,
+    type: MACRO
+  },
+  \um: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8669,
+    definition: ` { \micro \metre }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \seename: {
+    form: newcommand,
+    line: 1430,
+    definition: `{see also}`,
+    source: amsart.cls,
+    type: MACRO
+  },
+  \lVert: {
+    form: gdef,
+    line: 329,
+    definition: `{\delimiter"426B30D }`,
+    source: amstex.sty,
+    type: MACRO
+  },
+  \LastDeclaredEncoding: {
+    form: def,
+    line: 10919,
+    definition: `{}`,
+    source: latex.ltx,
+    type: MACRO
+  },
+  \us: {
+    form: `siunitx_declare_unit:Nn`,
+    line: 8711,
+    definition: ` { \micro \second }`,
+    source: siunitx.sty,
+    type: MACRO
+  },
+  \bibname: {
+    form: def,
+    line: 1179,
+    definition: `{Bibliography}`,
+    source: amsproc.cls,
+    type: MACRO
+  }
+}

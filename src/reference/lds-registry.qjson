@@ -1,0 +1,578 @@
+{
+  \textbf: {
+    text: { type: HTML, args: [text], template: `<strong>#1</strong>` },
+    math: { type: JAVA, args: [math], handler: MathMisc }
+  },
+  \textit: {
+    text: { type: HTML, args: [text], template: `<i>#1</i>` },
+    math: { type: JAVA, args: [math], handler: MathMisc }
+  },
+  \emph: {
+    type: HTML,
+    args: [text],
+    template: `<em>#1</em>`
+  },
+  \options: {
+    type: HTML,
+    args: [token, token, token, token, token],
+    template: `<div class="options"><div>(A) #1</div><div>(B) #2</div><div>(C) #3</div><div>(D) #4</div><div>(E) #5</div></div>`
+  },
+  \sidefigure: {
+    type: HTML,
+    args: [optional-text, filename],
+    body: environment,
+    template: `#body<div class="sidefigure">$include(#2)</div>`
+  },
+  \sidefigure*: {
+    type: HTML,
+    args: [optional-text, filename],
+    body: environment,
+    template: `#body<div class="sidefigure">$include(#2)</div>`
+  },
+  \textcolor: {
+    type: HTML,
+    args: [text, text],
+    template: `<span style="color:#1">#2</span>`
+  },
+  \textsc: {
+    type: HTML,
+    args: [text],
+    template: `<span style="font-variant:small-caps">#1</span>`
+  },
+  \newline: {
+    type: HTML,
+    args: [],
+    template: `<br>`
+  },
+  \\: {
+    type: HTML,
+    args: [],
+    template: `<br>`
+  },
+  \par: {
+    type: HTML,
+    args: [],
+    template: `<br><br>`
+  },
+  \item: {
+    type: HTML,
+    args: [optional-text],
+    body: until,
+    until: [item, environment-end],
+    leaveUntil: true,
+    template: `<li>#body</li>`
+  },
+  \itemize: {
+    type: HTML,
+    args: [],
+    body: environment,
+    template: `<ul>#body</ul>`
+  },
+  \enumerate: {
+    type: HTML,
+    args: [],
+    body: environment,
+    template: `<ol>#body</ol>`
+  },
+  \description: {
+    type: HTML,
+    args: [],
+    body: environment,
+    template: `<dl>#body</dl>`
+  },
+  \caption: {
+    type: HTML,
+    args: [optional-text, text],
+    step: figure,
+    number: `$figure`,
+    template: `<figcaption id="$anchor">$number #2</figcaption>`
+  },
+  \figure: {
+    type: HTML,
+    args: [],
+    body: environment,
+    template: `<figure>#body</figure>`
+  },
+  \LaTeX: {
+    type: HTML,
+    args: [],
+    template: LaTeX
+  },
+  \ifff: {
+    type: HTML,
+    args: [],
+    template: `if, and only if`
+  },
+  \mbox: {
+    type: HTML,
+    args: [text],
+    template: `<span class="nowrap">#1</span>`
+  },
+  \hbox: {
+    type: HTML,
+    args: [text],
+    template: `<span class="nowrap">#1</span>`
+  },
+  \rule: {
+    type: HTML,
+    args: [optional-text, text, text],
+    template: `<hr>`
+  },
+  \hline: {
+    type: IGNORE,
+    args: []
+  },
+
+  \text: {
+    type: HTML,
+    args: [text],
+    template: `#1`
+  },
+  \includegraphics: {
+    type: HTML,
+    args: [optional-options, filename],
+    template: `$include(#2)`
+  },
+  \chapter: {
+    type: HTML,
+    args: [optional-text, text],
+    step: chapter,
+    number: `$chapter`,
+    template: `<h1 id="$anchor">$number #2</h1>`
+  },
+  \chapter*: {
+    type: HTML,
+    args: [text],
+    template: `<h1>#1</h1>`
+  },
+  \section: {
+    type: HTML,
+    args: [optional-text, text],
+    step: section,
+    number: `$chapter.$section`,
+    template: `<h2 id="$anchor">$number #2</h2>`
+  },
+  \section*: {
+    type: HTML,
+    args: [text],
+    template: `<h2>#1</h2>`
+  },
+  \equation: {
+    type: HTML,
+    args: [],
+    body: math,
+    step: equation,
+    number: `$equation`,
+    template: `<div id="$anchor" class="math-display"><span class="eqno">($number)</span>#body</div>`
+  },
+  \equation*: {
+    type: HTML,
+    args: [],
+    body: math,
+    template: `<div class="math-display">#body</div>`
+  },
+  \url: {
+    type: HTML,
+    args: [url],
+    template: `<a href="#1">#1</a>`
+  },
+
+  \input: {
+    type: JAVA,
+    args: [filename],
+    handler: include
+  },
+  \include: {
+    type: JAVA,
+    args: [filename],
+    handler: include
+  },
+
+  \question: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \geometry: {
+    type: IGNORE,
+    args: [options]
+  },
+  \doublespacing: {
+    type: IGNORE,
+    args: []
+  },
+  \pagestyle: {
+    type: IGNORE,
+    args: [text]
+  },
+  \newpage: {
+    type: IGNORE,
+    args: []
+  },
+  \vspace: {
+    type: IGNORE,
+    args: [text]
+  },
+  \documentclass: {
+    type: IGNORE,
+    args: [optional-text, text]
+  },
+  \usepackage: {
+    type: IGNORE,
+    args: [optional-text, text]
+  },
+  \addbibresource: {
+    type: IGNORE,
+    args: [optional-text, text]
+  },
+  \makeindex: {
+    type: IGNORE
+  },
+  \thispagestyle: {
+    type: IGNORE,
+    args: [text]
+  },
+  \noindent: {
+    type: IGNORE
+  },
+  \vfill: {
+    type: IGNORE
+  },
+  \pagebreak: {
+    type: IGNORE,
+    args: [optional-text]
+  },
+  \frontmatter: {
+    type: IGNORE
+  },
+  \mainmatter: {
+    type: IGNORE
+  },
+  \newgeometry: {
+    type: IGNORE,
+    args: [text]
+  },
+  \clearpage: {
+    type: IGNORE
+  },
+  \cleardoublepage: {
+    type: IGNORE
+  },
+  \nopagebreak: {
+    type: IGNORE,
+    args: [optional-text]
+  },
+  \enlargethispage: {
+    type: IGNORE,
+    args: [text]
+  },
+  \pagebreak*: {
+    type: IGNORE
+  },
+  \nopagebreak*: {
+    type: IGNORE
+  },
+  \vspace*: {
+    type: IGNORE,
+    args: [text]
+  },
+  \RequirePackage: {
+    type: IGNORE,
+    args: [optional-text, text]
+  },
+  \LoadClass: {
+    type: IGNORE,
+    args: [optional-text, text]
+  },
+  \LoadClassWithOptions: {
+    type: IGNORE,
+    args: [text]
+  },
+  \RequirePackageWithOptions: {
+    type: IGNORE,
+    args: [text]
+  },
+  \center: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \flushleft: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \flushright: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \quote: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \quotation: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \verse: {
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+
+  \frac: {
+    type: JAVA,
+    handler: MathFraction,
+    args: [math, math]
+  },
+  \dfrac: {
+    type: JAVA,
+    handler: MathFraction,
+    args: [math, math]
+  },
+  \tfrac: {
+    type: JAVA,
+    handler: MathFraction,
+    args: [math, math]
+  },
+  \sqrt: {
+    type: JAVA,
+    handler: MathRadical,
+    args: [optional-math, math]
+  },
+  \left: {
+    type: JAVA,
+    handler: MathMisc,
+    args: [delimiter],
+    body: until,
+    until: right,
+    closing: token
+  },
+  \right: {
+    type: IGNORE,
+    args: []
+  },
+
+  \tabular: {
+    type: HTML,
+    args: [column-spec],
+    body: table,
+    template: `<table>#body</table>`
+  },
+
+  \ref: {
+    type: JAVA,
+    handler: CrossRef,
+    args: [identifier]
+  },
+  \label: {
+    type: JAVA,
+    handler: CrossRef,
+    args: [identifier]
+  },
+  \index: {
+    type: IGNORE,
+    args: [text]
+  },
+
+  chapter: {
+    type: counter
+  },
+  section: {
+    type: counter,
+    parent: chapter
+  },
+  equation: {
+    type: counter
+  },
+  figure: {
+    type: counter
+  },
+
+  \date: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [text],
+    template: `#1`
+  },
+  \mathbf: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: JAVA,
+    handler: MathMisc,
+    args: [math]
+  },
+  \mathbb: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: JAVA,
+    handler: MathMisc,
+    args: [math]
+  },
+  \mathsf: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: JAVA,
+    handler: MathMisc,
+    args: [math]
+  },
+  \overline: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: JAVA,
+    handler: MathMisc,
+    args: [math]
+  },
+  \binom: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: JAVA,
+    handler: MathFraction,
+    args: [math, math]
+  },
+  \pageref: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: JAVA,
+    handler: CrossRef,
+    args: [identifier]
+  },
+  \hfill: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \hskip: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \smallskip: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \medskip: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \bigskip: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \smallskipamount: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \medskipamount: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \bigskipamount: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \textwidth: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \relax: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \printindex: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \tableofcontents: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \normalsize: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \footnotesize: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \it: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \sl: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \!: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: []
+  },
+  \Large: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \Huge: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: IGNORE,
+    args: [],
+    body: environment
+  },
+  \quad: {
+    text: { type: HTML, args: [], template: `&emsp;` },
+    math: { type: JAVA, args: [], handler: MathMisc }
+  },
+  \qquad: {
+    text: { type: HTML, args: [], template: `&emsp;&emsp;` },
+    math: { type: JAVA, args: [], handler: MathMisc }
+  },
+  \signed: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [optional-text, text],
+    template: `#1 #2`
+  },
+  \': {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [text],
+    template: `#1`
+  },
+  \`: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [text],
+    template: `#1`
+  },
+  \": {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [text],
+    template: `#1`
+  },
+  \c: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [text],
+    template: `#1`
+  },
+  \u: {
+    /*RESOLVED BY CURSOR 30/11/2026 */
+    type: HTML,
+    args: [text],
+    template: `#1`
+  }
+}
