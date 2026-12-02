@@ -8,8 +8,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 import javax.xml.XMLConstants;
@@ -26,6 +24,7 @@ import org.xml.sax.InputSource;
 public class Convert {
 	public static ArrayList diagnostics = new ArrayList();
 	private static HashMap S;
+	private static MathRender mathrender;
 	private static final int MACRO_DEPTH = 64;
 	private static final int INCLUDE_DEPTH = 32;
 	private static final int SCAN_DEPTH = 128;
@@ -70,6 +69,7 @@ public class Convert {
 		Path output = null;
 		try {
 			Glob.initRenderers();
+			mathrender = new MathRender();
 			S = state();
 			diagnostics = (ArrayList) S.get("diagnostics");
 			Path file = Path.of(filename).toAbsolutePath();
@@ -342,8 +342,7 @@ public class Convert {
 		S = state;
 		HashMap row = match.get("entry") instanceof HashMap found ? found : null;
 		if (row != null) {
-			boolean inMath = state.get("mathStyle") instanceof RenderStyle;
-			Object chosen = inMath ? row.get("math") : row.get("text");
+			Object chosen = row.get("text");
 			if (chosen instanceof HashMap side) row = side;
 		}
 		String type = row == null ? "" : String.valueOf(row.get("type"));
@@ -371,8 +370,6 @@ public class Convert {
 				if ("CrossRef".equals(handler)) {
 					if (called.startsWith("\\")) called = called.substring(1);
 					String key = args == null || args.isEmpty() ? "" : raw(args.get(0)).trim();
-					boolean inMath = state.get("mathStyle") instanceof RenderStyle;
-					if (inMath) state.put("mathBox", MathBox.empty());
 					if ("label".equals(called)) {
 						Object anchor = state.get("anchor");
 						Object shown = state.get("anchorNumber");
@@ -393,16 +390,9 @@ public class Convert {
 					Object rec = labels == null ? null : labels.get(key);
 					if (rec instanceof HashMap foundRef) {
 						String shown = String.valueOf(foundRef.get("number"));
-						if (inMath) {
-							state.put("mathBox", leaf(shown, (RenderStyle) state.get("mathStyle")));
-							return "";
-						}
+
 						return "<a href=\"#" + escape(String.valueOf(foundRef.get("anchor"))) + "\">"
 								+ escape(shown) + "</a>";
-					}
-					if (inMath) {
-						record("error", "UNRESOLVED_REF", "\\ref", key);
-						return "";
 					}
 					ArrayList pending = state.get("forwardRefs") instanceof ArrayList list ? list : new ArrayList();
 					state.put("forwardRefs", pending);
@@ -423,11 +413,7 @@ public class Convert {
 					String shown = "\\" + called;
 					record("warning", "RENDERING", shown,
 							handler + ".exec(\"" + called + "\"): rendering not implemented");
-					result = leaf(shown, mathStyle());
-				}
-				if (result instanceof MathBox box) {
-					state.put("mathBox", box);
-					return svg(box);
+					return span("conversion-error", escape(shown));
 				}
 				return String.valueOf(result);
 			}
@@ -633,11 +619,17 @@ public class Convert {
 		boolean tableBottom = false;
 		try {
 			if ("math".equals(bodyKind)) {
-				Object savedStyle = state.get("mathStyle");
-				state.put("mathStyle", RenderStyle.display());
-				bodyHtml = svg(mathBoxOf(collected.get("body"), RenderStyle.display()));
-				if (savedStyle == null) state.remove("mathStyle");
-				else state.put("mathStyle", savedStyle);
+				Object value = collected.get("body");
+				HashMap saved = (HashMap) state.get("cursor");
+				if (value instanceof HashMap source) {
+					String text = raw(source);
+					HashMap fresh = cursor(frame(text, 0, text.length(),
+							(Path) source.get("path"), (Integer) source.get("originOffset"), "slice", null));
+					state.put("cursor", fresh);
+					try {
+						bodyHtml = renderMath(collectMath(fresh, null, state), true);
+					} finally { state.put("cursor", saved); }
+				} else bodyHtml = "";
 			} else if ("table".equals(bodyKind)) {
 				String rawTable = raw(collected.get("body"));
 				Path cellPath = collected.get("body") instanceof HashMap src && src.get("path") instanceof Path at
@@ -865,207 +857,83 @@ public class Convert {
 
 	public static String math(HashMap cursor, String opener, HashMap state) {
 		S = state;
+		state.put("cursor", cursor);
 		String closer = opener.equals("$") || opener.equals("$$") ? opener
 				: opener.equals("\\(") ? "\\)" : "\\]";
-		RenderStyle style = opener.equals("\\[") || opener.equals("$$")
-				? RenderStyle.display() : RenderStyle.text();
-		Object previous = state.get("mathStyle");
-		state.put("mathStyle", style);
-		state.put("cursor", cursor);
-		MathBox row = mathAtoms(cursor, closer, style);
-		if (previous == null) state.remove("mathStyle");
-		else state.put("mathStyle", previous);
-		String css = style.displayStyle() ? "math-display" : "math-inline";
-		String tag = style.displayStyle() ? "div" : "span";
-		return "<" + tag + " class=\"" + css + "\">" + svg(row) + "</" + tag + ">";
+		boolean display = opener.equals("\\[") || opener.equals("$$");
+		String expression = collectMath(cursor, closer, state);
+		String tag = display ? "div" : "span";
+		return "<" + tag + " class=\"math-" + (display ? "display" : "inline")
+				+ "\">" + renderMath(expression, display) + "</" + tag + ">";
 	}
 
-	public static RenderStyle mathStyle() {
-		if (S != null && S.get("mathStyle") instanceof RenderStyle style) return style;
-		return RenderStyle.text();
-	}
-
-	public static MathBox mathBoxOf(Object slice, RenderStyle style) {
-		if (!(slice instanceof HashMap map) || raw(map).isEmpty()) return MathBox.empty();
-		if (S == null) S = state();
-		HashMap savedCursor = S.get("cursor") instanceof HashMap cursor ? cursor : null;
-		Object savedStyle = S.get("mathStyle");
-		S.put("mathStyle", style);
-		HashMap fresh = cursor(frame(raw(map), 0, raw(map).length(),
-				(Path) map.get("path"), (Integer) map.get("originOffset"), "slice", null));
-		S.put("cursor", fresh);
-		MathBox box = mathAtoms(fresh, null, style);
-		if (savedCursor == null) S.remove("cursor");
-		else S.put("cursor", savedCursor);
-		if (savedStyle == null) S.remove("mathStyle");
-		else S.put("mathStyle", savedStyle);
-		return box;
-	}
-
-	private static MathBox mathAtoms(HashMap cursor, String closer, RenderStyle style) {
-		ArrayList<MathBox> atoms = new ArrayList<>();
-		while (true) {
-			if (frames(cursor).isEmpty()) {
-				if (closer != null) fail("UNCLOSED_MATH", closer, "unclosed math");
-				break;
-			}
+	// Collect expanded LaTeX, not mathematical boxes. MathRender owns layout.
+	private static String collectMath(HashMap cursor, String closer, HashMap state) {
+		StringBuilder out = new StringBuilder();
+		int braces = 0;
+		while (!frames(cursor).isEmpty()) {
 			if (exhausted(top(cursor))) { pop(cursor); continue; }
 			char c = peekChar(cursor);
 			if (c == '%') { comment(cursor); continue; }
-			if (c == ' ' || c == '\t' || c == '\n' || c == '\r') { consume(cursor); continue; }
-			if (c == '}') fail("UNCLOSED_MATH", closer, "unmatched brace in math");
-			if (closer != null && (closer.equals("$") || closer.equals("$$")) && c == '$') {
-				boolean two = peekPair(cursor, '$');
-				if (closer.equals("$")) {
-					if (two) fail("UNCLOSED_MATH", "$", "mismatched math closer");
-					consume(cursor);
-					break;
-				}
-				if (!two) fail("UNCLOSED_MATH", "$$", "mismatched math closer");
-				consume(cursor);
-				consume(cursor);
-				break;
-			}
-			if (c == '$' && closer != null) fail("UNCLOSED_MATH", closer, "mismatched math closer");
-			if ((c == '^' || c == '_') && atoms.isEmpty()) {
-				atoms.add(scripts(cursor, MathBox.empty(), style));
-				continue;
-			}
-			if (c == '{') {
-				String interior = braced(cursor);
-				atoms.add(scripts(cursor, mathBoxOf(slice(cursor, interior), style), style));
-				continue;
+			if (c == '$' && closer != null) {
+				String end = dollar(cursor);
+				if (!end.equals(closer) || braces != 0)
+					fail("UNCLOSED_MATH", closer, "mismatched math closer");
+				return out.toString();
 			}
 			if (c == '\\') {
 				HashMap tok = readCommand(cursor);
 				String name = String.valueOf(tok.get("name"));
-				if (closer != null && name.equals(closer)) break;
+				if (name.equals(closer) && braces == 0) return out.toString();
 				if (name.equals("\\)") || name.equals("\\]"))
-					fail("UNCLOSED_MATH", closer == null ? name : closer, "mismatched math closer");
-				if (structural(name)) {
-					atoms.add(scripts(cursor, leaf(structuralText(name), style), style));
+					fail("UNCLOSED_MATH", name, "mismatched math closer");
+				// Document-level labels and references remain the converter's responsibility.
+				if (name.equals("\\label") || name.equals("\\ref")) {
+					String key = raw(collect(cursor, "identifier", state)).trim();
+					if (name.equals("\\label")) {
+						Object anchor = state.get("anchor"), number = state.get("anchorNumber");
+						if (anchor instanceof String id && !id.isEmpty()
+								&& number instanceof String shown && !shown.isEmpty()) {
+							HashMap rec = new HashMap();
+							rec.put("anchor", id); rec.put("number", shown);
+							HashMap labels = state.get("labels") instanceof HashMap map ? map : new HashMap();
+							state.put("labels", labels);
+							labels.put(key, rec);
+						} else record("error", "LABEL_WITHOUT_TARGET", name, key);
+					} else {
+						Object ref = state.get("labels") instanceof HashMap labels ? labels.get(key) : null;
+						if (ref instanceof HashMap found) out.append(found.get("number"));
+						else { record("error", "UNRESOLVED_REF", name, key); out.append("??"); }
+					}
 					continue;
 				}
-				HashMap match = lookup(tok, cursor, S);
-				if (match != null && match.get("entry") instanceof HashMap reg
-						&& "SYMBOL".equals(String.valueOf(reg.get("type")))) {
-					atoms.add(scripts(cursor, leaf(symbolText(reg), style), style));
-					continue;
+				if (!mathrender.isKnownCommand(name)) {
+					HashMap match = search(name);
+					if (match != null && match.get("entry") instanceof HashMap row
+							&& "MACRO".equals(row.get("type"))) {
+						expansion(match, cursor, state);
+						continue;
+					}
 				}
-				S.remove("mathBox");
-				if (match != null) command(cursor, match, S);
-				else record("error", "UNKNOWN_COMMAND", name, "Command not recognised");
-				MathBox box = S.get("mathBox") instanceof MathBox found ? found : leaf(name, style);
-				S.remove("mathBox");
-				if (box.ink().isEmpty() && box.children().isEmpty() && box.width() == 0) continue;
-				atoms.add(scripts(cursor, box, style));
+				out.append(name);
+				if (Boolean.TRUE.equals(tok.get("word"))) out.append(' ');
 				continue;
 			}
-			if (c >= '0' && c <= '9') {
-				StringBuilder run = new StringBuilder();
-				while (!frames(cursor).isEmpty() && !exhausted(top(cursor))) {
-					char digit = peekChar(cursor);
-					if (digit < '0' || digit > '9') break;
-					run.append((char) consume(cursor));
-				}
-				atoms.add(scripts(cursor, leaf(run.toString(), style), style));
-				continue;
-			}
-			atoms.add(scripts(cursor, leaf(new String(Character.toChars(consume(cursor))), style), style));
+			if (c == '{') braces++;
+			if (c == '}' && --braces < 0) fail("UNCLOSED_MATH", closer, "unmatched brace in math");
+			out.appendCodePoint(consume(cursor));
 		}
-		return rowOf(atoms);
-	}
-
-	private static MathBox scripts(HashMap cursor, MathBox base, RenderStyle style) {
-		MathBox sup = null;
-		MathBox sub = null;
-		boolean any = false;
-		while (true) {
-			while (!frames(cursor).isEmpty() && !exhausted(top(cursor))) {
-				char c = peekChar(cursor);
-				if (c != ' ' && c != '\t' && c != '\n' && c != '\r') break;
-				consume(cursor);
-			}
-			if (frames(cursor).isEmpty() || exhausted(top(cursor))) break;
-			char c = peekChar(cursor);
-			if (c != '^' && c != '_') break;
-			consume(cursor);
-			any = true;
-			MathBox script = scriptAtom(cursor, style.script());
-			if (c == '^') sup = script;
-			else sub = script;
-		}
-		if (!any) return base;
-		return MathScripts.layout(base, sup, sub, style);
-	}
-
-	private static MathBox scriptAtom(HashMap cursor, RenderStyle style) {
-		if (frames(cursor).isEmpty() || exhausted(top(cursor))) return MathBox.empty();
-		char c = peekChar(cursor);
-		if (c == '{') return mathBoxOf(slice(cursor, braced(cursor)), style);
-		if (c == '\\') return mathBoxOf(slice(cursor, String.valueOf(readCommand(cursor).get("name"))), style);
-		return leaf(new String(Character.toChars(consume(cursor))), style);
-	}
-
-	private static MathBox leaf(String text, RenderStyle style) {
-		if (text == null) text = "";
-		double em = style.fontSize();
-		double width = text.length() * em * 0.5;
-		double height = em * 0.7;
-		double depth = em * 0.2;
-		String ink = "<text x=\"0\" y=\"0\" font-size=\"" + format(em)
-				+ "\" fill=\"currentColor\">" + escape(text) + "</text>";
-		return new MathBox(width, height, depth, List.of(), List.of(new MathBox.Ink(ink)));
-	}
-
-	private static String symbolText(HashMap entry) {
-		if (entry.get("text") != null) return String.valueOf(entry.get("text"));
-		if (entry.get("unicode") instanceof Integer code) return new String(Character.toChars(code));
-		return "";
-	}
-
-	private static MathBox rowOf(List<MathBox> atoms) {
-		if (atoms == null || atoms.isEmpty()) return MathBox.empty();
-		double x = 0;
-		double height = 0;
-		double depth = 0;
-		ArrayList<MathBox.Child> children = new ArrayList<>();
-		for (MathBox atom : atoms) {
-			children.add(new MathBox.Child(atom, x, 0));
-			x += atom.width();
-			height = Math.max(height, atom.height());
-			depth = Math.max(depth, atom.depth());
-		}
-		return new MathBox(x, height, depth, children, List.of());
-	}
-
-	private static String svg(MathBox box) {
-		StringBuilder out = new StringBuilder();
-		out.append("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 ")
-				.append(format(-box.height())).append(' ')
-				.append(format(box.width())).append(' ')
-				.append(format(box.height() + box.depth()))
-				.append("\" width=\"").append(format(box.width()))
-				.append("\" height=\"").append(format(box.height() + box.depth()))
-				.append("\">");
-		svgInto(out, box);
-		out.append("</svg>");
+		if (closer != null || braces != 0) fail("UNCLOSED_MATH", closer, "unclosed math");
 		return out.toString();
 	}
 
-	private static void svgInto(StringBuilder out, MathBox box) {
-		for (MathBox.Ink ink : box.ink()) out.append(ink.svg());
-		for (MathBox.Child child : box.children()) {
-			out.append("<g transform=\"translate(")
-					.append(format(child.x())).append(',')
-					.append(format(child.y())).append(")\">");
-			svgInto(out, child.box());
-			out.append("</g>");
+	private static String renderMath(String expression, boolean display) {
+		try {
+			return mathrender.render(expression);
+		} catch (RuntimeException ex) {
+			record("error", "MATH_RENDER", null, expression + ": " + ex.getMessage());
+			return span("math-placeholder conversion-error", escape(expression));
 		}
-	}
-
-	private static String format(double value) {
-		return String.format(Locale.ROOT, "%.3f", value);
 	}
 
 	private static String commandStep(HashMap cursor, HashMap state) {

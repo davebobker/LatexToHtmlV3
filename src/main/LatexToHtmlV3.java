@@ -1,4 +1,3 @@
-
 package main;
 
 import java.awt.BorderLayout;
@@ -51,7 +50,6 @@ public final class LatexToHtmlV3 {
     private boolean keysUnavailable;
     private Path outputDir;
     private Path configDir;
-    private final HashMap<String, String[]> symbolTable = new HashMap<>();
     private String host = "";
     private String fontPath = "";
 
@@ -126,69 +124,6 @@ public final class LatexToHtmlV3 {
         current.uiInit();
     }
 
-    private void start() {
-        try {
-            String appDir = Misc.getAppdir("LatexToHtml");
-        } catch (Exception ex) {
-            Misc.alert(ex);
-        }
-
-        try {
-            readSettings();
-        } catch (IOException ex) {
-            report(ex);
-        }
-
-        String symbolStatus = "Symbol table: config folder is not set.";
-        if (configDir != null) {
-            Path tableFile = configDir.resolve("symbol-table.tsv");
-            try {
-                if (!Files.isRegularFile(tableFile)) {
-                    symbolStatus = "Symbol table not found: " + tableFile;
-                } else {
-                    String table = Files.readString(
-                        tableFile, StandardCharsets.UTF_8);
-                    if (table.startsWith("\uFEFF")) table = table.substring(1);
-                    String[] rows = table.split("\\R");
-                    for (String row : rows) {
-                        if (row.isBlank()) continue;
-                        int tab = row.indexOf('\t');
-                        if (tab <= 0) continue;
-                        String code = row.substring(0, tab).trim();
-                        String unicode = row.substring(tab + 1).trim();
-                        int extra = unicode.indexOf('\t');
-                        if (extra >= 0) unicode = unicode.substring(0, extra).trim();
-                        if (unicode.length() > 2
-                                && (unicode.charAt(0) == 'U' || unicode.charAt(0) == 'u')
-                                && unicode.charAt(1) == '+') {
-                            unicode = unicode.substring(2);
-                        }
-                        boolean hex = !unicode.isEmpty();
-                        for (int k = 0; k < unicode.length() && hex; k++) {
-                            char ch = unicode.charAt(k);
-                            hex = (ch >= '0' && ch <= '9')
-                                || (ch >= 'A' && ch <= 'F')
-                                || (ch >= 'a' && ch <= 'f');
-                        }
-                        if (code.isEmpty() || !hex) continue;
-                        symbolTable.put(code, new String[] { unicode, "" });
-                    }
-                    symbolStatus = "Symbol table: "
-                        + symbolTable.size() + " commands.";
-                }
-            } catch (IOException ex) {
-                report(ex);
-                symbolStatus = "Symbol table: " + ex.getMessage();
-            }
-        }
-
-        Glob.initRenderers();
-        append(
-            "LatexToHtmlV3 ready. Select Test > Create Symbol Table."
-        );
-        append(symbolStatus);
-    }
-
     private void uiInit() throws Exception {
         if (System.getProperty("sun.java2d.uiScale") == null) {
             String home = Misc.getMaiasoftDir();
@@ -260,13 +195,10 @@ public final class LatexToHtmlV3 {
         bar.add(file);
 
         JMenu test = new JMenu("Test");
-        JMenuItem mnuItemCreateSymbolTable = new JMenuItem("Create Symbol Table");
-        mnuItemCreateSymbolTable.addActionListener(e -> createSymbolTable());
         JMenuItem mnuItemCreateDefinitionIndex = new JMenuItem("Create Definition Index");
         mnuItemCreateDefinitionIndex.addActionListener(e -> createDefinitionIndex());
         JMenuItem clearLog = new JMenuItem("Clear log");
         clearLog.addActionListener(e -> clearLog());
-        test.add(mnuItemCreateSymbolTable);
         test.add(mnuItemCreateDefinitionIndex);
         test.add(clearLog);
         bar.add(test);
@@ -383,25 +315,8 @@ public final class LatexToHtmlV3 {
         }
     }
 
-    private void createSymbolTable() {
-        String dsl = "txt:tex:Tex symbol table;txt:fontpath:Path to maths font";
-        try {
-            HashMap input = InputBox.getInput(dsl, null, null);
-            if (input == null) return;
-            Path texFile = pathOrNull((String) input.get("tex"));
-            Path fontFile = pathOrNull((String) input.get("fontpath"));
-            CreateSymbolTable.run(texFile, fontFile, outputDir);
-        } catch (Exception ex) {
-            report(ex);
-        }
-    }
-
     private void clearLog() {
         log.setText("");
-    }
-
-    private void chooseProject() {
-
     }
 
     private void settings() {

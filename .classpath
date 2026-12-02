@@ -7,5 +7,6 @@
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="W:/CURRENT/ECLIPSE/PROJECTS25/LIB/DSBIO-5.jar"/>
+	<classpathentry kind="lib" path="W:/CURRENT/ECLIPSE/PROJECTS25/LIB/MathRender.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
