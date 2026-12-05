@@ -11,7 +11,7 @@ import java.util.Set;
 import dsb.io5.Misc;
 
 /**
- * Merges dropped LaTeX sources into src/reference/latex-definitions.qjson.
+ * Merges dropped LaTeX sources into latex-definitions.qjson in the data directory.
  * Eligible definitions are copied as written. They are not expanded.
  * definition-index.qjson is left unchanged.
  */
@@ -49,7 +49,7 @@ public class CreateDefinitionIndex {
 	private static final Set<String> PRIMITIVES = Set.of(
 			"\\def", "\\gdef", "\\edef", "\\xdef");
 
-	public static String run(Path[] dropped) {
+	public static String run(Path[] dropped, HashMap glob) {
 		StringBuilder report = new StringBuilder();
 		StringBuilder unreadable = new StringBuilder();
 		StringBuilder syntax = new StringBuilder();
@@ -81,7 +81,14 @@ public class CreateDefinitionIndex {
 			list(report, "Files not accepted", rejected);
 			return report.toString();
 		}
-		Path indexFile = Path.of("src/reference/latex-definitions.qjson");
+		Path indexFile;
+		try {
+			Path appDir = Path.of(Misc.appDir("LatexToHtml").toString());
+			HashMap pointer = Misc.qjsonParse(Files.readString(appDir.resolve("settings.qjson")));
+			indexFile = Path.of((String) pointer.get("dataDir")).resolve("latex-definitions.qjson");
+		} catch (Exception ex) {
+			return "Unreadable files:\nsettings.qjson\n" + ex + "\n";
+		}
 		HashMap<String, HashMap> index = new HashMap<>();
 		if (Files.isRegularFile(indexFile)) {
 			try {
@@ -100,7 +107,6 @@ public class CreateDefinitionIndex {
 				return "Unreadable files:\n" + indexFile + "\n" + ex + "\n";
 			}
 		}
-		PreProcess.loadRegistry();
 		int[] counts = new int[12];
 		StringBuilder skipped = new StringBuilder();
 		for (Path path : dropped) {
@@ -113,7 +119,7 @@ public class CreateDefinitionIndex {
 				unreadable.append(path).append('\n');
 				continue;
 			}
-			collect(path, index, syntax, unreadable, skipped, counts, true, false);
+			collect(path, index, syntax, unreadable, skipped, counts, true, false, glob);
 		}
 		int processed = counts[0];
 		int added = counts[1];
@@ -150,8 +156,7 @@ public class CreateDefinitionIndex {
 	}
 
 	public static HashMap indexProject(ArrayList<Path> files, Path preambleOnly,
-			StringBuilder problems) throws IOException {
-		PreProcess.loadRegistry();
+			StringBuilder problems, HashMap glob) throws IOException {
 		HashMap index = new HashMap();
 		StringBuilder syntax = new StringBuilder();
 		StringBuilder unreadable = new StringBuilder();
@@ -165,7 +170,7 @@ public class CreateDefinitionIndex {
 					continue;
 				}
 				boolean preamble = stop != null && path.toAbsolutePath().normalize().equals(stop);
-				collect(path, index, syntax, unreadable, skipped, counts, true, preamble);
+				collect(path, index, syntax, unreadable, skipped, counts, true, preamble, glob);
 			}
 		}
 		if (!unreadable.isEmpty()) throw new IOException(unreadable.toString());
@@ -195,7 +200,7 @@ public class CreateDefinitionIndex {
 
 	private static void collect(Path path, HashMap index,
 			StringBuilder syntax, StringBuilder unreadable, StringBuilder skipped, int[] counts,
-			boolean commandKeys, boolean preamble) {
+			boolean commandKeys, boolean preamble, HashMap glob) {
 		String fileName = path.getFileName().toString();
 		String lower = fileName.toLowerCase();
 		if (lower.endsWith(".clo") || lower.endsWith(".fd") || lower.endsWith(".dfu")
@@ -273,10 +278,15 @@ public class CreateDefinitionIndex {
 				String target = body.toString().trim();
 				if (target.startsWith("=")) target = target.substring(1).trim();
 				boolean keep = false;
+				HashMap commands = glob == null ? null : (HashMap) glob.get("commandIndex");
+				HashMap symbols = glob == null ? null : (HashMap) glob.get("symbols");
 				if (target.startsWith("\\")
-						&& Glob.commandIndex != null
-						&& Glob.commandIndex.get(target) instanceof HashMap targetRow
-						&& !"MACRO".equals(String.valueOf(targetRow.get("type"))))
+						&& commands != null
+						&& commands.get(target) instanceof HashMap targetRow
+						&& !"MACRO".equals(String.valueOf(targetRow.get("type")))
+						&& !"TODO".equals(String.valueOf(targetRow.get("type"))))
+					keep = true;
+				if (!keep && target.startsWith("\\") && symbols != null && symbols.containsKey(target))
 					keep = true;
 				if (!keep) reason = 7;
 			} else {

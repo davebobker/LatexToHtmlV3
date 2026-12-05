@@ -1,10 +1,8 @@
 package main;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -24,16 +22,18 @@ import dsb.io5.Misc;
  * {@link #main(String[])} runs this stage on its own.
  */
 public class PreProcess {
-	private static String sourceFile;
-	private static final LinkedHashMap<String, HashMap> unresolvedInfo = new LinkedHashMap<>();
-	private static final LinkedHashSet<String> requiredFiles = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> inProject = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> inReference = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> missingDeps = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> seenCommands = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> conditionalsSeen = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> structureNotes = new LinkedHashSet<>();
-	private static final LinkedHashSet<String> cycles = new LinkedHashSet<>();
+	final HashMap glob;
+	final HashMap referenceCommandIndex;
+	private String sourceFile;
+	private final LinkedHashMap<String, HashMap> unresolvedInfo = new LinkedHashMap<>();
+	private final LinkedHashSet<String> requiredFiles = new LinkedHashSet<>();
+	private final LinkedHashSet<String> inProject = new LinkedHashSet<>();
+	private final LinkedHashSet<String> inReference = new LinkedHashSet<>();
+	private final LinkedHashSet<String> missingDeps = new LinkedHashSet<>();
+	private final LinkedHashSet<String> seenCommands = new LinkedHashSet<>();
+	private final LinkedHashSet<String> conditionalsSeen = new LinkedHashSet<>();
+	private final LinkedHashSet<String> structureNotes = new LinkedHashSet<>();
+	private final LinkedHashSet<String> cycles = new LinkedHashSet<>();
 	private static final Set<String> CONDITIONALS = Set.of(
 			"\\if", "\\ifx", "\\ifnum", "\\ifdim", "\\ifodd", "\\ifdefined",
 			"\\ifcsname", "\\iftrue", "\\iffalse", "\\else", "\\fi", "\\newif");
@@ -53,29 +53,30 @@ public class PreProcess {
 			"@outputpage", "@makecol", "@opcol", "@startcolumn",
 			"@mparswitch", "reversemarginpar", "normalmarginpar",
 			"thepage", "pagenumber");
-	private static HashMap projectIndex = new HashMap();
-	private static HashMap definitions = new HashMap();
-	private static HashMap sources = new HashMap();
-	private static int projectDefinitionCount;
-	private static int referenceDefinitionCount;
-	private static int prunedCount;
-	private static String representationProblems = "";
-	public static String logText = "";
+	private HashMap projectIndex = new HashMap();
+	private HashMap definitions = new HashMap();
+	private HashMap sources = new HashMap();
+	private int projectDefinitionCount;
+	private int referenceDefinitionCount;
+	private int requiredMacroCount;
+	private int prunedCount;
+	private String representationProblems = "";
+	public String logText = "";
 
-	public static void main(String[] args) {
-		if (args == null || args.length == 0) {
-			System.out.println("Usage: java main.PreProcess <main.tex>");
-			return;
-		}
-		for (String arg : args) {
-			run(arg);
-			System.out.println(logText);
-		}
+	public PreProcess(HashMap glob, HashMap referenceCommandIndex) {
+		this.glob = glob;
+		this.referenceCommandIndex = referenceCommandIndex;
 	}
 
-	public static void run(String filename) {
+	public static void main(String[] args) {
+		System.out.println("Preprocessing runs from LatexToHtml after load.");
+	}
+
+	public void run(String filename) {
 		StringBuilder trace = new StringBuilder();
+		StringBuilder unresolvedText = new StringBuilder();
 		String status = "complete";
+		logText = "";
 		try {
 			if (filename == null || filename.isBlank())
 				throw new IllegalArgumentException("filename required");
@@ -94,6 +95,7 @@ public class PreProcess {
 			sources = new HashMap();
 			projectDefinitionCount = 0;
 			referenceDefinitionCount = 0;
+			requiredMacroCount = 0;
 			prunedCount = 0;
 			representationProblems = "";
 			Path projectDir = Path.of(sourceFile).toAbsolutePath().getParent();
@@ -101,34 +103,56 @@ public class PreProcess {
 				throw new IllegalStateException("TeX file has no parent");
 			Files.createDirectories(projectDir.resolve("workarea"));
 			trace.append("loading command index\n");
-			loadRegistry();
+			HashMap effective = new HashMap(referenceCommandIndex);
+			HashMap overrides = new HashMap();
+			Path overridesFile = projectDir.resolve("latex-overrides.qjson");
+			if (Files.isRegularFile(overridesFile)) {
+				try {
+					Misc.qjsonParse(Files.readString(overridesFile), overrides);
+				} catch (RuntimeException ex) {
+					throw new IllegalStateException("Cannot parse " + overridesFile, ex);
+				}
+				trace.append("project latex-overrides.qjson loaded\n");
+			}
+			effective.putAll(overrides);
+			glob.put("commandIndex", effective);
 			trace.append("loaded\n");
 			int missing = 0;
 			HashSet<Integer> seen = new HashSet<>();
-			for (Object value : Glob.commandIndex.values()) {
-				if (!(value instanceof HashMap row)) continue;
-				if (!"SYMBOL".equals(String.valueOf(row.get("type")))) continue;
-				Integer code = row.get("unicode") instanceof Integer n ? n : null;
-				if (code == null || !seen.add(code)) continue;
-				if (row.get("glyphid") == null) missing++;
+			if (glob.get("symbols") instanceof HashMap symbolTable) {
+				for (Object value : symbolTable.values()) {
+					if (!(value instanceof HashMap row)) continue;
+					if (!"SYMBOL".equals(String.valueOf(row.get("type")))) continue;
+					Integer code = row.get("unicode") instanceof Integer n ? n : null;
+					if (code == null || !seen.add(code)) continue;
+					if (row.get("glyphid") == null) missing++;
+				}
 			}
 			trace.append(missing).append(" glyphid's missing\n");
-			Path rules = projectDir.resolve("lds-registry.qjson");
-			HashMap projectRules = new HashMap();
-			if (Files.isRegularFile(rules)) {
-				try {
-					HashMap parsed = Misc.qjsonParse(Files.readString(rules));
-					if (parsed != null) projectRules = parsed;
-				} catch (RuntimeException ex) {
-					throw new IllegalStateException("Cannot parse " + rules, ex);
-				}
-				Glob.commandIndex.putAll(projectRules);
-				trace.append("project lds-registry.qjson loaded\n");
-			}
 			trace.append("discovering dependencies\n");
 			expandMacros();
-			if (projectIndex != null) Glob.commandIndex.putAll(projectIndex);
-			Glob.commandIndex.putAll(projectRules);
+			if (projectIndex != null) {
+				for (Object key : projectIndex.keySet()) {
+					String cmd = String.valueOf(key);
+					if (!(projectIndex.get(key) instanceof HashMap macro)) continue;
+					Object current = effective.get(cmd);
+					if (current != referenceCommandIndex.get(cmd)) continue;
+					if (current instanceof HashMap row) {
+						String kind = String.valueOf(row.get("type"));
+						boolean faces = row.get("text") instanceof HashMap
+								|| row.get("math") instanceof HashMap;
+						boolean open = "MACRO".equals(kind) || "TODO".equals(kind) || "null".equals(kind);
+						if (!open || faces) continue;
+					} else if (current == null) {
+						if (glob.get("symbols") instanceof HashMap symbols && symbols.containsKey(cmd))
+							continue;
+						if (glob.get("alphabets") instanceof HashMap alphabets && alphabets.containsKey(cmd))
+							continue;
+					} else continue;
+					effective.put(cmd, macro);
+				}
+			}
+			effective.putAll(overrides);
 			if (!representationProblems.isEmpty()) trace.append(representationProblems);
 			if (!conditionalsSeen.isEmpty()) {
 				trace.append("Conditional execution is not supported.\n");
@@ -168,14 +192,17 @@ public class PreProcess {
 			trace.append("Unresolved commands:\n");
 			for (String command : unresolvedInfo.keySet()) {
 				HashMap info = unresolvedInfo.get(command);
-				trace.append(command)
+				StringBuilder one = new StringBuilder();
+				one.append(command)
 						.append("  ").append(info.get("count"))
 						.append("  ").append(info.get("file")).append(':').append(info.get("line"))
 						.append("  ").append(info.get("where"));
 				Object origin = info.get("origin");
 				if (origin != null && !String.valueOf(origin).isEmpty())
-					trace.append(' ').append(origin);
-				trace.append('\n');
+					one.append(' ').append(origin);
+				one.append('\n');
+				trace.append(one);
+				unresolvedText.append(one);
 				if (command.equals("\\(") || command.equals("\\)")
 						|| command.equals("\\[") || command.equals("\\]")
 						|| command.equals("$") || command.equals("$$"))
@@ -212,6 +239,9 @@ public class PreProcess {
 				trace.append("Cyclic macro dependencies:\n");
 				for (String command : cycles) trace.append(command).append('\n');
 			}
+			trace.append("Project definitions indexed: ").append(projectDefinitionCount).append('\n');
+			trace.append("Reference definitions available: ").append(referenceDefinitionCount).append('\n');
+			trace.append("Required macro definitions: ").append(requiredMacroCount).append('\n');
 			Path dir = projectDir.resolve("workarea");
 			Files.writeString(dir.resolve("project-definitions.qjson"),
 					Misc.qjsonWrite(projectIndex));
@@ -231,188 +261,35 @@ public class PreProcess {
 		Path project = main == null ? null : main.getParent();
 		summary.append("Main TeX file: ").append(main == null ? "" : main).append('\n');
 		summary.append("Project directory: ").append(project == null ? "" : project).append('\n');
-		summary.append("Required classes and packages:");
-		for (String file : requiredFiles) summary.append(' ').append(file);
-		summary.append('\n');
-		summary.append("Missing dependencies:");
-		for (String file : missingDeps) summary.append(' ').append(file);
-		summary.append('\n');
-		summary.append("Project definitions indexed: ").append(projectDefinitionCount).append('\n');
-		summary.append("Reference definitions available: ").append(referenceDefinitionCount).append('\n');
 		summary.append("Distinct commands encountered: ").append(seenCommands.size()).append('\n');
-		int macros = 0;
-		if (Glob.commandIndex != null) {
-			for (Object value : Glob.commandIndex.values())
-				if (value instanceof HashMap row && "MACRO".equals(String.valueOf(row.get("type"))))
-					macros++;
-		}
-		summary.append("Required macro definitions: ").append(macros).append('\n');
+		summary.append("Required macro definitions: ").append(requiredMacroCount).append('\n');
 		summary.append("Unresolved commands: ").append(unresolvedInfo.size()).append('\n');
+		summary.append(unresolvedText);
+		if (!conditionalsSeen.isEmpty()) {
+			summary.append("Conditional execution is not supported.\n");
+			for (String command : conditionalsSeen)
+				summary.append(command).append('\n');
+		}
+		for (String name : structureNotes)
+			summary.append(name).append(" is ignored for page layout. It can affect chapter numbering.\n");
 		summary.append("Cyclic macro dependencies:");
 		if (cycles.isEmpty()) summary.append(" none");
 		else for (String command : cycles) summary.append(' ').append(command);
 		summary.append('\n');
 		summary.append("Preprocessing: ").append(status).append('\n');
-		logText = summary + "\n" + trace;
+		if ("aborted".equals(status)) summary.append("*** conversion aborted ***\n");
+		logText = summary.toString();
 		try {
 			Path dir = project == null ? Path.of("workarea") : project.resolve("workarea");
 			Files.createDirectories(dir);
+			Files.writeString(dir.resolve("preprocess.log"), trace.toString());
 			Files.writeString(dir.resolve("process.log"), logText);
 		} catch (IOException ex) {
 			logText = logText + ex + "\n*** conversion aborted ***\n";
 		}
 	}
 
-	public static void loadRegistry() {
-		final class FileBytes {
-			String source;
-			byte[] read(String classpath, String... files) {
-				InputStream in = PreProcess.class.getResourceAsStream(classpath);
-				if (in != null) {
-					source = classpath;
-					try (in) { return in.readAllBytes(); }
-					catch (IOException e) {
-						throw new IllegalStateException("Cannot read " + classpath, e);
-					}
-				}
-				for (String file : files) {
-					Path path = Path.of(file);
-					if (Files.isRegularFile(path)) {
-						source = path.toString();
-						try { return Files.readAllBytes(path); }
-						catch (IOException e) {
-							throw new IllegalStateException("Cannot read " + path, e);
-						}
-					}
-				}
-				throw new IllegalStateException("Not found: " + classpath);
-			}
-		}
-		Glob.commandIndex = new HashMap();
-		loadFonts();
-		FileBytes file = new FileBytes();
-		byte[] definitionBytes = file.read(
-				"/reference/latex-definitions.qjson",
-				"src/reference/latex-definitions.qjson",
-				"bin/reference/latex-definitions.qjson");
-		HashMap parsedDefinitions;
-		try {
-			parsedDefinitions = Misc.qjsonParse(new String(definitionBytes, StandardCharsets.UTF_8));
-		} catch (RuntimeException ex) {
-			throw new IllegalStateException("Cannot parse " + file.source, ex);
-		}
-		if (parsedDefinitions != null) {
-			for (Object key : parsedDefinitions.keySet()) {
-				if (!(key instanceof String name) || !(parsedDefinitions.get(key) instanceof HashMap row))
-					continue;
-				String command = name.startsWith("\\") ? name : "\\" + name;
-				String kind = String.valueOf(row.get("type"));
-				if (!kind.equals("MACRO") && !kind.equals("HTML") && !kind.equals("JAVA")
-						&& !kind.equals("IGNORE") && !kind.equals("SYMBOL") && !kind.equals("TODO")
-						&& !kind.equals("counter")) {
-					if (row.get("form") == null) row.put("form", kind);
-					row.put("type", "MACRO");
-				}
-				if ("TODO".equals(String.valueOf(row.get("form")))
-						|| (row.get("definition") == null && "MACRO".equals(String.valueOf(row.get("type")))))
-					row.put("type", "TODO");
-				Object prior = Glob.commandIndex.get(command);
-				String incoming = String.valueOf(row.get("type"));
-				if (prior instanceof HashMap existing && "SYMBOL".equals(String.valueOf(existing.get("type")))
-						&& (incoming.equals("MACRO") || incoming.equals("TODO")))
-					continue;
-				Glob.commandIndex.put(command, row);
-			}
-		}
-		byte[] latexBytes = file.read(
-				"/reference/latex-registry.qjson",
-				"src/reference/latex-registry.qjson",
-				"bin/reference/latex-registry.qjson");
-		HashMap parsedLatex;
-		try {
-			parsedLatex = Misc.qjsonParse(new String(latexBytes, StandardCharsets.UTF_8));
-		} catch (RuntimeException ex) {
-			throw new IllegalStateException("Cannot parse " + file.source, ex);
-		}
-		Object commands = parsedLatex == null ? null : parsedLatex.get("commands");
-		HashMap table = commands instanceof HashMap map ? map : parsedLatex;
-		if (table != null) {
-			for (Object key : new ArrayList(table.keySet())) {
-				if ("version".equals(key) || "description".equals(key) || "commands".equals(key))
-					continue;
-				if (!(key instanceof String name) || !(table.get(key) instanceof HashMap row)) continue;
-				String command = name.startsWith("\\") ? name : "\\" + name;
-				String kind = String.valueOf(row.get("type"));
-				row.remove("method");
-				if (kind.equals("RENDER")) {
-					Object handler = row.get("handler");
-					if (handler instanceof String text && !text.isBlank()) row.put("type", "JAVA");
-					else row.put("type", "IGNORE");
-				} else if (kind.equals("INCLUDE")) {
-					row.put("type", "JAVA");
-					row.put("handler", "include");
-				} else if (kind.equals("DOCUMENT") || kind.equals("CLOSE"))
-					row.put("type", "IGNORE");
-				Glob.commandIndex.put(command, row);
-			}
-		}
-		byte[] rulesBytes = file.read(
-				"/reference/lds-registry.qjson",
-				"src/reference/lds-registry.qjson",
-				"bin/reference/lds-registry.qjson");
-		try {
-			HashMap rulesMap = Misc.qjsonParse(new String(rulesBytes, StandardCharsets.UTF_8));
-			if (rulesMap != null) Glob.commandIndex.putAll(rulesMap);
-		} catch (RuntimeException ex) {
-			throw new IllegalStateException("Cannot parse " + file.source, ex);
-		}
-	}
-
-	public static void loadFonts() {
-		if (Glob.commandIndex == null) Glob.commandIndex = new HashMap();
-		for (String classpath : new String[] {
-				"/reference/math-symbols.qjson",
-				"/reference/supplementary-symbols.qjson" }) {
-			byte[] bytes = null;
-			String source = classpath;
-			InputStream in = PreProcess.class.getResourceAsStream(classpath);
-			if (in != null) {
-				try (in) { bytes = in.readAllBytes(); }
-				catch (IOException e) {
-					throw new IllegalStateException("Cannot read " + classpath, e);
-				}
-			}
-			if (bytes == null) {
-				for (String file : new String[] {
-						"src" + classpath, "bin" + classpath }) {
-					Path path = Path.of(file);
-					if (!Files.isRegularFile(path)) continue;
-					source = path.toString();
-					try { bytes = Files.readAllBytes(path); }
-					catch (IOException e) {
-						throw new IllegalStateException("Cannot read " + path, e);
-					}
-					break;
-				}
-			}
-			if (bytes == null)
-				throw new IllegalStateException("Not found: " + classpath);
-			HashMap parsed;
-			try {
-				parsed = Misc.qjsonParse(new String(bytes, StandardCharsets.UTF_8));
-			} catch (RuntimeException ex) {
-				throw new IllegalStateException("Cannot parse " + source, ex);
-			}
-			if (parsed == null) continue;
-			for (Object key : parsed.keySet()) {
-				if (!(parsed.get(key) instanceof HashMap row)) continue;
-				if (row.get("type") == null) row.put("type", "SYMBOL");
-				Glob.commandIndex.put(key, row);
-			}
-		}
-	}
-
-	public static void expandMacros() {
+	void expandMacros() {
 		final class Scan {
 			String s = "";
 			int i;
@@ -424,6 +301,7 @@ public class PreProcess {
 			final HashMap commandTexts = new HashMap();
 			final LinkedHashSet<Path> stack = new LinkedHashSet<>();
 			final HashSet<String> activeMacros = new HashSet<>();
+			final HashSet<String> scanned = new HashSet<>();
 			final LinkedHashSet<Path> discovered = new LinkedHashSet<>();
 			final ArrayList<Path> texPaths = new ArrayList<>();
 			HashMap<String, Path> present = new HashMap<>();
@@ -481,7 +359,7 @@ public class PreProcess {
 						ArrayList<Path> one = new ArrayList<>();
 						one.add(src);
 						try {
-							HashMap indexed = CreateDefinitionIndex.indexProject(one, null, problems);
+							HashMap indexed = CreateDefinitionIndex.indexProject(one, null, problems, glob);
 							merge(projectIndex, indexed);
 							layers.add(indexed);
 							referenceLayer.add(Boolean.FALSE);
@@ -498,7 +376,7 @@ public class PreProcess {
 					one.add(tex);
 					try {
 						HashMap indexed = CreateDefinitionIndex.indexProject(
-								one, tex.equals(path) ? path : null, problems);
+								one, tex.equals(path) ? path : null, problems, glob);
 						merge(projectIndex, indexed);
 						layers.add(indexed);
 						referenceLayer.add(Boolean.FALSE);
@@ -771,36 +649,13 @@ public class PreProcess {
 					}
 					kept.put(command, out);
 				}
+				requiredMacroCount = chosen.size();
 				projectIndex = kept;
 				projectDefinitionCount = kept.size();
 			}
 
 			void loadReference() {
-				String classpath = "/reference/latex-definitions.qjson";
-				byte[] bytes = null;
-				InputStream in = PreProcess.class.getResourceAsStream(classpath);
-				if (in != null) {
-					try (in) { bytes = in.readAllBytes(); }
-					catch (IOException e) {
-						throw new IllegalStateException("Cannot read " + classpath, e);
-					}
-				}
-				if (bytes == null) {
-					for (String file : new String[] {
-							"src/reference/latex-definitions.qjson",
-							"bin/reference/latex-definitions.qjson" }) {
-						Path candidate = Path.of(file);
-						if (!Files.isRegularFile(candidate)) continue;
-						try { bytes = Files.readAllBytes(candidate); }
-						catch (IOException e) {
-							throw new IllegalStateException("Cannot read " + candidate, e);
-						}
-						break;
-					}
-				}
-				if (bytes == null) return;
-				HashMap parsed = Misc.qjsonParse(new String(bytes, StandardCharsets.UTF_8));
-				if (parsed == null) return;
+				if (!(glob.get("definitions") instanceof HashMap parsed)) return;
 				for (Object key : parsed.keySet()) {
 					if (!(key instanceof String name)) continue;
 					Object value = parsed.get(key);
@@ -1127,19 +982,7 @@ public class PreProcess {
 					cycles.add(cmd);
 					return;
 				}
-				Object existing = Glob.commandIndex == null ? null : Glob.commandIndex.get(cmd);
-				boolean blocked = existing instanceof HashMap row
-						&& !"MACRO".equals(String.valueOf(row.get("type")));
-				boolean already = existing instanceof HashMap row
-						&& Boolean.TRUE.equals(row.get("scanned"));
-				if (!already && !blocked && Glob.commandIndex != null) {
-					HashMap macro = existing instanceof HashMap row ? row : new HashMap();
-					macro.put("type", "MACRO");
-					macro.put("definition", definitions.get(cmd));
-					macro.put("scanned", Boolean.TRUE);
-					Glob.commandIndex.put(cmd, macro);
-				} else if (!already && blocked && existing instanceof HashMap row)
-					row.put("scanned", Boolean.TRUE);
+				boolean already = !scanned.add(cmd);
 				if (!already) {
 					String saved = macroOrigin;
 					macroOrigin = cmd;
@@ -1399,7 +1242,11 @@ public class PreProcess {
 
 			String typeOf(String cmd) {
 				HashMap row = row(cmd);
-				if (row == null) return "";
+				if (row == null) {
+					if (glob.get("alphabets") instanceof HashMap alphabets && alphabets.containsKey(cmd))
+						return "IGNORE";
+					return "";
+				}
 				if (row.get("type") != null) return String.valueOf(row.get("type"));
 				if (row.get("text") instanceof HashMap text) return String.valueOf(text.get("type"));
 				if (row.get("math") instanceof HashMap math) return String.valueOf(math.get("type"));
@@ -1408,12 +1255,23 @@ public class PreProcess {
 
 			HashMap row(String cmd) {
 				if (cmd.length() < 2 || cmd.charAt(0) != '\\') return null;
-				Object value = Glob.commandIndex == null ? null : Glob.commandIndex.get(cmd);
-				return value instanceof HashMap map ? map : null;
+				if (glob.get("commandIndex") instanceof HashMap commands
+						&& commands.get(cmd) instanceof HashMap command) return command;
+				if (glob.get("symbols") instanceof HashMap symbols
+						&& symbols.get(cmd) instanceof HashMap symbol) return symbol;
+				if (glob.get("definitions") instanceof HashMap reference) {
+					Object value = reference.get(cmd);
+					if (value instanceof HashMap definition) return definition;
+					if (value instanceof ArrayList list && !list.isEmpty()
+							&& list.get(list.size() - 1) instanceof HashMap definition) return definition;
+				}
+				return null;
 			}
 
 			boolean known(String cmd) {
 				if (row(cmd) != null) return true;
+				if (glob.get("alphabets") instanceof HashMap alphabets && alphabets.containsKey(cmd))
+					return true;
 				return definitions.containsKey(cmd);
 			}
 

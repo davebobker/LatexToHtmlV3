@@ -8,7 +8,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -22,9 +25,15 @@ import org.xml.sax.InputSource;
  * First-stage conversion. Records are HashMaps. One fatal exception is caught by html.
  */
 public class Convert {
-	public static ArrayList diagnostics = new ArrayList();
-	private static HashMap S;
-	private static MathRender mathrender;
+	public ArrayList diagnostics = new ArrayList();
+	private HashMap S;
+	private final MathRender mathrender;
+	private final HashMap glob;
+
+	public Convert(MathRender mathrender, HashMap glob) {
+		this.mathrender = mathrender;
+		this.glob = glob;
+	}
 	private static final int MACRO_DEPTH = 64;
 	private static final int INCLUDE_DEPTH = 32;
 	private static final int SCAN_DEPTH = 128;
@@ -34,26 +43,16 @@ public class Convert {
 			"\\ifcsname", "\\iftrue", "\\iffalse", "\\else", "\\fi", "\\newif");
 	private static final Set<String> KINDS = Set.of(
 			"star", "optional-text", "optional-math", "optional-options",
-			"text", "math", "token", "filename", "identifier", "url",
+			"text", "math", "token", "space-delimited", "filename", "identifier", "url",
 			"column-spec", "options", "delimiter", "group");
-	private static final String STYLE =
-			"body{white-space:pre-line}.mathsymbol{font-family:\"TeX Gyre Termes Math\"}"
-			+ ".math-placeholder,.math-placeholder-display{border:1px solid #888;padding:2px 4px;"
-			+ "white-space:pre-wrap;overflow-wrap:anywhere}.math-placeholder-display{display:block}"
-			+ ".conversion-error{color:#a00}.sidefigure svg{max-width:100%;height:auto}"
-			+ ".options{display:flex;flex-wrap:wrap;gap:1em}"
-			+ ".nowrap{white-space:nowrap}.math-display{display:block;margin:0.6em 0}"
-			+ ".eqno{float:right;margin-left:1em}"
-			+ "table{border-collapse:collapse}td{padding:0.15em 0.4em;vertical-align:baseline}"
-			+ "tr.hline>td{border-top:1px solid currentColor}"
-			+ "table.hline-bottom>tr:last-child>td{border-bottom:1px solid currentColor}";
 
-	private static final class Fatal extends RuntimeException {
+	private final class Fatal extends RuntimeException {
 		final String code;
 		final String command;
 		final String path;
 		final Integer offset;
 		final String detail;
+		final String commandName;
 		Fatal(String code, String command, String path, Integer offset, String detail) {
 			super(detail);
 			this.code = code;
@@ -61,15 +60,15 @@ public class Convert {
 			this.path = path;
 			this.offset = offset;
 			this.detail = detail;
+			Object active = S == null ? null : S.get("commandName");
+			this.commandName = active == null ? null : String.valueOf(active);
 		}
 	}
 
-	public static String html(String filename) {
+	public String html(String filename) {
 		diagnostics = new ArrayList();
 		Path output = null;
 		try {
-			Glob.initRenderers();
-			mathrender = new MathRender();
 			S = state();
 			diagnostics = (ArrayList) S.get("diagnostics");
 			Path file = Path.of(filename).toAbsolutePath();
@@ -80,7 +79,8 @@ public class Convert {
 			Files.deleteIfExists(output);
 			validate();
 			HashMap counters = (HashMap) S.get("counters");
-			for (Object item : Glob.commandIndex.entrySet()) {
+			HashMap commands = glob.get("commandIndex") instanceof HashMap found ? found : new HashMap();
+			for (Object item : commands.entrySet()) {
 				var entry = (java.util.Map.Entry) item;
 				if (entry.getValue() instanceof HashMap row
 						&& "counter".equals(String.valueOf(row.get("type")))) {
@@ -95,7 +95,7 @@ public class Convert {
 			S.put("cursor", cursor);
 			includes().add(real);
 			S.put("phase", "PREAMBLE");
-			String fragment = scan(cursor, S);
+			String fragment = paragraphs(scan(cursor, S));
 			includes().remove(real);
 			if (!Boolean.TRUE.equals(S.get("documentSeen"))) {
 				record("error", "MISSING_DOCUMENT", null, "document environment missing");
@@ -123,12 +123,11 @@ public class Convert {
 					} else record("error", "UNRESOLVED_REF", "\\ref", key);
 				}
 			}
-			String document = "<!doctype html><html><head><meta charset=\"utf-8\"><style>"
-					+ STYLE + "</style></head><body>" + fragment + "</body></html>";
 			Files.createDirectories(output.getParent());
-			Files.writeString(output, document);
-			return document;
+			Files.writeString(output, fragment);
+			return fragment;
 		} catch (Fatal ex) {
+			if (S != null && ex.commandName != null) S.put("commandName", ex.commandName);
 			record("error", ex.code, ex.command, ex.detail);
 			return null;
 		} catch (IOException ex) {
@@ -137,11 +136,26 @@ public class Convert {
 		}
 	}
 
-	public static boolean validate() {
+	public boolean validate() {
 		if (S == null) S = state();
-		if (Glob.commandIndex == null)
+		HashMap commands = glob.get("commandIndex") instanceof HashMap found ? found : null;
+		if (commands == null)
 			fail("INVALID_CONTRACT", null, "dictionary missing");
-		for (Object item : Glob.commandIndex.entrySet()) {
+		if (glob.get("symbols") instanceof HashMap symbols) {
+			for (Object item : symbols.entrySet()) {
+				var entry = (java.util.Map.Entry) item;
+				String name = String.valueOf(entry.getKey());
+				if (!(entry.getValue() instanceof HashMap row)) {
+					fail("INVALID_CONTRACT", name, "render row");
+					return false;
+				}
+				Object text = row.get("text");
+				Object unicode = row.get("unicode");
+				if (!(text instanceof String) && !(unicode instanceof Number) && !(row.get("space") instanceof Number))
+					fail("INVALID_CONTRACT", name, "symbol has neither text nor unicode");
+			}
+		}
+		for (Object item : commands.entrySet()) {
 			var entry = (java.util.Map.Entry) item;
 			String name = String.valueOf(entry.getKey());
 			if (!(entry.getValue() instanceof HashMap row)) {
@@ -174,7 +188,7 @@ public class Convert {
 				}
 				if (side.get("parent") != null) {
 					String parent = String.valueOf(side.get("parent"));
-					Object target = Glob.commandIndex.get(parent);
+					Object target = commands.get(parent);
 					if (!(target instanceof HashMap parentRow)
 							|| !"counter".equals(String.valueOf(parentRow.get("type"))))
 						fail("INVALID_CONTRACT", name, "missing parent");
@@ -199,7 +213,7 @@ public class Convert {
 				if (side.get("step") != null) {
 					if (type.equals("IGNORE")) fail("INVALID_CONTRACT", name, "step");
 					String step = String.valueOf(side.get("step"));
-					Object target = Glob.commandIndex.get(step);
+					Object target = commands.get(step);
 					if (!(target instanceof HashMap stepRow)
 							|| !"counter".equals(String.valueOf(stepRow.get("type"))))
 						fail("INVALID_CONTRACT", name, "missing step");
@@ -231,7 +245,7 @@ public class Convert {
 							j++;
 						}
 						String token = pattern.substring(i + 1, j);
-						Object target = Glob.commandIndex.get(token);
+						Object target = commands.get(token);
 						if (!(target instanceof HashMap counter)
 								|| !"counter".equals(String.valueOf(counter.get("type"))))
 							fail("INVALID_CONTRACT", name, "number");
@@ -262,7 +276,7 @@ public class Convert {
 			} else fail("INVALID_CONTRACT", name, "render type");
 			}
 		}
-		for (Object item : Glob.commandIndex.entrySet()) {
+		for (Object item : commands.entrySet()) {
 			var entry = (java.util.Map.Entry) item;
 			if (!(entry.getValue() instanceof HashMap row)
 					|| !"counter".equals(String.valueOf(row.get("type")))) continue;
@@ -270,7 +284,7 @@ public class Convert {
 			HashSet<String> seen = new HashSet<>();
 			String at = name;
 			while (seen.add(at)) {
-				Object next = Glob.commandIndex.get(at);
+				Object next = commands.get(at);
 				if (!(next instanceof HashMap map) || map.get("parent") == null) break;
 				at = String.valueOf(map.get("parent"));
 				if (seen.contains(at)) fail("INVALID_CONTRACT", name, "parent cycle");
@@ -279,7 +293,7 @@ public class Convert {
 		return true;
 	}
 
-	public static String scan(HashMap cursor, HashMap state) {
+	public String scan(HashMap cursor, HashMap state) {
 		S = state;
 		state.put("cursor", cursor);
 		int depth = ((Number) state.get("scanDepth")).intValue() + 1;
@@ -308,7 +322,81 @@ public class Convert {
 		return out.toString();
 	}
 
-	public static HashMap readCommand(HashMap cursor) {
+
+	// Paragraphs belong to prose containers, not to inline arguments or list/table structure.
+	private static final Set<String> PARAGRAPH_CONTAINERS = Set.of(
+			"div", "section", "article", "main", "blockquote", "li", "dd", "figure", "figcaption");
+	private static final Set<String> BLOCK_TAGS = Set.of(
+			"div", "section", "article", "main", "blockquote", "li", "dd", "dt", "figure", "figcaption",
+			"p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "dl", "table", "thead", "tbody",
+			"tfoot", "tr", "td", "th", "caption", "hr", "pre", "address", "header", "footer");
+	private static final Set<String> VOID_TAGS = Set.of(
+			"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr");
+	private static final Pattern HTML_TOKEN = Pattern.compile(
+			"<!--[\\s\\S]*?-->|</?[A-Za-z][A-Za-z0-9:_-]*(?:[^<>\"']|\"[^\"]*\"|'[^']*')*>|[^<]+|<");
+	private static final Pattern HTML_NAME = Pattern.compile("^</?([A-Za-z][A-Za-z0-9:_-]*)");
+
+	private String paragraphs(String html) {
+		StringBuilder out = new StringBuilder();
+		int paragraphId = 0;
+		ArrayList<String> tags = new ArrayList<>();
+		ArrayList<Boolean> prose = new ArrayList<>();
+		ArrayList<Boolean> open = new ArrayList<>();
+		ArrayList<Boolean> noindent = new ArrayList<>();
+		tags.add(""); prose.add(true); open.add(false); noindent.add(false);
+		Matcher tokens = HTML_TOKEN.matcher(html);
+		while (tokens.find()) {
+			String token = tokens.group();
+			int level = tags.size() - 1;
+			if (token.equals("<p class=\"noindent\">")) {
+				if (prose.get(level) && !open.get(level)) noindent.set(level, true);
+				continue;
+			}
+			if (token.equals("</p>") && !tags.get(level).equals("p")) {
+				if (prose.get(level) && open.get(level)) { out.append("</p>\n"); open.set(level, false); }
+				noindent.set(level, false);
+				continue;
+			}
+			Matcher name = HTML_NAME.matcher(token);
+			if (name.find()) {
+				String tag = name.group(1).toLowerCase(Locale.ROOT);
+				if (token.startsWith("</")) {
+					if (level > 0 && tags.get(level).equals(tag)) {
+						if (open.get(level)) out.append("</p>");
+						tags.remove(level); prose.remove(level); open.remove(level); noindent.remove(level);
+					}
+					out.append(token);
+					continue;
+				}
+				boolean block = BLOCK_TAGS.contains(tag);
+				if (prose.get(level)) {
+					if (block && open.get(level)) { out.append("</p>"); open.set(level, false); }
+					else if (!block && !open.get(level)) { out.append("<p id=\"p").append(++paragraphId).append("\" class=\"").append(noindent.get(level) ? "noindent" : "normal").append("\">"); noindent.set(level, false); open.set(level, true); }
+				}
+				out.append(token);
+				if (!VOID_TAGS.contains(tag) && !token.endsWith("/>")) {
+					boolean allow = PARAGRAPH_CONTAINERS.contains(tag)
+							&& !token.contains("math-display") && !token.contains("class=\"diagram");
+					tags.add(tag); prose.add(allow); open.add(false); noindent.add(false);
+				}
+			} else if (prose.get(level) && !token.startsWith("<!--")) {
+				String[] parts = token.split("\\n[ \\t]*\\n(?:[ \\t]*\\n)*", -1);
+				for (int i = 0; i < parts.length; i++) {
+					if (i > 0) {
+						if (open.get(level)) { out.append("</p>\n"); open.set(level, false); }
+						noindent.set(level, false);
+					}
+					String part = parts[i];
+					if (!open.get(level) && !part.isBlank()) { out.append("<p id=\"p").append(++paragraphId).append("\" class=\"").append(noindent.get(level) ? "noindent" : "normal").append("\">"); noindent.set(level, false); open.set(level, true); }
+					if (open.get(level)) out.append(part);
+				}
+			} else out.append(token);
+		}
+		if (open.get(0)) out.append("</p>");
+		return out.toString();
+	}
+
+	public HashMap readCommand(HashMap cursor) {
 		HashMap frame = top(cursor);
 		int offset = (Integer) frame.get("index");
 		if (peekIn(frame) != '\\') fail("INCOMPLETE_COMMAND", null, "backslash expected");
@@ -326,7 +414,7 @@ public class Convert {
 		return token(name.toString(), word, frame, offset);
 	}
 
-	public static HashMap lookup(HashMap name, HashMap cursor, HashMap state) {
+	public HashMap lookup(HashMap name, HashMap cursor, HashMap state) {
 		S = state;
 		String base = String.valueOf(name.get("name"));
 		boolean word = Boolean.TRUE.equals(name.get("word"));
@@ -338,7 +426,7 @@ public class Convert {
 		return search(base);
 	}
 
-	public static String command(HashMap cursor, HashMap match, HashMap state) {
+	public String command(HashMap cursor, HashMap match, HashMap state) {
 		S = state;
 		HashMap row = match.get("entry") instanceof HashMap found ? found : null;
 		if (row != null) {
@@ -346,21 +434,38 @@ public class Convert {
 			if (chosen instanceof HashMap side) row = side;
 		}
 		String type = row == null ? "" : String.valueOf(row.get("type"));
-		if (type.equals("SYMBOL")) return symbol(row);
-		if (type.equals("MACRO")) { expansion(match, cursor, state); return ""; }
+		if (type.equals("SYMBOL")
+				|| (type.equals("null") && row != null
+						&& (row.get("unicode") instanceof Number
+								|| row.get("text") instanceof String
+								|| row.get("space") instanceof Number)))
+			return symbol(row);
+		if (type.equals("MACRO") || (type.equals("TODO") && !operative(row.get("definition")).isEmpty())) {
+			expansion(match, cursor, state);
+			return "";
+		}
 		Object priorName = state.get("commandName");
 		state.put("commandName", match.get("name"));
+		try {
 		HashMap collected = arguments(cursor, row == null ? new HashMap() : row, state);
-		if (priorName == null) state.remove("commandName");
-		else state.put("commandName", priorName);
 		if (row == null) fail("INVALID_CONTRACT", String.valueOf(match.get("name")), "render row");
 		if (type.equals("IGNORE")) return scanSlice(collected.get("body"), state);
 			if (type.equals("HTML")) return template(row, collected, state);
 			if (type.equals("JAVA")) {
-				Glob.initRenderers();
 				String handler = String.valueOf(row.get("handler"));
 				ArrayList args = (ArrayList) collected.get("arguments");
 				String called = String.valueOf(match.get("name"));
+				if ("math".equals(row.get("body")) && row.get("envName") != null) {
+					String expression = collectMathBody(collected, state);
+					String svg;
+					try {
+						svg = mathrender.renderEnvironment(called, expression);
+					} catch (RuntimeException ex) {
+						record("error", "MATH_RENDER", called, expression + ": " + ex.getMessage());
+						svg = span("math-placeholder-display conversion-error", escape(expression));
+					}
+					return "<div class=\"math-display\">" + svg + "</div>";
+				}
 				if ("include".equals(handler)) {
 					Object file = args == null || args.isEmpty() ? null : args.get(0);
 					if (file instanceof HashMap slice) include(slice, state);
@@ -399,31 +504,20 @@ public class Convert {
 					pending.add(key);
 					return "<a data-ref=\"" + (pending.size() - 1) + "\" class=\"conversion-error\">\\ref</a>";
 				}
-				Object found = Glob.renderers.get(handler);
-				if (!(found instanceof Glob.Renderer renderer)) {
-					record("error", "UNKNOWN_HANDLER", called, handler);
-					return span("conversion-error", escape(called));
-				}
-				if (called.startsWith("\\")) called = called.substring(1);
-				if (args == null) args = new ArrayList();
-				if (collected.get("body") != null) args.add(collected.get("body"));
-				if (collected.get("closingArgument") != null) args.add(collected.get("closingArgument"));
-				Object result = renderer.exec(called, args);
-				if (result == null) {
-					String shown = "\\" + called;
-					record("warning", "RENDERING", shown,
-							handler + ".exec(\"" + called + "\"): rendering not implemented");
-					return span("conversion-error", escape(shown));
-				}
-				return String.valueOf(result);
+				record("error", "UNKNOWN_HANDLER", called, handler);
+				return span("conversion-error", escape(called));
 			}
 			if (type.equals("TODO"))
 				return span("conversion-error", escape(String.valueOf(match.get("name"))));
 			fail("INVALID_CONTRACT", String.valueOf(match.get("name")), "render type");
 			return "";
+		} finally {
+			if (priorName == null) state.remove("commandName");
+			else state.put("commandName", priorName);
+		}
 	}
 
-	public static HashMap arguments(HashMap cursor, HashMap specification, HashMap state) {
+	public HashMap arguments(HashMap cursor, HashMap specification, HashMap state) {
 		S = state;
 		ArrayList values = new ArrayList();
 		Object args = specification.get("args");
@@ -455,7 +549,7 @@ public class Convert {
 		return collected;
 	}
 
-	public static Object collect(HashMap cursor, String kind, HashMap state) {
+	public Object collect(HashMap cursor, String kind, HashMap state) {
 		S = state;
 		if (!KINDS.contains(kind)) fail("BAD_ARGUMENT", kind, "unsupported kind");
 		if (kind.equals("star")) {
@@ -467,22 +561,85 @@ public class Convert {
 		}
 		ArrayList saved = snapshot(cursor);
 		skip(cursor);
+		int origin = frames(cursor).isEmpty() ? -1 : (Integer) top(cursor).get("index");
 		if (kind.startsWith("optional")) {
 			if (frames(cursor).isEmpty() || peekChar(cursor) != '[') {
 				restore(cursor, saved);
 				return null;
 			}
 			consume(cursor);
-			return slice(cursor, takeUntil(cursor, ']', '['));
+			HashMap taken = slice(cursor, takeUntil(cursor, ']', '['));
+			if (origin >= 0) taken.put("originOffset", origin);
+			return taken;
 		}
-		if (kind.equals("delimiter")) return slice(cursor, oneToken(cursor, false));
-		if (kind.equals("filename") || kind.equals("identifier") || kind.equals("url")
+		if (kind.equals("space-delimited")) {
+			if (frames(cursor).isEmpty()) return slice(cursor, "");
+			StringBuilder out = new StringBuilder();
+			int braces = 0;
+			int math = 0;
+			while (!frames(cursor).isEmpty()) {
+				if (exhausted(top(cursor))) { pop(cursor); continue; }
+				char c = peekChar(cursor);
+				if (c == '%') { comment(cursor); continue; }
+				if (c == '\\') {
+					HashMap tok = readCommand(cursor);
+					String name = String.valueOf(tok.get("name"));
+					if (braces == 0 && math == 0 && name.equals("\\ ")) break;
+					if (braces == 0) {
+						if (math == 0 && name.equals("\\(")) math = 3;
+						else if (math == 3 && name.equals("\\)")) math = 0;
+						else if (math == 0 && name.equals("\\[")) math = 4;
+						else if (math == 4 && name.equals("\\]")) math = 0;
+					}
+					out.append(name);
+					if (Boolean.TRUE.equals(tok.get("word")) && braces == 0 && math == 0
+							&& !frames(cursor).isEmpty() && !exhausted(top(cursor))) {
+						char n = peekChar(cursor);
+						if (n == ' ' || n == '\t' || n == '\n' || n == '\r') consume(cursor);
+					}
+					continue;
+				}
+				if (c == '$' && braces == 0) {
+					boolean two = peekPair(cursor, '$');
+					if (math == 0) {
+						math = two ? 2 : 1;
+						out.append(two ? "$$" : "$");
+						consume(cursor);
+						if (two) consume(cursor);
+						continue;
+					}
+					if (math == 1 && !two) { math = 0; out.append('$'); consume(cursor); continue; }
+					if (math == 2 && two) {
+						math = 0;
+						out.append("$$");
+						consume(cursor);
+						consume(cursor);
+						continue;
+					}
+				}
+				if (c == '{') braces++;
+				else if (c == '}' && braces > 0) braces--;
+				else if (braces == 0 && math == 0
+						&& (c == ' ' || c == '\t' || c == '\n' || c == '\r'))
+					break;
+				out.append(c);
+				consume(cursor);
+			}
+			HashMap taken = slice(cursor, out.toString());
+			if (origin >= 0) taken.put("originOffset", origin);
+			return taken;
+		}
+		HashMap taken;
+		if (kind.equals("delimiter")) taken = slice(cursor, oneToken(cursor, false));
+		else if (kind.equals("filename") || kind.equals("identifier") || kind.equals("url")
 				|| kind.equals("column-spec") || kind.equals("options") || kind.equals("group"))
-			return slice(cursor, braced(cursor));
-		return slice(cursor, oneToken(cursor, true));
+			taken = slice(cursor, braced(cursor));
+		else taken = slice(cursor, oneToken(cursor, true));
+		if (origin >= 0) taken.put("originOffset", origin);
+		return taken;
 	}
 
-	public static HashMap body(HashMap cursor, HashMap specification, HashMap state) {
+	public HashMap body(HashMap cursor, HashMap specification, HashMap state) {
 		S = state;
 		String kind = String.valueOf(specification.get("body"));
 		HashMap result = new HashMap();
@@ -492,48 +649,59 @@ public class Convert {
 				open = bare(String.valueOf(specification.get("name")));
 			if (open.isEmpty() || open.equals("null"))
 				open = bare(String.valueOf(state.get("commandName")));
-			result.put("body", slice(cursor, untilBody(cursor, open, specification)));
-			if ("token".equals(String.valueOf(specification.get("closing"))))
-				result.put("closingArgument", slice(cursor, oneToken(cursor, false)));
-			else result.put("closingArgument", null);
+			int origin = frames(cursor).isEmpty() ? -1 : (Integer) top(cursor).get("index");
+			HashMap bodySlice = slice(cursor, untilBody(cursor, open, specification));
+			if (origin >= 0) bodySlice.put("originOffset", origin);
+			result.put("body", bodySlice);
+			if ("token".equals(String.valueOf(specification.get("closing")))) {
+				int closeAt = frames(cursor).isEmpty() ? -1 : (Integer) top(cursor).get("index");
+				HashMap closing = slice(cursor, oneToken(cursor, false));
+				if (closeAt >= 0) closing.put("originOffset", closeAt);
+				result.put("closingArgument", closing);
+			} else result.put("closingArgument", null);
 			return result;
 		}
 		String env = String.valueOf(specification.get("envName"));
 		if (env.equals("null") || env.isEmpty())
 			fail("BAD_BODY", null, "environment name missing");
-		result.put("body", slice(cursor, environmentBody(cursor, env)));
+		int origin = frames(cursor).isEmpty() ? -1 : (Integer) top(cursor).get("index");
+		HashMap bodySlice = slice(cursor, environmentBody(cursor, env));
+		if (origin >= 0) bodySlice.put("originOffset", origin);
+		result.put("body", bodySlice);
 		result.put("closingArgument", null);
 		return result;
 	}
 
-	public static String symbol(HashMap entry) {
+	public String symbol(HashMap entry) {
 		if (entry.get("text") != null) return span("mathsymbol", escape(String.valueOf(entry.get("text"))));
-		if (entry.get("unicode") instanceof Integer code)
-			return span("mathsymbol", "&#" + code + ";");
+		if (entry.get("unicode") instanceof Number code)
+			return span("mathsymbol", "&#" + code.intValue() + ";");
+		if (entry.get("space") instanceof Number) return " ";
 		record("error", "BAD_SYMBOL", null, "symbol row");
 		return marker("BAD_SYMBOL", null);
 	}
 
-	public static String template(HashMap entry, HashMap collected, HashMap state) {
+	public String template(HashMap entry, HashMap collected, HashMap state) {
 		S = state;
 		if ("IGNORE".equals(String.valueOf(entry.get("type"))))
 			return scanSlice(collected.get("body"), state);
 		HashMap counters = (HashMap) state.get("counters");
+		HashMap commands = glob.get("commandIndex") instanceof HashMap found ? found : new HashMap();
 		String stepped = entry.get("step") == null ? null : String.valueOf(entry.get("step"));
 		HashSet<String> reported = new HashSet<>();
 		if (stepped != null && counters != null && counters.get(stepped) instanceof Number current) {
 			int value = current.intValue() + 1;
 			counters.put(stepped, value);
-			for (Object key : new ArrayList(Glob.commandIndex.keySet())) {
+			for (Object key : new ArrayList(commands.keySet())) {
 				if (!(key instanceof String name) || name.equals(stepped)) continue;
-				Object row = Glob.commandIndex.get(name);
+				Object row = commands.get(name);
 				if (!(row instanceof HashMap map) || !"counter".equals(String.valueOf(map.get("type"))))
 					continue;
 				String at = name;
 				HashSet<String> guard = new HashSet<>();
 				boolean descendant = false;
 				while (guard.add(at)) {
-					Object next = Glob.commandIndex.get(at);
+					Object next = commands.get(at);
 					if (!(next instanceof HashMap parentRow) || parentRow.get("parent") == null) break;
 					String parent = String.valueOf(parentRow.get("parent"));
 					if (parent.equals(stepped)) { descendant = true; break; }
@@ -544,7 +712,7 @@ public class Convert {
 					counters.put(name, init - 1);
 				}
 			}
-			Object stepRow = Glob.commandIndex.get(stepped);
+			Object stepRow = commands.get(stepped);
 			String format = stepRow instanceof HashMap map && map.get("format") != null
 					? String.valueOf(map.get("format")) : "arabic";
 			if (("alph".equals(format) || "Alph".equals(format)) && value > 26) {
@@ -558,7 +726,7 @@ public class Convert {
 			for (Object key : counters.keySet()) {
 				String name = String.valueOf(key);
 				int value = ((Number) counters.get(key)).intValue();
-				Object row = Glob.commandIndex.get(name);
+				Object row = commands.get(name);
 				String format = row instanceof HashMap map && map.get("format") != null
 						? String.valueOf(map.get("format")) : "arabic";
 				String rendered;
@@ -619,17 +787,7 @@ public class Convert {
 		boolean tableBottom = false;
 		try {
 			if ("math".equals(bodyKind)) {
-				Object value = collected.get("body");
-				HashMap saved = (HashMap) state.get("cursor");
-				if (value instanceof HashMap source) {
-					String text = raw(source);
-					HashMap fresh = cursor(frame(text, 0, text.length(),
-							(Path) source.get("path"), (Integer) source.get("originOffset"), "slice", null));
-					state.put("cursor", fresh);
-					try {
-						bodyHtml = renderMath(collectMath(fresh, null, state), true);
-					} finally { state.put("cursor", saved); }
-				} else bodyHtml = "";
+				bodyHtml = renderMath(collectMathBody(collected, state), true);
 			} else if ("table".equals(bodyKind)) {
 				String rawTable = raw(collected.get("body"));
 				Path cellPath = collected.get("body") instanceof HashMap src && src.get("path") instanceof Path at
@@ -743,38 +901,107 @@ public class Convert {
 		return out.toString();
 	}
 
-	public static String asset(String filename, Path path, HashMap state) {
-		S = state;
-		try {
-			if (filename == null) return assetMarker("empty filename");
-			String name = filename.trim();
-			int slash = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
-			String folder = slash < 0 ? "" : name.substring(0, slash + 1);
-			String leaf = slash < 0 ? name : name.substring(slash + 1);
-			if (!leaf.toLowerCase().endsWith(".svg")) {
-				int dot = leaf.lastIndexOf('.');
-				leaf = (dot < 0 ? leaf : leaf.substring(0, dot)) + ".svg";
-			}
-			name = folder + leaf;
-			Path dir = path == null ? (Path) state.get("projectRoot") : path.getParent();
-			if (dir == null) dir = (Path) state.get("projectRoot");
-			Path file = dir.resolve(name).toAbsolutePath().normalize();
-			Path root = ((Path) state.get("projectRoot")).toAbsolutePath().normalize();
-			if (!file.startsWith(root) || file.getFileName() == null
-					|| !file.getFileName().toString().toLowerCase().endsWith(".svg")
-					|| !Files.isRegularFile(file))
-				return assetMarker(String.valueOf(file));
-			Path real = file.toRealPath();
-			if (!real.startsWith(root)) return assetMarker(real.toString());
-			String svg = Files.readString(real);
-			if (!safeSvg(svg)) return assetMarker(real.toString());
-			return svg.replaceFirst("<\\?xml[^>]*\\?>", "").trim();
-		} catch (Exception ex) {
-			return assetMarker(filename);
-		}
-	}
+	
+	public String asset(String filename, Path path, HashMap state) {
+	    S = state;
+	    try {
+	        if (filename == null) return assetMarker("empty filename");
+	        String name = filename.trim().replace('\\', '/');
+	        int slash = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
+	        String folder = slash < 0 ? "" : name.substring(0, slash + 1);
+	        String leaf = slash < 0 ? name : name.substring(slash + 1);
 
-	public static String registered(HashMap match, HashMap collected, HashMap state) {
+	        if (!leaf.toLowerCase().endsWith(".svg")) {
+	            int dot = leaf.lastIndexOf('.');
+	            leaf = (dot < 0 ? leaf : leaf.substring(0, dot)) + ".svg";
+	        }
+
+	        Path root = ((Path) state.get("projectRoot")).toAbsolutePath().normalize();
+	        String stagedLeaf = leaf;
+	        int stagedSlash = Math.max(stagedLeaf.lastIndexOf('/'), stagedLeaf.lastIndexOf('\\'));
+
+	        if (stagedSlash >= 0)
+	            stagedLeaf = stagedLeaf.substring(stagedSlash + 1);
+
+	        Path staged = root.resolve("workarea").resolve("svg").resolve(stagedLeaf).normalize();
+	        Path file = staged;
+
+	        if (!staged.startsWith(root) || !Files.isRegularFile(staged)) {
+	            Path dir = path == null ? root : path.getParent();
+	            if (dir == null) dir = root;
+	            file = dir.resolve(folder + leaf).toAbsolutePath().normalize();
+	        }
+
+	        if (!file.startsWith(root) || !Files.isRegularFile(file))
+	            return assetMarker(String.valueOf(file));
+
+	        Path real = file.toRealPath();
+	        if (!real.startsWith(root)) return assetMarker(real.toString());
+
+	        String svg = Files.readString(real);
+	        if (!safeSvg(svg)) return assetMarker(real.toString());
+
+	        svg = svg.replaceFirst("<\\?xml[^>]*\\?>", "").trim();
+
+	        // Remove fixed dimensions from the root SVG when it has a valid viewBox.
+	        int open = svg.toLowerCase().indexOf("<svg");
+	        int gt = open < 0 ? -1 : svg.indexOf('>', open);
+
+	        if (open >= 0 && gt > open) {
+	            String openTag = svg.substring(open, gt + 1);
+
+	            Matcher vb = Pattern.compile(
+	                    "\\sviewBox\\s*=\\s*([\"'])(.*?)\\1"
+	            ).matcher(openTag);
+
+	            if (vb.find()) {
+	                String[] parts = vb.group(2).trim().split("[,\\s]+");
+	                boolean valid = parts.length == 4;
+
+	                if (valid) {
+	                    try {
+	                        for (int i = 0; i < 4; i++) {
+	                            double n = Double.parseDouble(parts[i]);
+	                            if (!Double.isFinite(n) || (i >= 2 && n <= 0))
+	                                valid = false;
+	                        }
+	                    } catch (NumberFormatException ex) {
+	                        valid = false;
+	                    }
+	                }
+
+	                if (valid) {
+	                    openTag = openTag.replaceAll(
+	                            "\\s+(width|height)\\s*=\\s*([\"']).*?\\2", "");
+	                }
+	            }
+
+	            int close = svg.toLowerCase().lastIndexOf("</svg>");
+	            if (close >= gt)
+	                svg = openTag + svg.substring(gt + 1, close + "</svg>".length());
+	        }
+
+	        int count = state.get("diagramCount") instanceof Integer n ? n : 0;
+	        state.put("diagramCount", count + 1);
+	        String prefix = "d" + count + "-";
+
+	        svg = svg.replaceAll("(?<=id=\")[^\"]+", prefix + "$0")
+	                .replaceAll("(?<=id=')[^']+", prefix + "$0")
+	                .replaceAll("(?<=href=\"#)[^\"]+", prefix + "$0")
+	                .replaceAll("(?<=href='#)[^']+", prefix + "$0")
+	                .replaceAll("(?<=url\\(#)[^)]+", prefix + "$0")
+	                .replaceAll("(?<=url\\(\"#)[^\"]+", prefix + "$0")
+	                .replaceAll("(?<=url\\('#)[^']+", prefix + "$0");
+
+	        return svg;
+
+	    } catch (Exception ex) {
+	        return assetMarker(filename);
+	    }
+	}
+	
+	
+	public String registered(HashMap match, HashMap collected, HashMap state) {
 		S = state;
 		HashMap row = (HashMap) match.get("entry");
 		String type = String.valueOf(row.get("type"));
@@ -813,7 +1040,7 @@ public class Convert {
 		return out.toString();
 	}
 
-	public static String include(HashMap filename, HashMap state) {
+	public String include(HashMap filename, HashMap state) {
 		S = state;
 		Path dir = filename.get("path") instanceof Path path && path.getParent() != null
 				? path.getParent() : (Path) state.get("projectRoot");
@@ -824,7 +1051,7 @@ public class Convert {
 		return "";
 	}
 
-	public static String expansion(HashMap match, HashMap cursor, HashMap state) {
+	public String expansion(HashMap match, HashMap cursor, HashMap state) {
 		S = state;
 		HashMap macro = parseMacro(operative(match.get("entry")));
 		ArrayList<String> values = new ArrayList<>();
@@ -849,13 +1076,24 @@ public class Convert {
 		if (active.contains(macroName) || active.size() >= MACRO_DEPTH)
 			fail("LIMIT_EXCEEDED", macroName, "macro depth");
 		active.add(macroName);
-		Path path = null;
-		if (!frames(cursor).isEmpty() && top(cursor).get("path") instanceof Path at) path = at;
-		frames(cursor).add(frame(queued, 0, queued.length(), path, null, "expansion", macroName));
+		HashMap parent = frames(cursor).isEmpty() ? null : top(cursor);
+		Path path = parent != null && parent.get("path") instanceof Path at ? at : null;
+		HashMap child = frame(queued, 0, queued.length(), path, null, "expansion", macroName);
+		if (parent != null) {
+			int base = parent.get("baseLine") instanceof Integer b ? b : 1;
+			if (!"expansion".equals(String.valueOf(parent.get("kind")))) {
+				String parentSource = parent.get("source") == null ? "" : String.valueOf(parent.get("source"));
+				int at = parent.get("index") instanceof Integer n ? n : 0;
+				int limit = Math.min(Math.max(at, 0), parentSource.length());
+				for (int k = 0; k < limit; k++) if (parentSource.charAt(k) == '\n') base++;
+			}
+			child.put("baseLine", base);
+		}
+		frames(cursor).add(child);
 		return "";
 	}
 
-	public static String math(HashMap cursor, String opener, HashMap state) {
+	public String math(HashMap cursor, String opener, HashMap state) {
 		S = state;
 		state.put("cursor", cursor);
 		String closer = opener.equals("$") || opener.equals("$$") ? opener
@@ -868,11 +1106,16 @@ public class Convert {
 	}
 
 	// Collect expanded LaTeX, not mathematical boxes. MathRender owns layout.
-	private static String collectMath(HashMap cursor, String closer, HashMap state) {
+	private String collectMath(HashMap cursor, String closer, HashMap state) {
 		StringBuilder out = new StringBuilder();
 		int braces = 0;
 		while (!frames(cursor).isEmpty()) {
-			if (exhausted(top(cursor))) { pop(cursor); continue; }
+			if (exhausted(top(cursor))) {
+				if (frames(cursor).size() == 1 && (closer != null || braces != 0))
+					fail("UNCLOSED_MATH", closer, "unclosed math");
+				pop(cursor);
+				continue;
+			}
 			char c = peekChar(cursor);
 			if (c == '%') { comment(cursor); continue; }
 			if (c == '$' && closer != null) {
@@ -909,10 +1152,18 @@ public class Convert {
 				}
 				if (!mathrender.isKnownCommand(name)) {
 					HashMap match = search(name);
-					if (match != null && match.get("entry") instanceof HashMap row
-							&& "MACRO".equals(row.get("type"))) {
-						expansion(match, cursor, state);
-						continue;
+					if (match != null && match.get("entry") instanceof HashMap row) {
+						String kind = String.valueOf(row.get("type"));
+						boolean expandable = "MACRO".equals(kind)
+								|| ("TODO".equals(kind) && !operative(row.get("definition")).isEmpty());
+						if (expandable) {
+							expansion(match, cursor, state);
+							continue;
+						}
+						if ("TODO".equals(kind)) {
+							record("error", "TODO", name, "no expansion");
+							continue;
+						}
 					}
 				}
 				out.append(name);
@@ -927,16 +1178,100 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static String renderMath(String expression, boolean display) {
+	private String collectMathBody(HashMap collected, HashMap state) {
+		Object value = collected.get("body");
+		HashMap saved = (HashMap) state.get("cursor");
+		if (!(value instanceof HashMap source)) return "";
+		String text = raw(source);
+		HashMap fresh = cursor(frame(text, 0, text.length(),
+				(Path) source.get("path"), (Integer) source.get("originOffset"), "slice", null));
+		if (saved != null && !frames(saved).isEmpty()) {
+			HashMap parent = top(saved);
+			int base = parent.get("baseLine") instanceof Integer b ? b : 1;
+			int at = source.get("originOffset") instanceof Integer n ? n : 0;
+			String parentSource = parent.get("source") == null ? "" : String.valueOf(parent.get("source"));
+			int limit = Math.min(Math.max(at, 0), parentSource.length());
+			for (int k = 0; k < limit; k++) if (parentSource.charAt(k) == '\n') base++;
+			top(fresh).put("baseLine", base);
+			if (parent.get("macroName") != null) top(fresh).put("macroName", parent.get("macroName"));
+		}
+		state.put("cursor", fresh);
+		try {
+			return collectMath(fresh, null, state);
+		} finally { state.put("cursor", saved); }
+	}
+
+	private String renderMath(String expression, boolean display) {
 		try {
 			return mathrender.render(expression);
 		} catch (RuntimeException ex) {
-			record("error", "MATH_RENDER", null, expression + ": " + ex.getMessage());
-			return span("math-placeholder conversion-error", escape(expression));
+			LinkedHashSet<String> failed = new LinkedHashSet<>();
+			String trial = expression;
+			RuntimeException current = ex;
+			for (int guard = 0; guard < 16; guard++) {
+				String cmd = null;
+				String message = current.getMessage();
+				if (message != null) {
+					int slash = message.lastIndexOf('\\');
+					if (slash >= 0 && slash + 1 < message.length()) {
+						int end = slash + 1;
+						if (letter(message.charAt(end))) {
+							while (end < message.length() && letter(message.charAt(end))) end++;
+						} else end++;
+						cmd = message.substring(slash, end);
+					}
+				}
+				record("error", "MATH_RENDER", cmd, expression + ": " + message);
+				if (cmd == null || !failed.add(cmd)) break;
+				StringBuilder stripped = new StringBuilder();
+				for (int i = 0; i < trial.length();) {
+					if (trial.startsWith(cmd, i)) {
+						int end = i + cmd.length();
+						boolean word = cmd.length() > 1 && letter(cmd.charAt(1));
+						if (!word || end >= trial.length() || !letter(trial.charAt(end))) {
+							i = end;
+							continue;
+						}
+					}
+					stripped.append(trial.charAt(i++));
+				}
+				if (stripped.length() == trial.length()) break;
+				trial = stripped.toString();
+				try {
+					mathrender.render(trial);
+					break;
+				} catch (RuntimeException again) {
+					current = again;
+				}
+			}
+			if (failed.isEmpty())
+				return span(display ? "math-placeholder-display conversion-error" : "math-placeholder conversion-error",
+						escape(expression));
+			ArrayList<String> commands = new ArrayList<>(failed);
+			commands.sort((a, b) -> Integer.compare(b.length(), a.length()));
+			StringBuilder html = new StringBuilder();
+			for (int i = 0; i < expression.length();) {
+				String hit = null;
+				if (expression.charAt(i) == '\\') {
+					for (String cmd : commands) {
+						if (!expression.startsWith(cmd, i)) continue;
+						int end = i + cmd.length();
+						boolean word = cmd.length() > 1 && letter(cmd.charAt(1));
+						if (word && end < expression.length() && letter(expression.charAt(end))) continue;
+						hit = cmd;
+						break;
+					}
+				}
+				if (hit != null) {
+					html.append(span("conversion-error", escape(hit)));
+					i += hit.length();
+				} else html.append(escape(String.valueOf(expression.charAt(i++))));
+			}
+			return span(display ? "math-placeholder-display" : "math-placeholder", html.toString());
 		}
 	}
 
-	private static String commandStep(HashMap cursor, HashMap state) {
+	private String commandStep(HashMap cursor, HashMap state) {
 		HashMap tok = readCommand(cursor);
 		String name = String.valueOf(tok.get("name"));
 		if (name.equals("\\(") || name.equals("\\[")) return math(cursor, name, state);
@@ -946,7 +1281,8 @@ public class Convert {
 		if (name.equals("\\newcommand") || name.equals("\\renewcommand")
 				|| name.equals("\\newenvironment") || name.equals("\\renewenvironment")) {
 			String defined = definition(cursor, name);
-			Object stored = Glob.commandIndex == null ? null : Glob.commandIndex.get(defined);
+			HashMap commands = glob.get("commandIndex") instanceof HashMap found ? found : null;
+			Object stored = commands == null ? null : commands.get(defined);
 			if (!(stored instanceof HashMap macro) || !"MACRO".equals(String.valueOf(macro.get("type"))))
 				record("warning", "DEFINITION_NOT_STORED", defined, "definition was not stored");
 			return "";
@@ -969,7 +1305,7 @@ public class Convert {
 		return body() ? html : "";
 	}
 
-	private static String begin(HashMap cursor, HashMap state) {
+	private String begin(HashMap cursor, HashMap state) {
 		String env = envName(braced(cursor));
 		if (env.equals("document")) {
 			if (!"PREAMBLE".equals(state.get("phase")))
@@ -991,12 +1327,15 @@ public class Convert {
 			return body() ? html : "";
 		}
 		record("error", "UNKNOWN_ENV", "\\" + env, "environment not recognised");
+		int origin = frames(cursor).isEmpty() ? -1 : (Integer) top(cursor).get("index");
 		String interior = environmentBody(cursor, env);
+		HashMap bodySlice = slice(cursor, interior);
+		if (origin >= 0) bodySlice.put("originOffset", origin);
 		String marker = body() ? marker("UNKNOWN_ENV", "\\" + env) : "";
-		return marker + scanSlice(slice(cursor, interior), state);
+		return marker + scanSlice(bodySlice, state);
 	}
 
-	private static String end(HashMap cursor, HashMap state) {
+	private String end(HashMap cursor, HashMap state) {
 		String env = envName(braced(cursor));
 		ArrayList stack = envs();
 		if (stack.isEmpty()) fail("UNMATCHED_END", "\\end", env);
@@ -1006,39 +1345,74 @@ public class Convert {
 		return "";
 	}
 
-	private static String groupStep(HashMap cursor, HashMap state) {
+	private String groupStep(HashMap cursor, HashMap state) {
 		Object taken = collect(cursor, "group", state);
 		if (!(taken instanceof HashMap slice) || raw(slice).isEmpty()) return "";
 		HashMap saved = (HashMap) state.get("cursor");
 		HashMap fresh = cursor(frame(raw(slice), 0, raw(slice).length(),
 				(Path) slice.get("path"), (Integer) slice.get("originOffset"), "group", null));
+		if (saved != null && !frames(saved).isEmpty()) {
+			HashMap parent = top(saved);
+			int base = parent.get("baseLine") instanceof Integer b ? b : 1;
+			int at = slice.get("originOffset") instanceof Integer n ? n : 0;
+			String parentSource = parent.get("source") == null ? "" : String.valueOf(parent.get("source"));
+			int limit = Math.min(Math.max(at, 0), parentSource.length());
+			for (int k = 0; k < limit; k++) if (parentSource.charAt(k) == '\n') base++;
+			top(fresh).put("baseLine", base);
+			if (parent.get("macroName") != null) top(fresh).put("macroName", parent.get("macroName"));
+		}
 		String html = scan(fresh, state);
 		state.put("cursor", saved);
 		S = state;
 		return html;
 	}
 
-	private static String scanSlice(Object value, HashMap state) {
+	private String scanSlice(Object value, HashMap state) {
 		if (!(value instanceof HashMap slice) || raw(slice).isEmpty()) return "";
 		HashMap saved = (HashMap) state.get("cursor");
 		HashMap fresh = cursor(frame(raw(slice), 0, raw(slice).length(),
 				(Path) slice.get("path"), (Integer) slice.get("originOffset"), "slice", null));
+		if (saved != null && !frames(saved).isEmpty()) {
+			HashMap parent = top(saved);
+			int base = parent.get("baseLine") instanceof Integer b ? b : 1;
+			int at = slice.get("originOffset") instanceof Integer n ? n : 0;
+			String parentSource = parent.get("source") == null ? "" : String.valueOf(parent.get("source"));
+			int limit = Math.min(Math.max(at, 0), parentSource.length());
+			for (int k = 0; k < limit; k++) if (parentSource.charAt(k) == '\n') base++;
+			top(fresh).put("baseLine", base);
+			if (parent.get("macroName") != null) top(fresh).put("macroName", parent.get("macroName"));
+		}
 		String html = scan(fresh, state);
 		state.put("cursor", saved);
 		S = state;
 		return html;
 	}
 
-	private static HashMap search(String name) {
-		if (Glob.commandIndex != null && Glob.commandIndex.get(name) instanceof HashMap row) {
-			if ("MACRO".equals(String.valueOf(row.get("type"))) && operative(row.get("definition")).isEmpty())
-				return null;
-			return hit(name, String.valueOf(row.get("type")), row);
+	private HashMap search(String name) {
+		HashMap row = null;
+		if (glob.get("commandIndex") instanceof HashMap commands && commands.get(name) instanceof HashMap command)
+			row = command;
+		else if (glob.get("symbols") instanceof HashMap symbols && symbols.get(name) instanceof HashMap symbol)
+			row = symbol;
+		else if (glob.get("alphabets") instanceof HashMap alphabets && alphabets.containsKey(name))
+			return null;
+		else if (glob.get("definitions") instanceof HashMap reference) {
+			Object value = reference.get(name);
+			if (value instanceof HashMap definition) row = definition;
+			else if (value instanceof ArrayList list && !list.isEmpty()
+					&& list.get(list.size() - 1) instanceof HashMap definition) row = definition;
 		}
-		return null;
+		if (row == null) return null;
+		String type = String.valueOf(row.get("type"));
+		if ("MACRO".equals(type) || "TODO".equals(type)) {
+			if (operative(row.get("definition")).isEmpty())
+				return "TODO".equals(type) ? hit(name, "TODO", row) : null;
+			return hit(name, "MACRO", row);
+		}
+		return hit(name, type, row);
 	}
 
-	private static boolean takesBody(HashMap match) {
+	private boolean takesBody(HashMap match) {
 		Object entry = match.get("entry");
 		if (entry instanceof HashMap row && row.get("body") != null) return true;
 		if (entry instanceof HashMap row && "MACRO".equals(String.valueOf(row.get("type"))))
@@ -1046,7 +1420,7 @@ public class Convert {
 		return false;
 	}
 
-	private static String definition(HashMap cursor, String cmd) {
+	private String definition(HashMap cursor, String cmd) {
 		skip(cursor);
 		if (!frames(cursor).isEmpty() && peekChar(cursor) == '*') consume(cursor);
 		skip(cursor);
@@ -1069,7 +1443,7 @@ public class Convert {
 		return name;
 	}
 
-	private static String environmentBody(HashMap cursor, String env) {
+	private String environmentBody(HashMap cursor, String env) {
 		ArrayList<String> stack = new ArrayList<>();
 		stack.add(env);
 		StringBuilder out = new StringBuilder();
@@ -1098,7 +1472,7 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static String untilBody(HashMap cursor, String open, HashMap specification) {
+	private String untilBody(HashMap cursor, String open, HashMap specification) {
 		HashSet<String> stops = new HashSet<>();
 		Object until = specification.get("until");
 		if (until instanceof ArrayList list) {
@@ -1159,7 +1533,7 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static String dollar(HashMap cursor) {
+	private String dollar(HashMap cursor) {
 		consume(cursor);
 		if (!frames(cursor).isEmpty() && !exhausted(top(cursor)) && peekIn(top(cursor)) == '$') {
 			consumeIn(top(cursor));
@@ -1168,7 +1542,7 @@ public class Convert {
 		return "$";
 	}
 
-	private static String whitespace(HashMap cursor) {
+	private String whitespace(HashMap cursor) {
 		int lf = 0;
 		while (!frames(cursor).isEmpty() && !exhausted(top(cursor))) {
 			int cp = peekIn(top(cursor));
@@ -1177,10 +1551,10 @@ public class Convert {
 			if (cp == '\n') lf++;
 		}
 		if (!body()) return "";
-		return lf >= 2 ? "\n\n" : " ";
+		return lf >= 2 ? "</p>" : " ";
 	}
 
-	private static void consumeWordSeparator(HashMap cursor) {
+	private void consumeWordSeparator(HashMap cursor) {
 		ArrayList saved = snapshot(cursor);
 		int lf = 0;
 		while (!frames(cursor).isEmpty() && !exhausted(top(cursor))) {
@@ -1192,7 +1566,7 @@ public class Convert {
 		if (lf >= 2) restore(cursor, saved);
 	}
 
-	private static String run(HashMap cursor) {
+	private String run(HashMap cursor) {
 		StringBuilder raw = new StringBuilder();
 		while (!frames(cursor).isEmpty() && !exhausted(top(cursor))) {
 			int cp = peekIn(top(cursor));
@@ -1200,17 +1574,26 @@ public class Convert {
 					|| cp == '\\' || cp == '{' || cp == '}') break;
 			raw.appendCodePoint(consumeIn(top(cursor)));
 		}
-		return body() ? escape(raw.toString()) : "";
+		if (!body()) return "";
+		String text = raw.toString()
+				.replace("~", "\u00A0")
+				.replace("---", "\u2014")
+				.replace("--", "\u2013")
+				.replace("``", "\u201C")
+				.replace("''", "\u201D")
+				.replace("`", "\u2018")
+				.replace("'", "\u2019");
+		return escape(text);
 	}
 
-	private static void comment(HashMap cursor) {
+	private void comment(HashMap cursor) {
 		while (!frames(cursor).isEmpty() && !exhausted(top(cursor)) && peekIn(top(cursor)) != '\n')
 			consumeIn(top(cursor));
 		if (!frames(cursor).isEmpty() && !exhausted(top(cursor)) && peekIn(top(cursor)) == '\n')
 			consumeIn(top(cursor));
 	}
 
-	private static void skip(HashMap cursor) {
+	private void skip(HashMap cursor) {
 		while (!frames(cursor).isEmpty()) {
 			if (exhausted(top(cursor))) { pop(cursor); continue; }
 			int cp = peekIn(top(cursor));
@@ -1220,7 +1603,7 @@ public class Convert {
 		}
 	}
 
-	private static String braced(HashMap cursor) {
+	private String braced(HashMap cursor) {
 		skip(cursor);
 		if (frames(cursor).isEmpty() || peekChar(cursor) != '{')
 			fail("BAD_ARGUMENT", null, "expected group");
@@ -1245,13 +1628,13 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static String bracedBracket(HashMap cursor) {
+	private String bracedBracket(HashMap cursor) {
 		if (peekChar(cursor) != '[') fail("BAD_ARGUMENT", null, "expected bracket");
 		consume(cursor);
 		return takeUntil(cursor, ']', '[');
 	}
 
-	private static String takeUntil(HashMap cursor, char end, char open) {
+	private String takeUntil(HashMap cursor, char end, char open) {
 		StringBuilder out = new StringBuilder();
 		int depth = 1;
 		int brace = 0;
@@ -1274,7 +1657,7 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static String oneToken(HashMap cursor, boolean group) {
+	private String oneToken(HashMap cursor, boolean group) {
 		skip(cursor);
 		if (frames(cursor).isEmpty()) fail("BAD_ARGUMENT", null, "missing argument");
 		if (group && peekChar(cursor) == '{') return braced(cursor);
@@ -1282,7 +1665,7 @@ public class Convert {
 		return new String(Character.toChars(consume(cursor)));
 	}
 
-	private static String envName(String text) {
+	private String envName(String text) {
 		String name = text.trim();
 		int star = name.endsWith("*") ? name.length() - 1 : name.length();
 		for (int k = 0; k < star; k++) {
@@ -1292,30 +1675,30 @@ public class Convert {
 		return name;
 	}
 
-	private static boolean structural(String name) {
+	private boolean structural(String name) {
 		return name.equals("\\%") || name.equals("\\$") || name.equals("\\&") || name.equals("\\#")
 				|| name.equals("\\_") || name.equals("\\{") || name.equals("\\}")
 				|| name.equals("\\ ") || name.equals("\\)") || name.equals("\\]");
 	}
 
-	private static String structuralText(String name) {
+	private String structuralText(String name) {
 		if (name.equals("\\ ")) return " ";
 		return name.substring(1);
 	}
 
-	private static boolean mathOpener(String name) {
+	private boolean mathOpener(String name) {
 		return name.equals("\\(") || name.equals("\\[");
 	}
 
-	private static boolean letter(int cp) {
+	private boolean letter(int cp) {
 		return (cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z') || cp == '@';
 	}
 
-	private static boolean body() {
+	private boolean body() {
 		return S != null && "BODY".equals(S.get("phase"));
 	}
 
-	private static Path resolveInclude(String name, Path dir, String command) {
+	private Path resolveInclude(String name, Path dir, String command) {
 		if (name == null || name.isEmpty()) fail("INCLUDE_MISSING", command, "Missing include: ");
 		Path resolved = dir.resolve(name);
 		String leaf = resolved.getFileName() == null ? "" : resolved.getFileName().toString();
@@ -1334,7 +1717,7 @@ public class Convert {
 		return real;
 	}
 
-	private static HashMap parseMacro(String text) {
+	private HashMap parseMacro(String text) {
 		if (text == null || text.isEmpty() || text.charAt(0) != '[')
 			fail("INVALID_CONTRACT", null, "macro value has no arity prefix");
 		int end = text.indexOf(']');
@@ -1366,7 +1749,7 @@ public class Convert {
 		return macro;
 	}
 
-	private static String take(String text, int[] pos) {
+	private String take(String text, int[] pos) {
 		int k = pos[0];
 		if (k >= text.length() || text.charAt(k) != '{')
 			fail("INVALID_CONTRACT", null, "macro group missing");
@@ -1384,7 +1767,7 @@ public class Convert {
 		return text.substring(start, k);
 	}
 
-	private static int bracketEnd(String text, int from) {
+	private int bracketEnd(String text, int from) {
 		int depth = 1;
 		int brace = 0;
 		for (int k = from + 1; k < text.length(); k++) {
@@ -1398,7 +1781,7 @@ public class Convert {
 		return -1;
 	}
 
-	private static String operative(Object value) {
+	private String operative(Object value) {
 		if (value instanceof HashMap row) return operative(row.get("definition"));
 		if (value instanceof ArrayList list && !list.isEmpty())
 			return operative(list.get(list.size() - 1));
@@ -1441,13 +1824,16 @@ public class Convert {
 		return "[0]{" + trimmed + "}";
 	}
 
-	private static String fill(String text, ArrayList<String> args) {
+	private String fill(String text, ArrayList<String> args) {
 		StringBuilder out = new StringBuilder();
 		for (int k = 0; k < text.length(); k++) {
 			char c = text.charAt(k);
 			if (c == '#' && k + 1 < text.length() && text.charAt(k + 1) >= '1' && text.charAt(k + 1) <= '9') {
 				int index = text.charAt(k + 1) - '1';
-				if (index < args.size()) out.append(args.get(index));
+				String value = index < args.size() ? args.get(index) : "";
+				if (k > 0 && letter(text.charAt(k - 1)))
+					out.append('{').append(value).append('}');
+				else out.append(value);
 				k++;
 				continue;
 			}
@@ -1456,7 +1842,7 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static void checkArgs(HashMap row, String name) {
+	private void checkArgs(HashMap row, String name) {
 		if (row.get("args") == null) return;
 		if (row.get("args") instanceof ArrayList list) {
 			for (Object kind : list)
@@ -1465,7 +1851,7 @@ public class Convert {
 		} else fail("INVALID_CONTRACT", name, "args");
 	}
 
-	private static void checkTemplate(HashMap row, String name) {
+	private void checkTemplate(HashMap row, String name) {
 		if (!(row.get("template") instanceof String))
 			fail("INVALID_CONTRACT", name, "template");
 		String text = String.valueOf(row.get("template"));
@@ -1514,7 +1900,8 @@ public class Convert {
 				if (insideTag(text, i) && !"anchor".equals(token))
 					fail("INVALID_CONTRACT", name, "placeholder in attribute");
 				if (!"number".equals(token) && !"anchor".equals(token)) {
-					Object target = Glob.commandIndex == null ? null : Glob.commandIndex.get(token);
+					HashMap commands = glob.get("commandIndex") instanceof HashMap found ? found : null;
+					Object target = commands == null ? null : commands.get(token);
 					if (!(target instanceof HashMap counter)
 							|| !"counter".equals(String.valueOf(counter.get("type"))))
 						fail("INVALID_CONTRACT", name, "template variable");
@@ -1524,13 +1911,13 @@ public class Convert {
 		}
 	}
 
-	private static boolean insideTag(String text, int at) {
+	private boolean insideTag(String text, int at) {
 		int open = text.lastIndexOf('<', at);
 		int close = text.lastIndexOf('>', at);
 		return open > close;
 	}
 
-	private static String color(String raw) {
+	private String color(String raw) {
 		boolean ok = raw.matches("[A-Za-z]+") || raw.matches("#[0-9A-Fa-f]{3}") || raw.matches("#[0-9A-Fa-f]{6}");
 		if (!ok) {
 			record("warning", "COLOR", null, "color is not usable");
@@ -1539,7 +1926,7 @@ public class Convert {
 		return escape(raw);
 	}
 
-	private static boolean safeSvg(String text) {
+	private boolean safeSvg(String text) {
 		try {
 			DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 			factory.setNamespaceAware(true);
@@ -1557,7 +1944,7 @@ public class Convert {
 		}
 	}
 
-	private static boolean safeNode(Node node) {
+	private boolean safeNode(Node node) {
 		String name = node.getLocalName() == null ? node.getNodeName() : node.getLocalName();
 		if ("script".equalsIgnoreCase(name) || "foreignObject".equalsIgnoreCase(name)) return false;
 		NamedNodeMap attrs = node.getAttributes();
@@ -1577,7 +1964,7 @@ public class Convert {
 		return true;
 	}
 
-	private static String readText(Path path) {
+	private String readText(Path path) {
 		try {
 			return Files.readString(path).replace("\r\n", "\n").replace('\r', '\n');
 		} catch (IOException e) {
@@ -1586,7 +1973,7 @@ public class Convert {
 		}
 	}
 
-	private static HashMap state() {
+	private HashMap state() {
 		HashMap state = new HashMap();
 		state.put("phase", "PREAMBLE");
 		state.put("documentSeen", Boolean.FALSE);
@@ -1603,7 +1990,7 @@ public class Convert {
 		return state;
 	}
 
-	private static HashMap cursor(HashMap frame) {
+	private HashMap cursor(HashMap frame) {
 		HashMap cursor = new HashMap();
 		ArrayList frames = new ArrayList();
 		frames.add(frame);
@@ -1611,7 +1998,7 @@ public class Convert {
 		return cursor;
 	}
 
-	private static HashMap frame(String source, int index, int end, Path path, Integer origin, String kind, String macro) {
+	private HashMap frame(String source, int index, int end, Path path, Integer origin, String kind, String macro) {
 		HashMap frame = new HashMap();
 		frame.put("source", source);
 		frame.put("index", index);
@@ -1620,10 +2007,11 @@ public class Convert {
 		frame.put("originOffset", origin);
 		frame.put("kind", kind);
 		frame.put("macroName", macro);
+		frame.put("baseLine", 1);
 		return frame;
 	}
 
-	private static HashMap slice(HashMap cursor, String text) {
+	private HashMap slice(HashMap cursor, String text) {
 		HashMap frame = frames(cursor).isEmpty() ? null : top(cursor);
 		HashMap slice = new HashMap();
 		slice.put("text", text);
@@ -1633,20 +2021,20 @@ public class Convert {
 	}
 
 	@SuppressWarnings("unchecked")
-	private static ArrayList<HashMap> frames(HashMap cursor) {
+	private ArrayList<HashMap> frames(HashMap cursor) {
 		return (ArrayList<HashMap>) cursor.get("frames");
 	}
 
-	private static HashMap top(HashMap cursor) {
+	private HashMap top(HashMap cursor) {
 		ArrayList<HashMap> frames = frames(cursor);
 		return frames.get(frames.size() - 1);
 	}
 
-	private static boolean exhausted(HashMap frame) {
+	private boolean exhausted(HashMap frame) {
 		return (Integer) frame.get("index") >= (Integer) frame.get("end");
 	}
 
-	private static void pop(HashMap cursor) {
+	private void pop(HashMap cursor) {
 		HashMap frame = frames(cursor).remove(frames(cursor).size() - 1);
 		if ("source".equals(frame.get("kind")) && frame.get("path") instanceof Path path && S != null)
 			includes().remove(path);
@@ -1654,14 +2042,14 @@ public class Convert {
 			((ArrayList) S.get("activeMacros")).remove(frame.get("macroName"));
 	}
 
-	private static boolean moreAfter(HashMap cursor) {
+	private boolean moreAfter(HashMap cursor) {
 		ArrayList<HashMap> frames = frames(cursor);
 		for (int i = 0; i < frames.size() - 1; i++)
 			if (!exhausted(frames.get(i))) return true;
 		return false;
 	}
 
-	private static int peekIn(HashMap frame) {
+	private int peekIn(HashMap frame) {
 		int index = (Integer) frame.get("index");
 		int end = (Integer) frame.get("end");
 		String source = String.valueOf(frame.get("source"));
@@ -1669,7 +2057,7 @@ public class Convert {
 		return source.codePointAt(index);
 	}
 
-	private static int consumeIn(HashMap frame) {
+	private int consumeIn(HashMap frame) {
 		int cp = peekIn(frame);
 		if (cp < 0) fail("LIMIT_EXCEEDED", null, "read past frame");
 		int index = (Integer) frame.get("index") + Character.charCount(cp);
@@ -1678,50 +2066,50 @@ public class Convert {
 		return cp;
 	}
 
-	private static char peekChar(HashMap cursor) {
+	private char peekChar(HashMap cursor) {
 		int cp = peekIn(top(cursor));
 		return cp < 0 ? '\0' : (char) cp;
 	}
 
-	private static int consume(HashMap cursor) {
+	private int consume(HashMap cursor) {
 		return consumeIn(top(cursor));
 	}
 
-	private static boolean peekPair(HashMap cursor, char c) {
+	private boolean peekPair(HashMap cursor, char c) {
 		HashMap frame = top(cursor);
 		int index = (Integer) frame.get("index");
 		String source = String.valueOf(frame.get("source"));
 		return index + 1 < (Integer) frame.get("end") && source.charAt(index) == c && source.charAt(index + 1) == c;
 	}
 
-	private static void bump() {
+	private void bump() {
 		if (S == null) return;
 		long steps = ((Number) S.get("steps")).longValue() + 1;
 		S.put("steps", steps);
 		if (steps > STEP_LIMIT) fail("LIMIT_EXCEEDED", null, "input length");
 	}
 
-	private static ArrayList snapshot(HashMap cursor) {
+	private ArrayList snapshot(HashMap cursor) {
 		ArrayList copy = new ArrayList();
 		for (HashMap frame : frames(cursor)) copy.add(new HashMap(frame));
 		return copy;
 	}
 
-	private static void restore(HashMap cursor, ArrayList copy) {
+	private void restore(HashMap cursor, ArrayList copy) {
 		cursor.put("frames", copy);
 	}
 
 	@SuppressWarnings("unchecked")
-	private static LinkedHashSet<Path> includes() {
+	private LinkedHashSet <Path> includes() {
 		return (LinkedHashSet<Path>) S.get("activeIncludes");
 	}
 
 	@SuppressWarnings("unchecked")
-	private static ArrayList<String> envs() {
+	private ArrayList<String> envs() {
 		return (ArrayList<String>) S.get("envs");
 	}
 
-	private static HashMap hit(String name, String dictionary, Object entry) {
+	private HashMap hit(String name, String dictionary, Object entry) {
 		HashMap match = new HashMap();
 		match.put("name", name);
 		match.put("dictionary", dictionary);
@@ -1730,7 +2118,7 @@ public class Convert {
 		return match;
 	}
 
-	private static HashMap token(String name, boolean word, HashMap frame, int offset) {
+	private HashMap token(String name, boolean word, HashMap frame, int offset) {
 		HashMap token = new HashMap();
 		token.put("name", name);
 		token.put("word", word);
@@ -1739,43 +2127,43 @@ public class Convert {
 		return token;
 	}
 
-	private static Object arg(ArrayList args, int n) {
+	private Object arg(ArrayList args, int n) {
 		return args != null && n >= 1 && n <= args.size() ? args.get(n - 1) : null;
 	}
 
-	private static Object firstSlice(ArrayList args) {
+	private Object firstSlice(ArrayList args) {
 		if (args == null) return null;
 		for (Object value : args) if (value instanceof HashMap) return value;
 		return null;
 	}
 
-	private static String raw(Object value) {
+	private String raw(Object value) {
 		if (value instanceof HashMap map && map.get("text") != null) return String.valueOf(map.get("text"));
 		return value == null ? "" : String.valueOf(value);
 	}
 
-	private static Path pathOf(Object value) {
+	private Path pathOf(Object value) {
 		return value instanceof HashMap map && map.get("path") instanceof Path path ? path : null;
 	}
 
-	private static String bare(String name) {
+	private String bare(String name) {
 		return name.startsWith("\\") ? name.substring(1) : name;
 	}
 
-	private static String span(String css, String text) {
+	private String span(String css, String text) {
 		return "<span class=\"" + css + "\">" + text + "</span>";
 	}
 
-	private static String marker(String code, String name) {
+	private String marker(String code, String name) {
 		return "<span class=\"conversion-error\">[" + code + ": " + escape(name == null ? "" : name) + "]</span>";
 	}
 
-	private static String assetMarker(String name) {
+	private String assetMarker(String name) {
 		record("warning", "ASSET_ERROR", name, "SVG was not inserted");
 		return marker("ASSET_ERROR", name);
 	}
 
-	private static String escape(String text) {
+	private String escape(String text) {
 		StringBuilder out = new StringBuilder();
 		for (int i = 0; i < text.length(); i++) {
 			char c = text.charAt(i);
@@ -1789,7 +2177,7 @@ public class Convert {
 		return out.toString();
 	}
 
-	private static void record(String severity, String code, String command, String message) {
+	private void record(String severity, String code, String command, String message) {
 		if (diagnostics == null) diagnostics = new ArrayList();
 		HashMap row = new HashMap();
 		row.put("severity", severity);
@@ -1800,7 +2188,7 @@ public class Convert {
 		if (S != null && S.get("cursor") instanceof HashMap cursor && !frames(cursor).isEmpty()) {
 			HashMap frame = top(cursor);
 			if (frame.get("path") != null) path = frame.get("path").toString();
-			offset = (Integer) frame.get("index");
+			offset = frame.get("index") instanceof Integer n ? n : null;
 		}
 		row.put("path", path);
 		row.put("offset", offset);
@@ -1809,7 +2197,7 @@ public class Convert {
 		if (S != null) S.put("diagnostics", diagnostics);
 	}
 
-	private static void fail(String code, String command, String message) {
+	private void fail(String code, String command, String message) {
 		String path = null;
 		Integer offset = null;
 		if (S != null && S.get("cursor") instanceof HashMap cursor && !frames(cursor).isEmpty()) {

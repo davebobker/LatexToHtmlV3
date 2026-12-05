@@ -15,9 +15,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -38,8 +40,13 @@ import dsb.swing.*;
 
 public final class LatexToHtmlV3 {
 
-    private static final String APP_NAME = "LatexToHtmlV3";
+    private static final String APP_NAME = "LatexToHtml";
     private static LatexToHtmlV3 current;
+    private HashMap glob;
+    private HashMap referenceCommandIndex;
+    private MathRender mathRender;
+    private PreProcess preProcess;
+    private Convert convert;
 
     private JFrame frame;
     private JTextArea log;
@@ -122,8 +129,91 @@ public final class LatexToHtmlV3 {
     public static void launch() throws Exception {
         current = new LatexToHtmlV3();
         current.uiInit();
+        current.load();
+        
+        return;
     }
+    
+    private Path dataDir;
+    private void load() throws Exception{
+    	glob=new HashMap();
+    	
+        // Locate appdata directory
+        Path appDir = Path.of(Misc.appDir("LatexToHtml").toString());
+        Path processLog = appDir.resolve("process.log");
+        StringBuilder trace = new StringBuilder();
+        Path settings = appDir.resolve("settings.qjson");
+        String line = "loading " + settings;
+        append(line);
+        trace.append(line).append('\n');
+        Files.writeString(processLog, trace.toString());
+        HashMap pointer = Misc.qjsonParse(
+            Files.readString(settings)
+        );
+        dataDir = Path.of((String) pointer.get("dataDir"));
 
+        // Load configuration and registries
+        String[][] registries = {
+            {"config",       "config.qjson"},
+            {"symbols",      "latex-symbols.qjson"},
+            {"alphabets",    "math-alphabets.qjson"},
+            {"definitions",  "latex-definitions.qjson"}
+        };
+
+        for (String[] r : registries) {
+            Path file = dataDir.resolve(r[1]);
+            line = "loading " + file;
+            append(line);
+            trace.append(line).append('\n');
+            Files.writeString(processLog, trace.toString());
+            glob.put(r[0], Misc.qjsonParse(
+                Files.readString(file)
+            ));
+        }
+
+        // Load all extracted fonts
+        HashMap fonts = new HashMap();
+
+        File dir = dataDir.resolve("fonts/qjson").toFile();
+        line = "loading " + dir.toPath();
+        append(line);
+        trace.append(line).append('\n');
+        Files.writeString(processLog, trace.toString());
+
+        for (File file : dir.listFiles()) {
+            String name = file.getName();
+            if (!file.isFile() || !name.endsWith(".qjson")) continue;
+
+            line = "loading " + file.toPath();
+            append(line);
+            trace.append(line).append('\n');
+            Files.writeString(processLog, trace.toString());
+            name = name.substring(0, name.length() - 6);
+            String text = new String(Files.readAllBytes(file.toPath()),
+                                     StandardCharsets.UTF_8);
+            HashMap font = Misc.qjsonParse(text);
+            Path parameterFile = dataDir.resolve("fonts/parameters").resolve(name + ".qjson");
+            HashMap parameters = new HashMap();
+            if (Files.exists(parameterFile)) {
+                line = "loading " + parameterFile;
+                append(line);
+                trace.append(line).append('\n');
+                Files.writeString(processLog, trace.toString());
+                parameters = Misc.qjsonParse(Files.readString(parameterFile));
+            }
+            font.put("parameters", parameters);
+            fonts.put(name, font);
+        }
+
+        glob.put("fonts", fonts);
+        referenceCommandIndex = (HashMap) glob.get("commandIndex");
+        mathRender = new MathRender(glob);
+        preProcess = new PreProcess(glob, referenceCommandIndex);
+        convert = new Convert(mathRender, glob);
+    }
+    
+
+    
     private void uiInit() throws Exception {
         if (System.getProperty("sun.java2d.uiScale") == null) {
             String home = Misc.getMaiasoftDir();
@@ -247,19 +337,60 @@ public final class LatexToHtmlV3 {
             append(ex.toString());
             return;
         }
-        PreProcess.run(main.toString());
-        log.setText(PreProcess.logText);
-        if (PreProcess.logText.contains("*** conversion aborted ***")) {
+
+        try {
+            HashMap commandIndex = Misc.qjsonParse(
+                Files.readString(dataDir.resolve("latex-registry.qjson"))
+            );
+
+            Path overrideFile = parent.resolve("latex-overrides.qjson");
+
+            if (Files.exists(overrideFile)) {
+                commandIndex.putAll(Misc.qjsonParse(
+                    Files.readString(overrideFile)
+                ));
+            }
+
+            glob.put("commandIndex", commandIndex);
+
+            mathRender = new MathRender(glob);
+            preProcess = new PreProcess(glob, commandIndex);
+            convert = new Convert(mathRender, glob);
+
+        } catch (Exception ex) {
+            append("Cannot load command registry");
+            append(ex.toString());
+            return;
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        preProcess.run(main.toString());
+        log.setText(preProcess.logText);
+        if (preProcess.logText.contains("*** conversion aborted ***")) {
             log.setCaretPosition(log.getDocument().getLength());
             return;
         }
 
         if(preprocessOnly) return;
 
-        String html = Convert.html(main.toString());
+        String figures = convertPdfs(parent);
+        append(figures);
+        String html = convert.html(main.toString());
         LinkedHashSet<String> unknown = new LinkedHashSet<>();
         String failure = null;
-        for (Object item : Convert.diagnostics) {
+        for (Object item : convert.diagnostics) {
             HashMap row = (HashMap) item;
             String code = String.valueOf(row.get("code"));
             if ("UNKNOWN_COMMAND".equals(code) || "UNKNOWN_ENV".equals(code)) {
@@ -272,9 +403,11 @@ public final class LatexToHtmlV3 {
         StringBuilder listed = new StringBuilder("unknown commands:");
         for (String command : unknown) listed.append(' ').append(command);
         append(listed.toString());
-        StringBuilder file = new StringBuilder(PreProcess.logText);
+        StringBuilder file = new StringBuilder(preProcess.logText);
+        file.append(figures);
+        if (!figures.endsWith("\n")) file.append('\n');
         file.append(listed).append('\n');
-        for (Object item : Convert.diagnostics) {
+        for (Object item : convert.diagnostics) {
             HashMap row = (HashMap) item;
             String line = row.get("severity") + " " + row.get("code") + " "
                     + row.get("command") + " " + row.get("message");
@@ -302,6 +435,74 @@ public final class LatexToHtmlV3 {
         log.setCaretPosition(log.getDocument().getLength());
     }
 
+    /** Incremental pdftocairo conversion from the project's figures folder into workarea/svg. */
+    private String convertPdfs(Path project) {
+        StringBuilder report = new StringBuilder();
+        Path figures = project.resolve("figures");
+        if (!Files.isDirectory(figures)) {
+            report.append("No figures directory; skipping PDF conversion.\n");
+            return report.toString();
+        }
+        Path svg = project.resolve("workarea").resolve("svg");
+        try {
+            Files.createDirectories(svg);
+            List<Path> pdfs;
+            try (var files = Files.list(figures)) {
+                pdfs = files
+                        .filter(Files::isRegularFile)
+                        .filter(path -> path.getFileName().toString().toLowerCase().endsWith(".pdf"))
+                        .sorted(Comparator.comparing(path -> path.getFileName().toString()))
+                        .toList();
+            }
+            int converted = 0;
+            int skipped = 0;
+            int failed = 0;
+            for (Path pdf : pdfs) {
+                String filename = pdf.getFileName().toString();
+                String basename = filename.substring(0, filename.length() - 4);
+                Path target = svg.resolve(basename + ".svg");
+                if (Files.exists(target)
+                        && Files.getLastModifiedTime(target)
+                                .compareTo(Files.getLastModifiedTime(pdf)) >= 0) {
+                    skipped++;
+                    continue;
+                }
+                report.append("Converting ").append(filename).append('\n');
+                try {
+                    Process process = new ProcessBuilder(
+                            "pdftocairo", "-svg",
+                            pdf.toAbsolutePath().toString(),
+                            target.toAbsolutePath().toString())
+                            .redirectErrorStream(true)
+                            .start();
+                    String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+                    int exitCode = process.waitFor();
+                    if (exitCode != 0 || !Files.isRegularFile(target) || Files.size(target) == 0) {
+                        failed++;
+                        report.append("FAILED: ").append(filename)
+                                .append(" (exit ").append(exitCode).append(") ")
+                                .append(output).append('\n');
+                    } else converted++;
+                } catch (IOException ex) {
+                    report.append("pdftocairo: ").append(ex.getMessage()).append('\n');
+                    failed = pdfs.size() - skipped - converted;
+                    break;
+                }
+            }
+            report.append("PDF files: ").append(pdfs.size()).append('\n');
+            report.append("Converted: ").append(converted).append('\n');
+            report.append("Up to date: ").append(skipped).append('\n');
+            report.append("Failed: ").append(failed).append('\n');
+            report.append("SVG directory: ").append(svg.toAbsolutePath()).append('\n');
+        } catch (IOException ex) {
+            report.append("PDF conversion failed: ").append(ex).append('\n');
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            report.append("PDF conversion interrupted\n");
+        }
+        return report.toString();
+    }
+
     private void exit() {
         frame.dispose();
     }
@@ -309,7 +510,13 @@ public final class LatexToHtmlV3 {
     private void createDefinitionIndex() {
         Path[] selected = files.clone();
         try {
-            append(CreateDefinitionIndex.run(selected));
+            Object saved = glob.get("commandIndex");
+            glob.put("commandIndex", referenceCommandIndex);
+            try {
+                append(CreateDefinitionIndex.run(selected, glob));
+            } finally {
+                glob.put("commandIndex", saved);
+            }
         } catch (Exception ex) {
             report(ex);
         }
