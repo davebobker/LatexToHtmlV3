@@ -368,7 +368,7 @@ public class Convert {
 					out.append(token);
 					continue;
 				}
-				boolean block = BLOCK_TAGS.contains(tag);
+				boolean block = BLOCK_TAGS.contains(tag) || token.contains("class=\"item-marker\"");
 				if (prose.get(level)) {
 					if (block && open.get(level)) { out.append("</p>"); open.set(level, false); }
 					else if (!block && !open.get(level)) { out.append("<p id=\"p").append(++paragraphId).append("\" class=\"").append(noindent.get(level) ? "noindent" : "normal").append("\">"); noindent.set(level, false); open.set(level, true); }
@@ -783,6 +783,12 @@ public class Convert {
 		String envName = entry.get("envName") instanceof String name ? name : null;
 		boolean pushed = envName != null && !envName.isEmpty();
 		if (pushed) envs().add(envName);
+		boolean enumerateEnv = pushed && "enumerate".equals(envName);
+		if (enumerateEnv) {
+			if (!(state.get("enumCounters") instanceof ArrayList))
+				state.put("enumCounters", new ArrayList());
+			((ArrayList) state.get("enumCounters")).add(0);
+		}
 		String bodyHtml;
 		boolean tableBottom = false;
 		try {
@@ -842,17 +848,35 @@ public class Convert {
 			} else bodyHtml = scanSlice(collected.get("body"), state);
 		} finally {
 			if (pushed && !envs().isEmpty()) envs().remove(envs().size() - 1);
+			if (enumerateEnv) {
+				ArrayList enumCounters = (ArrayList) state.get("enumCounters");
+				if (enumCounters != null && !enumCounters.isEmpty())
+					enumCounters.remove(enumCounters.size() - 1);
+			}
 		}
 		String text = String.valueOf(entry.get("template"));
 		if (tableBottom) text = text.replace("<table>", "<table class=\"hline-bottom\">");
 		Object until = entry.get("until");
 		boolean item = until instanceof ArrayList stops && stops.contains("item") || "item".equals(String.valueOf(until));
 		if (item) {
-			boolean description = !envs().isEmpty()
-					&& "description".equals(String.valueOf(envs().get(envs().size() - 1)));
-			String label = scanned.isEmpty() ? "" : String.valueOf(scanned.get(0));
-			if (description) text = "<dt>#1</dt><dd>#body</dd>";
-			else if (!label.isEmpty()) text = "<li>#1 #body</li>";
+			String parent = envs().isEmpty() ? "" : String.valueOf(envs().get(envs().size() - 1));
+			boolean explicit = args != null && !args.isEmpty() && args.get(0) instanceof HashMap;
+			if ("description".equals(parent))
+				text = "<dt>#1</dt><dd>#body</dd>";
+			else if (explicit) {
+				String value = "";
+				ArrayList enumCounters = state.get("enumCounters") instanceof ArrayList found ? found : null;
+				if ("enumerate".equals(parent) && enumCounters != null && !enumCounters.isEmpty())
+					value = " value=\"" + ((Number) enumCounters.get(enumCounters.size() - 1)).intValue() + "\"";
+				text = "<li class=\"item-label\"" + value
+						+ "><span class=\"item-marker\">#1</span><div class=\"item-body\">#body</div></li>";
+			} else if ("enumerate".equals(parent)) {
+				ArrayList enumCounters = state.get("enumCounters") instanceof ArrayList found ? found : null;
+				if (enumCounters != null && !enumCounters.isEmpty()) {
+					int current = ((Number) enumCounters.get(enumCounters.size() - 1)).intValue() + 1;
+					enumCounters.set(enumCounters.size() - 1, current);
+				}
+			}
 		}
 		StringBuilder out = new StringBuilder();
 		for (int i = 0; i < text.length(); i++) {
