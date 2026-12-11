@@ -30,6 +30,7 @@ public class PreProcess {
 	private final LinkedHashSet<String> inProject = new LinkedHashSet<>();
 	private final LinkedHashSet<String> inReference = new LinkedHashSet<>();
 	private final LinkedHashSet<String> missingDeps = new LinkedHashSet<>();
+	private final LinkedHashSet<String> coveredDeps = new LinkedHashSet<>();
 	private final LinkedHashSet<String> seenCommands = new LinkedHashSet<>();
 	private final LinkedHashSet<String> conditionalsSeen = new LinkedHashSet<>();
 	private final LinkedHashSet<String> structureNotes = new LinkedHashSet<>();
@@ -86,6 +87,7 @@ public class PreProcess {
 			inProject.clear();
 			inReference.clear();
 			missingDeps.clear();
+			coveredDeps.clear();
 			seenCommands.clear();
 			conditionalsSeen.clear();
 			structureNotes.clear();
@@ -166,6 +168,8 @@ public class PreProcess {
 			for (String file : inProject) trace.append(file).append('\n');
 			trace.append("In reference:\n");
 			for (String file : inReference) trace.append(file).append('\n');
+			trace.append("Covered by the symbol table:\n");
+			for (String file : coveredDeps) trace.append(file).append('\n');
 			trace.append("Missing dependencies:\n");
 			for (String file : missingDeps) trace.append(file).append('\n');
 			HashMap todos = new HashMap();
@@ -299,9 +303,11 @@ public class PreProcess {
 			boolean fromPackage;
 			String macroOrigin;
 			final HashMap commandTexts = new HashMap();
+			MathRender mathKnown;
 			final LinkedHashSet<Path> stack = new LinkedHashSet<>();
 			final HashSet<String> activeMacros = new HashSet<>();
 			final HashSet<String> scanned = new HashSet<>();
+			final HashSet<String> declaredEnvs = new HashSet<>();
 			final LinkedHashSet<Path> discovered = new LinkedHashSet<>();
 			final ArrayList<Path> texPaths = new ArrayList<>();
 			HashMap<String, Path> present = new HashMap<>();
@@ -456,7 +462,13 @@ public class PreProcess {
 						break;
 					}
 					if (defRow == null) {
-						state.put(cmd, "todo");
+						if (declaredEnvs.contains(cmd)) {
+							state.put(cmd, "renderable");
+							continue;
+						}
+						if (mathKnown == null) mathKnown = new MathRender(glob);
+						if (mathKnown.isKnownCommand(cmd)) state.put(cmd, "renderable");
+						else state.put(cmd, "todo");
 						continue;
 					}
 					chosen.put(cmd, defRow);
@@ -748,6 +760,7 @@ public class PreProcess {
 					return;
 				}
 				if (bySource.containsKey(fileName)) inReference.add(fileName);
+				else if (fileName.equalsIgnoreCase("amssymb.sty")) coveredDeps.add(fileName);
 				else missingDeps.add(fileName);
 			}
 
@@ -936,6 +949,13 @@ public class PreProcess {
 					if (isPackage(cmd)) { takePackages(cmd); return; }
 					if (cmd.equals("\\input") || cmd.equals("\\include")) { takeInput(); return; }
 					return;
+				}
+				if (cmd.equals("\\newtheorem") || cmd.equals("\\newtheorem*")) {
+					skip();
+					if (i < s.length() && s.charAt(i) == '{') {
+						String name = group().trim();
+						if (!name.isEmpty()) declaredEnvs.add("\\" + name);
+					}
 				}
 				seenCommands.add(cmd);
 				if (cmd.equals("\\begin") || cmd.equals("\\end")) { environment(cmd); return; }

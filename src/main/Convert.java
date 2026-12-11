@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -34,6 +35,7 @@ public class Convert {
 		this.mathrender = mathrender;
 		this.glob = glob;
 	}
+	private static final String CITE_NAMESPACE = "\u001F";
 	private static final int MACRO_DEPTH = 64;
 	private static final int INCLUDE_DEPTH = 32;
 	private static final int SCAN_DEPTH = 128;
@@ -68,6 +70,9 @@ public class Convert {
 	public String html(String filename) {
 		diagnostics = new ArrayList();
 		Path output = null;
+		Object savedIndex = glob.get("commandIndex");
+		HashMap localIndex = new HashMap(savedIndex instanceof HashMap map ? map : new HashMap());
+		glob.put("commandIndex", localIndex);
 		try {
 			S = state();
 			diagnostics = (ArrayList) S.get("diagnostics");
@@ -116,11 +121,15 @@ public class Convert {
 					if (start < 0 || end < 0) continue;
 					end += 4;
 					Object rec = labels == null ? null : labels.get(key);
+					boolean cite = key.startsWith(CITE_NAMESPACE);
+					String shownKey = cite ? key.substring(CITE_NAMESPACE.length()) : key;
 					if (rec instanceof HashMap found) {
+						String shown = found.get("html") instanceof String rich
+								? rich : escape(String.valueOf(found.get("number")));
 						String link = "<a href=\"#" + escape(String.valueOf(found.get("anchor"))) + "\">"
-								+ escape(String.valueOf(found.get("number"))) + "</a>";
+								+ shown + "</a>";
 						fragment = fragment.substring(0, start) + link + fragment.substring(end);
-					} else record("error", "UNRESOLVED_REF", "\\ref", key);
+					} else record("error", "UNRESOLVED_REF", cite ? "\\cite" : "\\ref", shownKey);
 				}
 			}
 			Files.createDirectories(output.getParent());
@@ -133,6 +142,8 @@ public class Convert {
 		} catch (IOException ex) {
 			record("error", "IO", null, ex.toString());
 			return null;
+		} finally {
+			glob.put("commandIndex", savedIndex);
 		}
 	}
 
@@ -388,7 +399,8 @@ public class Convert {
 					}
 					String part = parts[i];
 					if (!open.get(level) && !part.isBlank()) { out.append("<p id=\"p").append(++paragraphId).append("\" class=\"").append(noindent.get(level) ? "noindent" : "normal").append("\">"); noindent.set(level, false); open.set(level, true); }
-					if (open.get(level)) out.append(part);
+					if (open.get(level)) out.append(part.replace("\u2018\u2018", "\u201C")
+							.replace("\u2019\u2019", "\u201D").replace("``", "\u201C").replace("''", "\u201D"));
 				}
 			} else out.append(token);
 		}
@@ -450,7 +462,16 @@ public class Convert {
 		HashMap collected = arguments(cursor, row == null ? new HashMap() : row, state);
 		if (row == null) fail("INVALID_CONTRACT", String.valueOf(match.get("name")), "render row");
 		if (type.equals("IGNORE")) return scanSlice(collected.get("body"), state);
-			if (type.equals("HTML")) return template(row, collected, state);
+			if (type.equals("HTML")) {
+				if (row.get("headDefault") instanceof String fallback
+						&& collected.get("arguments") instanceof ArrayList heads && !heads.isEmpty()
+						&& raw(heads.get(0)).isBlank()) {
+					HashMap slice = new HashMap();
+					slice.put("text", fallback);
+					heads.set(0, slice);
+				}
+				return template(row, collected, state);
+			}
 			if (type.equals("JAVA")) {
 				String handler = String.valueOf(row.get("handler"));
 				ArrayList args = (ArrayList) collected.get("arguments");
@@ -464,7 +485,7 @@ public class Convert {
 						record("error", "MATH_RENDER", called, expression + ": " + ex.getMessage());
 						svg = span("math-placeholder-display conversion-error", escape(expression));
 					}
-					return "<div class=\"math-display\">" + svg + "</div>";
+					return "<div class=\"math-display\" style=\"text-align:center\">" + svg + "</div>";
 				}
 				if ("include".equals(handler)) {
 					Object file = args == null || args.isEmpty() ? null : args.get(0);
@@ -504,6 +525,14 @@ public class Convert {
 					pending.add(key);
 					return "<a data-ref=\"" + (pending.size() - 1) + "\" class=\"conversion-error\">\\ref</a>";
 				}
+				if ("Accent".equals(handler)) {
+					int mark = row.get("mark") instanceof Number code ? code.intValue() : 0;
+					String base = args == null || args.isEmpty() ? "" : raw(args.get(0));
+					return accent(base, mark);
+				}
+				if ("Theorem".equals(handler)) return theoremCommand(called, args, state);
+				if ("Cite".equals(handler)) return citeCommand(called, collected, state);
+				if ("Title".equals(handler)) return titleCommand(called, args, state);
 				record("error", "UNKNOWN_HANDLER", called, handler);
 				return span("conversion-error", escape(called));
 			}
@@ -749,8 +778,14 @@ public class Convert {
 		String number = "";
 		if (entry.get("number") instanceof String pattern) {
 			StringBuilder built = new StringBuilder();
+			boolean omitted = false;
 			for (int i = 0; i < pattern.length(); i++) {
-				if (pattern.charAt(i) != '$') { built.append(pattern.charAt(i)); continue; }
+				if (pattern.charAt(i) != '$') {
+					if (omitted && pattern.charAt(i) == '.') { omitted = false; continue; }
+					omitted = false;
+					built.append(pattern.charAt(i));
+					continue;
+				}
 				int j = i + 1;
 				while (j < pattern.length()) {
 					char c = pattern.charAt(j);
@@ -764,7 +799,13 @@ public class Convert {
 					if (reported.add(token))
 						record("error", "COUNTER_RANGE", token, "alph or Alph above 26");
 					built.append(span("conversion-error", escape(token)));
-				} else built.append(formatted.get(token) == null ? "" : String.valueOf(formatted.get(token)));
+					omitted = false;
+				} else {
+					String value = formatted.get(token) == null ? "" : String.valueOf(formatted.get(token));
+					boolean absent = (value.isEmpty() || "0".equals(value)) && !token.equals(stepped);
+					if (absent) omitted = true;
+					else { built.append(value); omitted = false; }
+				}
 				i = j - 1;
 			}
 			number = built.toString();
@@ -922,7 +963,14 @@ public class Convert {
 			}
 			out.append(text.charAt(i));
 		}
-		return out.toString();
+		String rendered = out.toString();
+		if (rendered.contains("class=\"qed\"")) {
+			String end = bodyHtml.stripTrailing();
+			int at = end.lastIndexOf("<div");
+			if (at >= 0 && end.substring(at).startsWith("<div class=\"math-display\"") && end.endsWith("</div>"))
+				rendered = rendered.replace("class=\"qed\"", "class=\"qed qed-display\"");
+		}
+		return rendered;
 	}
 
 	
@@ -1125,8 +1173,9 @@ public class Convert {
 		boolean display = opener.equals("\\[") || opener.equals("$$");
 		String expression = collectMath(cursor, closer, state);
 		String tag = display ? "div" : "span";
-		return "<" + tag + " class=\"math-" + (display ? "display" : "inline")
-				+ "\">" + renderMath(expression, display) + "</" + tag + ">";
+		return "<" + tag + " class=\"math-" + (display ? "display" : "inline") + "\""
+				+ (display ? " style=\"text-align:center\"" : "")
+				+ ">" + renderMath(expression, display) + "</" + tag + ">";
 	}
 
 	// Collect expanded LaTeX, not mathematical boxes. MathRender owns layout.
@@ -2185,6 +2234,264 @@ public class Convert {
 	private String assetMarker(String name) {
 		record("warning", "ASSET_ERROR", name, "SVG was not inserted");
 		return marker("ASSET_ERROR", name);
+	}
+
+	/** Compose one Unicode accent onto the first character of a braced or single-character argument. */
+	private String accent(String base, int mark) {
+		if (base == null) base = "";
+		base = base.trim();
+		if (base.isEmpty() || mark <= 0) return escape(base);
+		int cp = base.codePointAt(0);
+		int taken = Character.charCount(cp);
+		String composed = Normalizer.normalize(base.substring(0, taken)
+				+ new String(Character.toChars(mark)) + base.substring(taken), Normalizer.Form.NFC);
+		return escape(composed);
+	}
+
+	private String renderCollected(Object value, HashMap state) {
+		Object phase = state.get("phase");
+		state.put("phase", "BODY");
+		try {
+			if (value instanceof HashMap) return scanSlice(value, state);
+			if (value == null) return "";
+			HashMap slice = new HashMap();
+			slice.put("text", String.valueOf(value));
+			return scanSlice(slice, state);
+		} finally {
+			if (phase == null) state.remove("phase");
+			else state.put("phase", phase);
+		}
+	}
+
+	private String theoremCommand(String called, ArrayList args, HashMap state) {
+		if ("\\theoremstyle".equals(called)) {
+			String style = args == null || args.isEmpty() ? "" : raw(args.get(0)).trim();
+			if (!style.equals("plain") && !style.equals("definition") && !style.equals("remark")) {
+				record("error", "THEOREM_STYLE", called, style);
+				style = "plain";
+			}
+			state.put("theoremStyle", style);
+			return "";
+		}
+		boolean starred = called.endsWith("*");
+		String env = args == null || args.isEmpty() ? "" : raw(args.get(0)).trim();
+		boolean named = !env.isEmpty() && !env.equals("document");
+		for (int i = 0; named && i < env.length(); i++) {
+			char c = env.charAt(i);
+			if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) named = false;
+		}
+		if (!named) {
+			record("error", "BAD_THEOREM", called, env);
+			return "";
+		}
+		String shared = null;
+		String parent = null;
+		String title;
+		if (starred) title = args != null && args.size() > 1 ? raw(args.get(1)).trim() : "";
+		else {
+			shared = args != null && args.size() > 1 && args.get(1) != null ? raw(args.get(1)).trim() : null;
+			if (shared != null && shared.isEmpty()) shared = null;
+			title = args != null && args.size() > 2 ? raw(args.get(2)).trim() : "";
+			parent = args != null && args.size() > 3 && args.get(3) != null ? raw(args.get(3)).trim() : null;
+			if (parent != null && parent.isEmpty()) parent = null;
+			if (shared != null && parent != null) {
+				record("error", "BAD_THEOREM", called, "shared counter and parent");
+				parent = null;
+			}
+		}
+		if (title.isEmpty()) {
+			record("error", "BAD_THEOREM", called, "name missing");
+			return "";
+		}
+		HashMap commands = glob.get("commandIndex") instanceof HashMap found ? found : null;
+		if (commands == null) return "";
+		Object prior = commands.get("\\" + env);
+		if (prior instanceof HashMap existing && !Boolean.TRUE.equals(existing.get("dynamic"))) {
+			record("error", "THEOREM_EXISTS", called, env);
+			return "";
+		}
+		String style = state.get("theoremStyle") instanceof String chosen ? chosen : "plain";
+		if (!style.equals("plain") && !style.equals("definition") && !style.equals("remark")) style = "plain";
+		String pattern = null;
+		if (!starred && shared == null) {
+			Object current = commands.get(env);
+			if (current instanceof HashMap counter && !Boolean.TRUE.equals(counter.get("dynamic"))) {
+				record("error", "THEOREM_EXISTS", called, env);
+				return "";
+			}
+			if (parent != null) {
+				Object parentRow = commands.get(parent);
+				if (!(parentRow instanceof HashMap parentCounter)
+						|| !"counter".equals(String.valueOf(parentCounter.get("type")))) {
+					record("error", "UNKNOWN_COUNTER", called, parent);
+					parent = null;
+				}
+			}
+			HashMap counter = new HashMap();
+			counter.put("type", "counter");
+			counter.put("dynamic", Boolean.TRUE);
+			pattern = "$" + env;
+			if (parent != null) {
+				counter.put("parent", parent);
+				pattern = "$" + parent + ".$" + env;
+			}
+			counter.put("pattern", pattern);
+			commands.put(env, counter);
+			if (state.get("counters") instanceof HashMap counters) counters.put(env, 0);
+		} else if (!starred) {
+			Object current = commands.get(shared);
+			if (!(current instanceof HashMap counter) || !"counter".equals(String.valueOf(counter.get("type")))) {
+				record("error", "UNKNOWN_COUNTER", called, shared);
+				return "";
+			}
+			pattern = counter.get("pattern") instanceof String stored ? stored : "$" + shared;
+		}
+		String head = renderCollected(title, state);
+		HashMap row = new HashMap();
+		row.put("type", "HTML");
+		row.put("dynamic", Boolean.TRUE);
+		ArrayList spec = new ArrayList();
+		spec.add("optional-text");
+		row.put("args", spec);
+		row.put("body", "environment");
+		String template = "<div class=\"theorem theorem-" + style + "\"";
+		if (!starred) {
+			row.put("step", shared == null ? env : shared);
+			row.put("number", pattern);
+			template += " id=\"$anchor\"";
+		}
+		template += "><div class=\"theorem-body\"><span class=\"theorem-head\">" + head;
+		if (!starred) template += " $number";
+		template += "</span><span class=\"theorem-title\">#1</span>#body</div></div>";
+		row.put("template", template);
+		commands.put("\\" + env, row);
+		return "";
+	}
+
+	private String citeCommand(String called, HashMap collected, HashMap state) {
+		ArrayList args = collected.get("arguments") instanceof ArrayList list ? list : new ArrayList();
+		HashMap labels = state.get("labels") instanceof HashMap map ? map : new HashMap();
+		state.put("labels", labels);
+		if ("\\cite".equals(called)) {
+			String note = renderCollected(args.isEmpty() ? null : args.get(0), state);
+			String keys = args.size() > 1 ? raw(args.get(1)) : "";
+			StringBuilder out = new StringBuilder("<span class=\"citation\">[");
+			boolean any = false;
+			for (String part : keys.split(",")) {
+				String key = part.trim();
+				if (key.isEmpty()) continue;
+				if (any) out.append(", ");
+				any = true;
+				String namespaced = CITE_NAMESPACE + key;
+				Object rec = labels.get(namespaced);
+				if (rec instanceof HashMap found) {
+					String shown = found.get("html") instanceof String rich
+							? rich : escape(String.valueOf(found.get("number")));
+					out.append("<a href=\"#").append(escape(String.valueOf(found.get("anchor")))).append("\">")
+							.append(shown).append("</a>");
+				} else {
+					ArrayList pending = state.get("forwardRefs") instanceof ArrayList refs ? refs : new ArrayList();
+					state.put("forwardRefs", pending);
+					pending.add(namespaced);
+					out.append("<a data-ref=\"").append(pending.size() - 1)
+							.append("\" class=\"citation-ref\">").append(escape(key)).append("</a>");
+				}
+			}
+			if (!note.isEmpty()) {
+				if (any) out.append(", ");
+				out.append(note);
+			}
+			out.append("]</span>");
+			if (!any) record("error", "EMPTY_CITE", called, "citation has no key");
+			return out.toString();
+		}
+		if ("\\bibitem".equals(called)) {
+			Object label = args.isEmpty() ? null : args.get(0);
+			String key = args.size() > 1 ? raw(args.get(1)).trim() : "";
+			if (key.isEmpty()) {
+				record("error", "BAD_BIBITEM", called, "key missing");
+				return renderCollected(collected.get("body"), state);
+			}
+			String namespaced = CITE_NAMESPACE + key;
+			if (labels.containsKey(namespaced)) record("error", "DUPLICATE_CITE", called, key);
+			HashMap counters = state.get("counters") instanceof HashMap map ? map : new HashMap();
+			state.put("counters", counters);
+			int n = counters.get("bibitem") instanceof Number num ? num.intValue() + 1 : 1;
+			counters.put("bibitem", n);
+			String labelHtml = renderCollected(label, state).trim();
+			String plain = labelHtml.isEmpty() ? Integer.toString(n) : raw(label).trim();
+			String shown = labelHtml.isEmpty() ? escape(plain) : labelHtml;
+			StringBuilder id = new StringBuilder("bib-");
+			for (int i = 0; i < key.length();) {
+				int cp = key.codePointAt(i);
+				i += Character.charCount(cp);
+				boolean safe = (cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z')
+						|| (cp >= '0' && cp <= '9') || cp == '_' || cp == '-' || cp == '.';
+				id.appendCodePoint(safe ? cp : '_');
+			}
+			if (!labels.containsKey(namespaced)) {
+				HashMap rec = new HashMap();
+				rec.put("anchor", id.toString());
+				rec.put("number", plain);
+				rec.put("html", shown);
+				labels.put(namespaced, rec);
+			}
+			Object savedAnchor = state.get("anchor");
+			Object savedNumber = state.get("anchorNumber");
+			state.put("anchor", id.toString());
+			state.put("anchorNumber", plain);
+			String body;
+			try {
+				body = renderCollected(collected.get("body"), state);
+			} finally {
+				if (savedAnchor == null) state.remove("anchor");
+				else state.put("anchor", savedAnchor);
+				if (savedNumber == null) state.remove("anchorNumber");
+				else state.put("anchorNumber", savedNumber);
+			}
+			return "<div id=\"" + escape(id.toString()) + "\" class=\"bibitem\"><div class=\"bib-body\"><span class=\"bib-label\">["
+					+ shown + "]</span>" + body + "</div></div>";
+		}
+		record("error", "UNKNOWN_HANDLER", called, "Cite");
+		return span("conversion-error", escape(called));
+	}
+
+	private String titleCommand(String called, ArrayList args, HashMap state) {
+		Object value = args == null || args.isEmpty() ? null : args.get(0);
+		if ("\\title".equals(called)) {
+			state.put("titleHtml", renderCollected(value, state));
+			return "";
+		}
+		if ("\\author".equals(called)) {
+			state.put("authorHtml", renderCollected(value, state));
+			return "";
+		}
+		if ("\\thanks".equals(called)) {
+			ArrayList notes = state.get("thanksHtml") instanceof ArrayList list ? list : new ArrayList();
+			state.put("thanksHtml", notes);
+			notes.add(renderCollected(value, state));
+			int n = notes.size();
+			return "<sup class=\"thanks-mark\"><a href=\"#thanks-" + n + "\">" + n + "</a></sup>";
+		}
+		if ("\\and".equals(called)) return "<span class=\"and\"> and </span>";
+		if ("\\maketitle".equals(called)) {
+			String title = state.get("titleHtml") instanceof String text ? text : "";
+			String authors = state.get("authorHtml") instanceof String text ? text : "";
+			ArrayList notes = state.get("thanksHtml") instanceof ArrayList list ? list : null;
+			StringBuilder out = new StringBuilder("<header class=\"title-block\">");
+			if (!title.isEmpty()) out.append("<h1 class=\"paper-title\">").append(title).append("</h1>");
+			if (!authors.isEmpty()) out.append("<div class=\"authors\">").append(authors).append("</div>");
+			if (notes != null && !notes.isEmpty()) {
+				out.append("<ol class=\"thanks\">");
+				for (int i = 0; i < notes.size(); i++)
+					out.append("<li id=\"thanks-").append(i + 1).append("\">").append(notes.get(i)).append("</li>");
+				out.append("</ol>");
+			}
+			out.append("</header>");
+			return out.toString();
+		}
+		record("error", "UNKNOWN_HANDLER", called, "Title");
+		return span("conversion-error", escape(called));
 	}
 
 	private String escape(String text) {
